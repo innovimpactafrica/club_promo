@@ -1,0 +1,410 @@
+<!-- ============================================= -->
+<!-- DASHBOARD COMPLET - Tout est commenté simplement -->
+<!-- ============================================= -->
+
+<div class="p-2 space-y-6">
+
+  <!-- ======================================================= -->
+  <!-- 🔹 1) SECTION DES 4 CARDS STATISTIQUES PRINCIPALES       -->
+  <!-- Chaque card a un petit cadre blanc + icône SVG Figma     -->
+  <!-- ======================================================= -->
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+
+    <!-- ========================= -->
+    <!-- 🟩 CARD 1 : Utilisateurs -->
+    <!-- ========================= -->
+    <!-- Cette card montre le total des utilisateurs.
+         Un petit cadre blanc contient l'icône. -->
+    <div class="bg-white rounded-2xl shadow-sm p-4 flex flex-col justify-between">
+
+      <div class="flex items-start justify-between">
+        <p class="text-xs text-gray-500">Utilisateurs</p>
+
+        <!-- Icone Figma d'origine -->
+        <div class="bg-white rounded-lg shadow p-1.5 flex items-center justify-center w-9 h-9">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M15.9267 17.211H18.0647C18.2528 17.2139 18.4388 17.1713 18.6068 17.0868C18.7748 17.0022 18.9198 16.8782 19.0295 16.7254C19.1391 16.5726 19.2102 16.3955 19.2365 16.2093C19.2628 16.0231 19.2437 15.8332 19.1807 15.656C18.6356 14.4891 17.7725 13.4996 16.6905 12.8009C15.6086 12.1022 14.3515 11.7228 13.0637 11.706M13.0637 8.947C13.545 8.94713 14.0215 8.85246 14.4662 8.66838C14.9108 8.48431 15.3149 8.21444 15.6552 7.87419C15.9955 7.53395 16.2655 7.12998 16.4497 6.68538C16.6339 6.24078 16.7287 5.76425 16.7287 5.283C16.73 4.80091 16.6362 4.3233 16.4526 3.87755C16.269 3.43179 15.9992 3.02665 15.6587 2.68534C15.3183 2.34403 14.9138 2.07327 14.4685 1.88857C14.0232 1.70387 13.5458 1.60887 13.0637 1.609M7.33872 9.062C8.44046 9.05935 9.49616 8.61976 10.2742 7.83968C11.0522 7.0596 11.489 6.00274 11.4887 4.901C11.4887 3.80009 11.0514 2.74426 10.2729 1.9658C9.49446 1.18734 8.43863 0.75 7.33772 0.75C6.23681 0.75 5.18098 1.18734 4.40252 1.9658C3.62406 2.74426 3.18672 3.80009 3.18672 4.901C3.18672 6.00274 3.62377 7.05949 4.40197 7.83939C5.18018 8.61928 6.23598 9.05862 7.33772 9.061M12.0237 18.404C12.376 18.4035 12.7212 18.3055 13.0212 18.1209C13.3211 17.9363 13.5642 17.6723 13.7233 17.358C13.8824 17.0438 13.9515 16.6916 13.9228 16.3406C13.8941 15.9895 13.7688 15.6532 13.5607 15.369C12.8318 14.4015 11.8935 13.6114 10.816 13.0579C9.73849 12.5044 8.54972 12.2019 7.33872 12.173C6.12763 12.202 4.93881 12.5047 3.8613 13.0584C2.78378 13.612 1.8455 14.4023 1.11672 15.37C0.909376 15.6542 0.784619 15.9903 0.756227 16.341C0.727835 16.6916 0.796911 17.0434 0.955827 17.3573C1.11474 17.6712 1.35732 17.935 1.65677 18.1198C1.95621 18.3045 2.30088 18.4028 2.65272 18.404H12.0237Z"
+              stroke="#343A40"
+              stroke-width="1.5"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Valeur -->
+      <div>
+        <h2 class="text-xl font-bold text-[#111111]">10</h2>
+        <div class="flex items-center gap-2 mt-2">
+          <span class="text-xs font-medium text-green-600">+12%</span>
+          <span class="text-xs text-gray-400">ce mois</span>
+        </div>
+      </div>
+
+    </div>
+
+
+
+    <!-- ============================ -->
+    <!-- 🟩 CARD 2 : Campagnes actives -->
+    <!-- ============================ -->
+    <!-- Même structure que la première, on change juste le contenu. -->
+    <div class="bg-white rounded-2xl shadow-sm p-4 flex flex-col justify-between">
+
+      <div class="flex items-start justify-between">
+        <p class="text-xs text-gray-500">Campagnes actives</p>
+
+        <div class="bg-white rounded-lg shadow p-1.5 flex items-center justify-center w-9 h-9">
+          <!-- TON SVG Figma ORIGINAL -->
+          <svg width="22" height="20" viewBox="0 0 22 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M1.59235 7.75V16.75C1.59235 17.2804 1.80306 17.7891 2.17813 18.1642C2.55321 18.5393 3.06191 18.75 3.59235 18.75H17.5923C18.1228 18.75 18.6315 18.5393 19.0066 18.1642C19.3816 17.7891 19.5923 17.2804 19.5923 16.75V7.75" stroke="#E94E1B" stroke-width="1.5"/>
+<path d="M13.4253 18.75V12.75C13.4253 12.2196 13.2146 11.7109 12.8395 11.3358C12.4645 10.9607 11.9558 10.75 11.4253 10.75H9.42532C8.89489 10.75 8.38618 10.9607 8.01111 11.3358C7.63604 11.7109 7.42532 12.2196 7.42532 12.75V18.75" stroke="#E94E1B" stroke-width="1.5" stroke-miterlimit="16"/>
+<path d="M20.4103 7.114L18.7163 1.185C18.6805 1.05965 18.6048 0.949385 18.5007 0.870898C18.3966 0.792411 18.2697 0.749971 18.1393 0.75H14.0923L14.5673 6.454C14.5747 6.54568 14.6037 6.63429 14.6521 6.71254C14.7004 6.79078 14.7666 6.85641 14.8453 6.904C15.2353 7.137 15.9973 7.567 16.5923 7.75C17.6083 8.063 19.0923 7.95 19.9383 7.846C20.0206 7.83537 20.0995 7.80692 20.1696 7.76263C20.2398 7.71835 20.2994 7.65929 20.3443 7.5896C20.3893 7.5199 20.4184 7.44123 20.4299 7.35909C20.4413 7.27695 20.4346 7.19331 20.4103 7.114Z" stroke="#E94E1B" stroke-width="1.5"/>
+<path d="M12.5923 7.75C13.1603 7.575 13.8803 7.176 14.2823 6.938C14.3759 6.88205 14.4518 6.80087 14.5013 6.70377C14.5508 6.60667 14.572 6.49757 14.5623 6.389L14.0923 0.75H7.09235L6.62235 6.389C6.61252 6.49774 6.63359 6.60704 6.68312 6.70433C6.73265 6.80163 6.80864 6.88297 6.90235 6.939C7.30435 7.176 8.02435 7.575 8.59235 7.75C10.0853 8.21 11.0993 8.21 12.5923 7.75Z" stroke="#E94E1B" stroke-width="1.5"/>
+<path d="M2.46834 1.185L0.774337 7.115C0.750427 7.19418 0.744034 7.27762 0.755604 7.35951C0.767175 7.44141 0.79643 7.51981 0.84134 7.58927C0.886249 7.65873 0.945737 7.71758 1.01567 7.76174C1.08561 7.8059 1.16432 7.83431 1.24634 7.845C2.09134 7.95 3.57634 8.062 4.59234 7.75C5.18734 7.567 5.95034 7.137 6.33934 6.905C6.41817 6.85731 6.4845 6.79153 6.53284 6.7131C6.58119 6.63467 6.61015 6.54585 6.61734 6.454L7.09234 0.75H3.04534C2.91496 0.749971 2.78812 0.792411 2.68401 0.870898C2.5799 0.949385 2.50419 1.05965 2.46834 1.185Z" stroke="#E94E1B" stroke-width="1.5"/>
+</svg>
+
+        </div>
+      </div>
+
+      <h2 class="text-xl font-bold text-[#111111]">52</h2>
+      <div class="flex items-center gap-2 mt-2">
+        <span class="text-xs font-medium text-green-600">+12%</span>
+        <span class="text-xs text-gray-400">ce mois</span>
+      </div>
+
+    </div>
+
+
+
+    <!-- ============================== -->
+    <!-- 🟩 CARD 3 : Revenus mensuels    -->
+    <!-- ============================== -->
+    <div class="bg-white rounded-2xl shadow-sm p-4 flex flex-col justify-between">
+
+      <div class="flex items-start justify-between">
+        <p class="text-xs text-gray-500">Revenus mensuels</p>
+
+        <div class="bg-white rounded-lg shadow p-1.5 flex items-center justify-center w-9 h-9">
+          <!-- TON SVG Revenus -->
+         <svg width="21" height="22" viewBox="0 0 21 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M19.5 10.3434H19.324L17.501 5.01043L1.854 10.3434L1.5 10.3404M1 10.3444H1.5L12.646 1.44043L15.463 5.39043" stroke="#008D36" stroke-width="2" stroke-linecap="square"/>
+<path d="M13 15.3405C13 16.0035 12.7366 16.6394 12.2678 17.1082C11.7989 17.5771 11.163 17.8405 10.5 17.8405C9.83696 17.8405 9.20107 17.5771 8.73223 17.1082C8.26339 16.6394 8 16.0035 8 15.3405C8 14.6774 8.26339 14.0415 8.73223 13.5727C9.20107 13.1038 9.83696 12.8405 10.5 12.8405C11.163 12.8405 11.7989 13.1038 12.2678 13.5727C12.7366 14.0415 13 14.6774 13 15.3405Z" stroke="#008D36" stroke-width="2" stroke-linecap="square"/>
+<path d="M20 10.3405V20.3405H1V10.3405H20Z" stroke="#008D36" stroke-width="2" stroke-linecap="square"/>
+<path d="M1 10.3405H3C3 10.8709 2.78929 11.3796 2.41421 11.7547C2.03914 12.1297 1.53043 12.3405 1 12.3405V10.3405ZM20 10.3405H18C18 10.8709 18.2107 11.3796 18.5858 11.7547C18.9609 12.1297 19.4696 12.3405 20 12.3405V10.3405ZM1 20.3405H3.002C3.00226 20.0775 2.95066 19.817 2.85014 19.574C2.74963 19.331 2.60217 19.1102 2.41621 18.9242C2.23026 18.7383 2.00946 18.5908 1.76644 18.4903C1.52343 18.3898 1.26298 18.3382 1 18.3385V20.3405ZM20 20.3405H18C18 19.81 18.2107 19.3013 18.5858 18.9262C18.9609 18.5512 19.4696 18.3405 20 18.3405V20.3405Z" stroke="#008D36" stroke-width="2" stroke-linecap="square"/>
+</svg>
+
+        </div>
+      </div>
+
+      <h2 class="text-xl font-bold text-[#111111]">1 250 000 FCFA</h2>
+
+      <div class="flex items-center gap-2 mt-2">
+        <span class="text-xs font-medium text-green-600">+15.3%</span>
+        <span class="text-xs text-gray-400">vs mois dernier</span>
+      </div>
+
+    </div>
+
+
+
+    <!-- =================================== -->
+    <!-- 🟩 CARD 4 : En attente validation -->
+    <!-- =================================== -->
+    <div class="bg-white rounded-2xl shadow-sm p-4 flex flex-col justify-between">
+
+      <div class="flex items-start justify-between">
+        <p class="text-xs text-gray-500">En attente validation</p>
+
+        <div class="bg-white rounded-lg shadow p-1.5 flex items-center justify-center w-9 h-9">
+          <!-- TON SVG Avertissement -->
+         <svg width="22" height="19" viewBox="0 0 22 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.392 0.499956L20.918 17C21.0057 17.152 21.0519 17.3244 21.0519 17.5C21.052 17.6755 21.0057 17.8479 20.918 17.9999C20.8302 18.152 20.704 18.2782 20.552 18.366C20.4 18.4537 20.2275 18.5 20.052 18.5H0.999975C0.82444 18.5 0.651999 18.4537 0.499984 18.366C0.347968 18.2782 0.221734 18.152 0.133968 17.9999C0.0462029 17.8479 -1.11483e-06 17.6755 0 17.5C1.11487e-06 17.3244 0.0462074 17.152 0.133975 17L9.65997 0.499956C9.74775 0.347949 9.87398 0.221722 10.026 0.133962C10.178 0.0462015 10.3504 0 10.526 0C10.7015 0 10.8739 0.0462015 11.026 0.133962C11.178 0.221722 11.3042 0.347949 11.392 0.499956ZM2.73197 16.5H18.32L10.526 2.99996L2.73197 16.5ZM9.52597 13.5H11.526V15.5H9.52597V13.5ZM9.52597 6.49996H11.526V11.5H9.52597V6.49996Z" fill="#EAB308"/>
+</svg>
+
+        </div>
+      </div>
+
+      <h2 class="text-xl font-bold text-[#111111]">12</h2>
+
+      <div class="flex items-center gap-2 mt-2">
+        <span class="text-red-500 text-xs font-medium">-3.1%</span>
+        <span class="text-xs text-gray-400">ce mois</span>
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- =============================================== -->
+  <!-- 🔹 2) SECTION DES GRAPHIQUES (Line + Pie) -->
+  <!-- =============================================== -->
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+
+    <!-- 🔸 GRAPHIQUE 1 -->
+   <div class="bg-white rounded-lg shadow-sm p-4">
+
+  <h1 class="font-bold text-xl p-2 text-[#2C3E50]">Évolution des revenus</h1>
+
+  <div class="h-64">
+    <canvas id="lineChart"></canvas>
+  </div>
+
+  <!-- Légende Figma -->
+  <div class="flex justify-center items-center gap-10 mt-4">
+
+    <!-- Légende Revenus -->
+    <div class="flex items-center gap-2">
+     <svg width="14" height="6" viewBox="0 0 14 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 2.83333H4.66667M4.66667 2.83333C4.66667 2.21449 4.9125 1.621 5.35008 1.18342C5.78767 0.745832 6.38116 0.5 7 0.5C7.61884 0.5 8.21233 0.745832 8.64992 1.18342C9.0875 1.621 9.33333 2.21449 9.33333 2.83333M4.66667 2.83333C4.66667 3.45217 4.9125 4.04566 5.35008 4.48325C5.78767 4.92083 6.38116 5.16667 7 5.16667C7.61884 5.16667 8.21233 4.92083 8.64992 4.48325C9.0875 4.04566 9.33333 3.45217 9.33333 2.83333M9.33333 2.83333H14" stroke="black"/>
+</svg>
+
+
+      <span class="text-[#10B981] font-medium">Revenus</span>
+    </div>
+
+    <!-- Légende Commissions -->
+    <div class="flex items-center gap-2">
+      <svg width="14" height="6" viewBox="0 0 14 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 2.83333H4.66667M4.66667 2.83333C4.66667 2.21449 4.9125 1.621 5.35008 1.18342C5.78767 0.745832 6.38116 0.5 7 0.5C7.61884 0.5 8.21233 0.745832 8.64992 1.18342C9.0875 1.621 9.33333 2.21449 9.33333 2.83333M4.66667 2.83333C4.66667 3.45217 4.9125 4.04566 5.35008 4.48325C5.78767 4.92083 6.38116 5.16667 7 5.16667C7.61884 5.16667 8.21233 4.92083 8.64992 4.48325C9.0875 4.04566 9.33333 3.45217 9.33333 2.83333M9.33333 2.83333H14" stroke="black"/>
+</svg>
+
+
+      <span class="text-[#3B82F6] font-medium">Commissions</span>
+    </div>
+
+  </div>
+
+</div>
+
+
+
+
+    <!-- 🔸 GRAPHIQUE 2 (Pie) -->
+    <div class="bg-white rounded-lg shadow-sm p-4">
+      <h1 class="font-bold text-xl p-2 text-[#2C3E50]">Statut des campagnes</h1>
+      <div class="flex justify-center py-4">
+        <canvas id="pieChart" width="220" height="220"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+
+
+  <!-- ================================================== -->
+  <!-- 🔹 3) SECTION : BAR CHART + ACTIVITÉ RÉCENTE -->
+  <!-- ================================================== -->
+
+  <div class="flex flex-col lg:flex-row gap-4">
+
+
+    <!-- GRAPH BAR (70%) -->
+    <div class="bg-white rounded-xl shadow-sm p-4 w-full lg:w-[65%]">
+      <h1 class="font-bold text-xl p-2 text-[#2C3E50]">Campagnes par catégorie</h1>
+      <div class="h-80">
+        <canvas id="barChart"></canvas>
+      </div>
+    </div>
+
+
+    <!-- ACTIVITÉ RÉCENTE (30%) -->
+    <div class="bg-white rounded-xl shadow-sm p-4 w-full lg:w-[35%]">
+      <h1 class="font-bold text-xl p-2 text-[#2C3E50]">Activité récente</h1>
+
+      <div class="flex flex-col divide-y divide-gray-200">
+         <!-- Item 1 -->
+    <div class="flex items-start gap-3 py-4">
+
+      <!-- PETIT CADRE BLANC EXACT Figma -->
+      <div class="w-10 h-10 bg-[#16A34A0D] rounded-lg shadow flex items-center justify-center">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M21.801 9.99999C22.2577 12.2413 21.9322 14.5714 20.8788 16.6018C19.8255 18.6322 18.1079 20.24 16.0125 21.1573C13.9171 22.0746 11.5706 22.2458 9.36428 21.6424C7.15795 21.0389 5.22517 19.6974 3.88825 17.8414C2.55134 15.9854 1.8911 13.7272 2.01764 11.4434C2.14418 9.15952 3.04986 6.98808 4.58363 5.29116C6.1174 3.59424 8.18656 2.47442 10.446 2.11844C12.7055 1.76247 15.0188 2.19185 17 3.33499" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 11L12 14L22 4" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+      </div>
+
+      <div style="font-family: 'Geist', sans-serif;">
+        <p class="text-[#4B4848]  text-sm font-bold">
+          Campagne "Réduction restaurant 20%" validée
+        </p>
+        <p class="text-gray-500 text-xs mt-1">Il y a 5 minutes</p>
+      </div>
+    </div>
+
+    <!-- Item 2 -->
+    <div class="flex items-start gap-3 py-4">
+      <div class="w-10 h-10 bg-white rounded-lg shadow flex items-center justify-center">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 9C10.1935 9 11.3381 8.52589 12.182 7.68198C13.0259 6.83807 13.5 5.69347 13.5 4.5C13.5 3.30653 13.0259 2.16193 12.182 1.31802C11.3381 0.474106 10.1935 0 9 0C7.80653 0 6.66193 0.474106 5.81802 1.31802C4.97411 2.16193 4.5 3.30653 4.5 4.5C4.5 5.69347 4.97411 6.83807 5.81802 7.68198C6.66193 8.52589 7.80653 9 9 9ZM12 4.5C12 5.29565 11.6839 6.05871 11.1213 6.62132C10.5587 7.18393 9.79565 7.5 9 7.5C8.20435 7.5 7.44129 7.18393 6.87868 6.62132C6.31607 6.05871 6 5.29565 6 4.5C6 3.70435 6.31607 2.94129 6.87868 2.37868C7.44129 1.81607 8.20435 1.5 9 1.5C9.79565 1.5 10.5587 1.81607 11.1213 2.37868C11.6839 2.94129 12 3.70435 12 4.5ZM18 16.5C18 18 16.5 18 16.5 18H1.5C1.5 18 0 18 0 16.5C0 15 1.5 10.5 9 10.5C16.5 10.5 18 15 18 16.5ZM16.5 16.494C16.4985 16.125 16.269 15.015 15.252 13.998C14.274 13.02 12.4335 12 9 12C5.5665 12 3.726 13.02 2.748 13.998C1.731 15.015 1.503 16.125 1.5 16.494H16.5Z" fill="#3B82F6"/>
+</svg>
+
+      </div>
+
+      <div style="font-family: 'Geist', sans-serif;">
+        <p class="text-[#4B4848] font-bold text-sm">
+          Nouvel utilisateur inscrit: Moussa Lô
+        </p>
+        <p class="text-gray-500 text-xs mt-1">Il y a 12 minutes</p>
+      </div>
+    </div>
+
+    <!-- Item 3 -->
+    <div class="flex items-start gap-3 py-4">
+      <div class="w-10 h-10  bg-[#16A34A0D] rounded-lg shadow flex items-center justify-center">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M21.801 9.99999C22.2577 12.2413 21.9322 14.5714 20.8788 16.6018C19.8255 18.6322 18.1079 20.24 16.0125 21.1573C13.9171 22.0746 11.5706 22.2458 9.36428 21.6424C7.15795 21.0389 5.22517 19.6974 3.88825 17.8414C2.55134 15.9854 1.8911 13.7272 2.01764 11.4434C2.14418 9.15952 3.04986 6.98808 4.58363 5.29116C6.1174 3.59424 8.18656 2.47442 10.446 2.11844C12.7055 1.76247 15.0188 2.19185 17 3.33499" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 11L12 14L22 4" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+      </div>
+
+      <div style="font-family: 'Geist', sans-serif;">
+        <p class="text-[#4B4848]  text-sm font-bold">
+          Paiement effectué à Restaurant ‘BLed’
+        </p>
+        <p class="text-gray-500 text-xs mt-1">Il y a 1 heure</p>
+      </div>
+    </div>
+
+    <!-- Item 4 -->
+    <div class="flex items-start gap-3 py-4">
+      <div class="w-10 h-10 bg-[#F543510D] rounded-lg shadow flex items-center justify-center">
+        <svg width="22" height="19" viewBox="0 0 22 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M11 0L0 19H22M11 4L18.53 17H3.47M10 8V12H12V8M10 14V16H12V14" fill="#F54351"/>
+</svg>
+
+      </div>
+
+      <div style="font-family: 'Geist', sans-serif; ">
+        <p class="text-[#4B4848]  text-sm font-bold">
+          Campagne "Promo invalide" bloquée
+        </p>
+        <p class="text-gray-500 text-xs mt-1">Il y a 2 heures</p>
+      </div>
+    </div>
+
+      </div>
+    </div>
+
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- SECTION : 3 cartes (1/3 + 1/3 + 1/3) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+
+  <!-- 🟢 Carte 1 : Taux de conversion -->
+  <div class="bg-white rounded-xl shadow-sm p-4">
+    <!-- Titre + icône -->
+    <div class="flex items-center justify-between mb-2">
+      <p class="text-sm text-gray-500">Taux de conversion</p>
+      <span class="text-green-600 text-lg"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_200_3797)">
+<path d="M10.6667 4.66675H14.6667V8.66675" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.6667 4.66675L9 10.3334L5.66667 7.00008L1.33334 11.3334" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_200_3797">
+<rect width="16" height="16" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+</span>
+    </div>
+
+    <!-- Valeur -->
+    <p class="text-2xl font-bold text-[#111111] mb-2">68.5%</p>
+
+    <!-- Barre de progression -->
+    <div class="w-full h-2 bg-gray-200 rounded-full">
+      <div class="h-full bg-green-600 rounded-full" style="width: 68%;"></div>
+    </div>
+  </div>
+
+  <!-- 🔵 Carte 2 : Coupons utilisés -->
+  <div class="bg-white rounded-xl shadow-sm p-4">
+    <!-- Titre + icône -->
+    <div class="flex items-center justify-between mb-2">
+      <p class="text-sm text-gray-500">Coupons utilisés</p>
+      <span class="text-blue-600 text-lg"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_200_3808)">
+<path d="M14.6667 7.99992H13.0133C12.722 7.9993 12.4385 8.09412 12.2061 8.2699C11.9737 8.44567 11.8053 8.69272 11.7267 8.97325L10.16 14.5466C10.1499 14.5812 10.1289 14.6116 10.1 14.6333C10.0712 14.6549 10.0361 14.6666 10 14.6666C9.96395 14.6666 9.92886 14.6549 9.90001 14.6333C9.87116 14.6116 9.85011 14.5812 9.84001 14.5466L6.16001 1.45325C6.14991 1.41863 6.12886 1.38822 6.10001 1.36659C6.07116 1.34495 6.03607 1.33325 6.00001 1.33325C5.96395 1.33325 5.92886 1.34495 5.90001 1.36659C5.87116 1.38822 5.85011 1.41863 5.84001 1.45325L4.27334 7.02659C4.19499 7.30602 4.0276 7.55226 3.79659 7.72793C3.56557 7.90359 3.28356 7.99909 2.99334 7.99992H1.33334" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_200_3808">
+<rect width="16" height="16" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+</span>
+    </div>
+
+    <!-- Valeur -->
+    <p class="text-2xl font-bold text-[#111111] mb-2">1,847</p>
+
+    <!-- Barre de progression -->
+    <div class="w-full h-2 bg-gray-200 rounded-full">
+      <div class="h-full bg-blue-600 rounded-full" style="width: 76%;"></div>
+    </div>
+  </div>
+
+  <!-- 🟠 Carte 3 : Satisfaction marchands -->
+  <div class="bg-white rounded-xl shadow-sm p-4">
+    <!-- Titre + icône -->
+    <div class="flex items-center justify-between mb-2">
+      <p class="text-sm text-gray-500">Satisfaction marchands</p>
+      <span class="text-orange-500 text-lg"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.6667 4.66675H14.6667V8.66675" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.6666 4.66675L8.99998 10.3334L5.66665 7.00008L1.33331 11.3334" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</span>
+    </div>
+
+    <!-- Valeur -->
+    <p class="text-2xl font-bold text-[#111111] mb-2">4.8/5</p>
+
+    <!-- Barre de progression -->
+    <div class="w-full h-2 bg-gray-200 rounded-full">
+      <div class="h-full bg-orange-500 rounded-full" style="width: 96%;"></div>
+    </div>
+  </div>
+
+</div>
+
+
+</div>

@@ -1,0 +1,11 @@
+.menu-item {
+  @apply flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 cursor-pointer transition-all;
+}
+
+.menu-item:hover {
+  @apply bg-gray-100;
+}
+
+.active-menu {
+  @apply bg-green-100 text-green-600 font-medium;
+}
