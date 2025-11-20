@@ -1,0 +1,19 @@
+<div class="flex h-screen w-full">
+
+  <!-- SIDEBAR -->
+  <app-sidebar></app-sidebar>
+
+  <!-- CONTENU DROITE -->
+  <div class="flex flex-col flex-1">
+
+    <!-- TOPBAR -->
+    <app-topbar></app-topbar>
+
+    <!-- CONTENU DES PAGES -->
+    <div class="p-6 overflow-auto bg-[#E8EEE7] h-full">
+      <router-outlet></router-outlet>
+    </div>
+
+  </div>
+
+</div>
