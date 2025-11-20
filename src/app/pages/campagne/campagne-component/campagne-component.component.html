@@ -222,7 +222,7 @@
 
 
 
-
+ <h1 class="font-bold text-xl text-[#2C3E50] mb-4">Liste des campagnes</h1>
 
   <!-- ======================================= -->
 <!-- LISTE DES CAMPAGNES                     -->
@@ -230,37 +230,65 @@
 
 <div class="bg-white rounded-xl shadow-sm p-4 mt-8">
 
-  <h1 class="font-bold text-xl text-[#2C3E50] mb-4">Liste des campagnes</h1>
+
 
   <!-- 🔍 Barre de recherche + filtres -->
-  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
 
-    <!-- Champ recherche -->
-    <div class="flex items-center bg-gray-100 rounded-lg px-3 py-2 w-full lg:w-1/3">
-      <!-- Icône search (exemple) -->
-      <span class="text-gray-400 mr-2">🔍</span>
-      <input
-        type="text"
-        placeholder="Rechercher une campagne"
-        class="bg-transparent outline-none w-full text-sm"
-      >
-    </div>
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
 
-    <!-- Filtres -->
-    <div class="flex gap-3">
+  <!-- Champ de recherche -->
+  <div class="relative w-full max-w-sm">
 
-      <!-- Filtre Statuts -->
-      <button class="flex items-center gap-2 bg-gray-100 px-4 py-2 rounded-lg text-sm">
-        <span>⚙️</span> Tous les statuts
-      </button>
+    <!-- Icône recherche (exemple) -->
+    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.1539 12.2073L10.6806 9.75393C11.6407 8.55687 12.1056 7.03747 11.9798 5.50813C11.854 3.9788 11.147 2.55579 10.0043 1.5317C8.86151 0.507604 7.3698 -0.0397263 5.83588 0.00224731C4.30196 0.0442209 2.84241 0.672308 1.75736 1.75736C0.672308 2.84241 0.0442209 4.30196 0.00224731 5.83588C-0.0397263 7.3698 0.507604 8.86151 1.5317 10.0043C2.55579 11.147 3.9788 11.854 5.50813 11.9798C7.03747 12.1056 8.55687 11.6407 9.75393 10.6806L12.2073 13.1339C12.2692 13.1964 12.343 13.246 12.4242 13.2799C12.5055 13.3137 12.5926 13.3311 12.6806 13.3311C12.7686 13.3311 12.8557 13.3137 12.937 13.2799C13.0182 13.246 13.092 13.1964 13.1539 13.1339C13.2741 13.0096 13.3413 12.8435 13.3413 12.6706C13.3413 12.4977 13.2741 12.3316 13.1539 12.2073ZM6.01393 10.6806C5.09095 10.6806 4.1887 10.4069 3.42127 9.89412C2.65384 9.38134 2.0557 8.65251 1.7025 7.79979C1.34929 6.94707 1.25687 6.00876 1.43694 5.10351C1.617 4.19827 2.06146 3.36675 2.7141 2.7141C3.36675 2.06146 4.19827 1.617 5.10351 1.43694C6.00876 1.25687 6.94707 1.34929 7.79979 1.7025C8.65251 2.0557 9.38134 2.65384 9.89412 3.42127C10.4069 4.1887 10.6806 5.09095 10.6806 6.01393C10.6806 7.25161 10.1889 8.43859 9.31376 9.31376C8.43859 10.1889 7.25161 10.6806 6.01393 10.6806Z" fill="#777777"/>
+</svg>
 
-      <!-- Filtre Catégories -->
-      <button class="flex items-center gap-2 bg-gray-100 px-4 py-2 rounded-lg text-sm">
-        <span>🗂</span> Toutes les catégories
-      </button>
+    </span>
 
-    </div>
+    <!-- Input -->
+    <input
+      type="text"
+      placeholder="Rechercher une campagne"
+      class="w-full pl-12 pr-4 py-3 text-sm bg-white border border-gray-200 rounded-xl outline-none focus:border-gray-300"
+    />
   </div>
+
+  <!-- Boutons filtres -->
+  <div class="flex items-center gap-3">
+
+    <!-- Filtre Statuts -->
+    <button
+      class="flex items-center gap-2 bg-white border border-gray-200 px-4 py-3 rounded-xl text-sm text-gray-600 hover:bg-gray-50"
+    >
+      <!-- Icône filtre exemple -->
+      <span>
+        <svg width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0.625 0.625H13.125M2.70833 4.79167H11.0417M5.20833 8.95833H8.54167" stroke="#777777" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+      </span>
+      <span class="font-bold">Tous les statuts</span>
+    </button>
+
+    <!-- Filtre Catégories -->
+    <button
+      class="flex items-center gap-2 bg-white border border-gray-200 px-4 py-3 rounded-xl text-sm text-gray-600 hover:bg-gray-50"
+    >
+      <!-- Icône filtre exemple -->
+      <span>
+        <svg width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0.625 0.625H13.125M2.70833 4.79167H11.0417M5.20833 8.95833H8.54167" stroke="#777777" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+      </span>
+      <span class="font-bold">Toutes les catégories</span>
+    </button>
+
+  </div>
+
+</div>
 
 
   <!-- ============================== -->
@@ -272,7 +300,7 @@
     <table class=" table-auto w-full text-sm">
 
       <!-- En-têtes -->
-      <thead class="text-gray-500 border-b border-gray-200">
+      <thead class="text-[#2C3E50] border-b border-gray-200 bg-[#F8FBF9]">
         <tr>
           <th class="text-left py-3">Campagne</th>
           <th class="text-left py-3">Réduction</th>
@@ -293,7 +321,7 @@
           <td class="py-4 flex items-center gap-3">
             <img src="https://via.placeholder.com/40" class="w-10 h-10 rounded-full" />
             <div>
-              <p class="font-medium text-[#2C3E50]">Promotion de lancement</p>
+              <p class=" text-[#2C3E50] font-bold">Promotion de lancement</p>
               <p class="text-xs text-gray-500">Nouvelle campagne d’accueil</p>
             </div>
           </td>
@@ -331,10 +359,29 @@
             </span>
           </td>
 
-          <td class="py-2 gap-5">
-  <span class="cursor-pointer text-gray-600 text-xl">👁‍🗨</span>
-  <span class="cursor-pointer text-green-600 text-xl">✔</span>
-  <span class="cursor-pointer text-red-600 text-xl">✖</span>
+  <td>
+    <div class="flex items-center gap-5">
+      <span class="cursor-pointer text-gray-600 text-xl">
+    <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M20 6.875C20 6.875 16.25 0 10 0C3.75 0 0 6.875 0 6.875C0 6.875 3.75 13.75 10 13.75C16.25 13.75 20 6.875 20 6.875ZM1.46625 6.875C2.06973 5.95573 2.76496 5.1001 3.54125 4.32125C5.15 2.71 7.35 1.25 10 1.25C12.65 1.25 14.8488 2.71 16.46 4.32125C17.2363 5.1001 17.9315 5.95573 18.535 6.875C18.4633 6.98333 18.3821 7.10333 18.2913 7.235C17.8725 7.835 17.2537 8.635 16.46 9.42875C14.8488 11.04 12.6488 12.5 10 12.5C7.35125 12.5 5.15125 11.04 3.54 9.42875C2.76371 8.6499 2.06973 7.79427 1.46625 6.875Z" fill="#6B7280"/>
+<path d="M10 3.75C9.1712 3.75 8.37634 4.07924 7.79029 4.66529C7.20424 5.25134 6.875 6.0462 6.875 6.875C6.875 7.7038 7.20424 8.49866 7.79029 9.08471C8.37634 9.67076 9.1712 10 10 10C10.8288 10 11.6237 9.67076 12.2097 9.08471C12.7958 8.49866 13.125 7.7038 13.125 6.875C13.125 6.0462 12.7958 5.25134 12.2097 4.66529C11.6237 4.07924 10.8288 3.75 10 3.75ZM5.625 6.875C5.625 5.71468 6.08594 4.60188 6.90641 3.78141C7.72688 2.96094 8.83968 2.5 10 2.5C11.1603 2.5 12.2731 2.96094 13.0936 3.78141C13.9141 4.60188 14.375 5.71468 14.375 6.875C14.375 8.03532 13.9141 9.14812 13.0936 9.96859C12.2731 10.7891 11.1603 11.25 10 11.25C8.83968 11.25 7.72688 10.7891 6.90641 9.96859C6.08594 9.14812 5.625 8.03532 5.625 6.875Z" fill="#6B7280"/>
+</svg>
+
+  </span>
+  <span class="cursor-pointer text-green-600 text-xl">
+    <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12.1694 0.274917C12.2547 0.187875 12.3565 0.118727 12.4689 0.0715208C12.5812 0.0243148 12.7019 0 12.8237 0C12.9456 0 13.0663 0.0243148 13.1786 0.0715208C13.291 0.118727 13.3928 0.187875 13.4781 0.274917C13.8356 0.636167 13.8406 1.21992 13.4906 1.58742L6.09936 10.3249C6.01545 10.4171 5.91361 10.4911 5.80009 10.5426C5.68656 10.594 5.56374 10.6218 5.43912 10.6241C5.31451 10.6264 5.19073 10.6033 5.07535 10.5562C4.95998 10.509 4.85543 10.4389 4.76812 10.3499L0.270615 5.79242C0.0971613 5.61552 0 5.37766 0 5.12992C0 4.88217 0.0971613 4.64431 0.270615 4.46742C0.355922 4.38037 0.457738 4.31123 0.570101 4.26402C0.682463 4.21681 0.803114 4.1925 0.92499 4.1925C1.04687 4.1925 1.16752 4.21681 1.27988 4.26402C1.39224 4.31123 1.49406 4.38037 1.57936 4.46742L5.39436 8.33367L12.1444 0.302418L12.1694 0.274917Z" fill="#008D36"/>
+</svg>
+
+  </span>
+  <span class="cursor-pointer text-red-600 text-xl">
+    <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0.183617 0.183617C0.241674 0.125413 0.310643 0.0792341 0.386575 0.047726C0.462506 0.016218 0.543908 0 0.626117 0C0.708326 0 0.789728 0.016218 0.865659 0.047726C0.941591 0.0792341 1.01056 0.125413 1.06862 0.183617L4.37612 3.49237L7.68362 0.183617C7.74173 0.125507 7.81071 0.0794115 7.88664 0.0479627C7.96256 0.0165138 8.04394 0.000327229 8.12612 0.000327229C8.2083 0.000327229 8.28967 0.0165138 8.3656 0.0479627C8.44152 0.0794115 8.51051 0.125507 8.56862 0.183617C8.62673 0.241727 8.67282 0.310713 8.70427 0.386637C8.73572 0.462562 8.75191 0.543937 8.75191 0.626117C8.75191 0.708297 8.73572 0.789672 8.70427 0.865597C8.67282 0.941521 8.62673 1.01051 8.56862 1.06862L5.25987 4.37612L8.56862 7.68362C8.62673 7.74173 8.67282 7.81071 8.70427 7.88664C8.73572 7.96256 8.75191 8.04394 8.75191 8.12612C8.75191 8.2083 8.73572 8.28967 8.70427 8.3656C8.67282 8.44152 8.62673 8.51051 8.56862 8.56862C8.51051 8.62673 8.44152 8.67282 8.3656 8.70427C8.28967 8.73572 8.2083 8.75191 8.12612 8.75191C8.04394 8.75191 7.96256 8.73572 7.88664 8.70427C7.81071 8.67282 7.74173 8.62673 7.68362 8.56862L4.37612 5.25987L1.06862 8.56862C1.01051 8.62673 0.941521 8.67282 0.865597 8.70427C0.789672 8.73572 0.708297 8.75191 0.626117 8.75191C0.543937 8.75191 0.462562 8.73572 0.386637 8.70427C0.310713 8.67282 0.241727 8.62673 0.183617 8.56862C0.125507 8.51051 0.0794115 8.44152 0.0479627 8.3656C0.0165138 8.28967 0.000327229 8.2083 0.000327229 8.12612C0.000327229 8.04394 0.0165138 7.96256 0.0479627 7.88664C0.0794115 7.81071 0.125507 7.74173 0.183617 7.68362L3.49237 4.37612L0.183617 1.06862C0.125413 1.01056 0.0792341 0.941591 0.047726 0.865659C0.016218 0.789728 0 0.708326 0 0.626117C0 0.543908 0.016218 0.462506 0.047726 0.386575C0.0792341 0.310643 0.125413 0.241674 0.183617 0.183617Z" fill="#E94E1B"/>
+</svg>
+
+  </span>
+    </div>
+
 </td>
 
 
@@ -350,6 +397,274 @@
   </div>
 
 </div>
+
+<div class="flex items-center justify-between mb-6">
+
+  <!-- Gauche : retour + titre -->
+  <div class="flex items-center gap-3">
+    <button class="w-10 h-10 bg-white rounded-lg shadow flex items-center justify-center">
+      ←
+    </button>
+
+    <div>
+      <h1 class="text-xl font-bold text-gray-800">Promotion d'été</h1>
+      <p class="text-sm text-gray-500">
+        Catégorie : Mode et Vêtements • Créée le 01/06/2023
+      </p>
+    </div>
+  </div>
+
+  <!-- Droite : boutons -->
+  <div class="flex gap-3">
+    <button class="bg-green-600 text-white px-6 py-2 rounded-lg text-sm font-medium">
+      Valider
+    </button>
+
+    <button class="border border-red-500 text-red-500 px-6 py-2 rounded-lg text-sm font-medium">
+      Bloquer
+    </button>
+  </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="bg-white rounded-xl p-6 shadow-sm mb-6">
+
+  <div class="flex justify-between items-center mb-4">
+    <div class="flex items-center gap-3">
+      <img src="image1.jpg" class="w-10 h-10 rounded-full" />
+      <div>
+        <p class="font-semibold">Détails de la campagne</p>
+        <p class="text-sm text-gray-500">Réduction sur tous les articles d’été</p>
+      </div>
+    </div>
+
+    <span class="bg-gray-100 text-gray-600 text-xs px-3 py-1 rounded-full">
+      • En attente
+    </span>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-sm">
+    <div>
+      <p class="text-gray-500">Réduction</p>
+      <p class="font-bold text-gray-800">15%</p>
+    </div>
+
+    <div>
+      <p class="text-gray-500">Prix initial</p>
+      <p class="font-bold text-gray-800">20000 FCFA</p>
+    </div>
+
+    <div>
+      <p class="text-gray-500">Prix après réduction</p>
+      <p class="font-bold text-gray-800">17000 FCFA</p>
+    </div>
+
+    <div>
+      <p class="text-gray-500">Période</p>
+      <p class="font-bold text-gray-800">Du 01/06/2025 au 31/08/2025</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+
+  <!-- Disponible -->
+  <div class="bg-white rounded-xl p-4 shadow-sm">
+    <p class="text-sm text-gray-600">Coupons disponibles</p>
+    <h2 class="text-2xl font-bold">15</h2>
+
+    <div class="w-full h-2 bg-gray-200 rounded mt-2">
+      <div class="h-2 bg-gray-500 rounded w-[50%]"></div>
+    </div>
+
+    <p class="text-xs text-gray-400 mt-1 text-right">50%</p>
+  </div>
+
+  <!-- Utilisés -->
+  <div class="bg-white rounded-xl p-4 shadow-sm">
+    <p class="text-sm text-gray-600">Coupons utilisés</p>
+    <h2 class="text-2xl font-bold">12</h2>
+
+    <div class="w-full h-2 bg-gray-200 rounded mt-2">
+      <div class="h-2 bg-green-600 rounded w-[40%]"></div>
+    </div>
+
+    <p class="text-xs text-gray-400 mt-1 text-right">40%</p>
+  </div>
+
+  <!-- Expirés -->
+  <div class="bg-white rounded-xl p-4 shadow-sm">
+    <p class="text-sm text-gray-600">Coupons expirés</p>
+    <h2 class="text-2xl font-bold">3</h2>
+
+    <div class="w-full h-2 bg-gray-200 rounded mt-2">
+      <div class="h-2 bg-red-500 rounded w-[10%]"></div>
+    </div>
+
+    <p class="text-xs text-gray-400 mt-1 text-right">10%</p>
+  </div>
+
+</div>
+
+
+
+
+
+
+
+
+<div class="bg-white rounded-xl shadow-sm p-6 mt-6">
+
+  <!-- ✅ Titre + Recherche + Filtres -->
+  <div class="flex items-center justify-between mb-6">
+
+    <!-- Titre -->
+    <h2 class="text-2xl font-bold text-[#2C3E50]">
+      Liste des coupons
+    </h2>
+
+    <!-- Recherche + filtre -->
+    <div class="flex items-center gap-3">
+
+      <!-- Search input -->
+      <div class="flex items-center bg-white border border-gray-200 rounded-lg px-3 py-2">
+        <svg class="w-4 h-4 text-gray-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8" stroke-width="2"></circle>
+          <path d="M21 21L16.65 16.65" stroke-width="2"></path>
+        </svg>
+
+        <input
+          type="text"
+          placeholder="Rechercher un coupon"
+          class="outline-none text-sm w-48"
+        >
+      </div>
+
+      <!-- Filtre -->
+      <button class="flex items-center gap-2 border border-gray-200 px-4 py-2 rounded-lg text-sm bg-white">
+        <svg class="w-4 h-4 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-width="2" d="M3 4h18M6 12h12M10 20h4"/>
+        </svg>
+        Tous les statuts
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ✅ TABLEAU -->
+  <div class="overflow-auto">
+
+    <table class="w-full text-sm">
+
+      <!-- Header -->
+      <thead class="bg-gray-50 text-gray-500 border-b border-gray-200">
+        <tr>
+          <th class="text-left py-3 px-2">Campagne</th>
+          <th class="text-left py-3 px-2">Période</th>
+          <th class="text-left py-3 px-2">Client</th>
+          <th class="text-left py-3 px-2">Date de paiement</th>
+          <th class="text-left py-3 px-2">Mode de paiement</th>
+          <th class="text-left py-3 px-2">Statut</th>
+        </tr>
+      </thead>
+
+      <!-- Body -->
+      <tbody class="divide-y divide-gray-100">
+
+        <!-- Ligne exemple 1 -->
+        <tr class="hover:bg-gray-50">
+
+          <td class="py-4 px-2 flex items-center gap-3">
+            <div class="w-10 h-10 bg-gray-200 rounded flex items-center justify-center">
+             <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M2.42311 2.42489V13.7369H13.7351V2.42489H2.42311ZM16.1582 19.3938V35.5556H0V19.3956L16.1582 19.3938ZM13.7351 21.8187H2.42311V33.1307H13.7351V21.8187ZM10.656 25.1484V29.9964H5.808V25.1484H10.656ZM16.1582 0V16.16H0V0H16.1582ZM10.656 5.75467H5.808V10.6027H10.656V5.75467ZM35.5431 30.1013V35.5538H27.3476V33.1289H33.1182V30.1013H35.5431ZM24.6098 33.1253V35.5502H19.3884V33.1253H24.6098ZM21.8098 19.3831V30.048H19.3867V19.3831H21.8098ZM27.6231 25.1484V27.5698H30.0516V29.9929H25.2V25.1484H27.6231ZM35.5556 24.6222V27.3404H33.1324V24.6204L35.5556 24.6222ZM35.5378 19.4542V21.8791H27.3529V19.4542H35.5378ZM35.5484 0V16.16H19.3902V0H35.5484ZM33.1253 2.42489H21.8151V13.7369H33.1253V2.42489ZM30.0462 5.75467V10.6027H25.1982V5.75467H30.0462Z" fill="black"/>
+</svg>
+
+            </div>
+
+            <div>
+              <p class="font-medium text-[#2C3E50]">SUMMER1006</p>
+              <p class="text-xs text-gray-500">Expire le 31/08/2025</p>
+            </div>
+          </td>
+
+          <td class="px-2 text-gray-500">
+            Du 01/06/2025 au 31/08/2025
+          </td>
+
+          <td class="px-2 text-gray-500">-</td>
+
+          <td class="px-2 text-gray-500">-</td>
+
+          <td class="px-2 text-gray-500">-</td>
+
+          <td class="px-2">
+            <span class="flex items-center gap-1 text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full w-fit">
+              <span class="w-2 h-2 bg-gray-400 rounded-full"></span>
+              Disponible
+            </span>
+          </td>
+
+        </tr>
+
+        <!-- Ligne exemple 2 -->
+        <tr class="hover:bg-gray-50">
+
+          <td class="py-4 px-2 flex items-center gap-3">
+            <div class="w-10 h-10 bg-gray-200 rounded flex items-center justify-center">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M2.42311 2.42489V13.7369H13.7351V2.42489H2.42311ZM16.1582 19.3938V35.5556H0V19.3956L16.1582 19.3938ZM13.7351 21.8187H2.42311V33.1307H13.7351V21.8187ZM10.656 25.1484V29.9964H5.808V25.1484H10.656ZM16.1582 0V16.16H0V0H16.1582ZM10.656 5.75467H5.808V10.6027H10.656V5.75467ZM35.5431 30.1013V35.5538H27.3476V33.1289H33.1182V30.1013H35.5431ZM24.6098 33.1253V35.5502H19.3884V33.1253H24.6098ZM21.8098 19.3831V30.048H19.3867V19.3831H21.8098ZM27.6231 25.1484V27.5698H30.0516V29.9929H25.2V25.1484H27.6231ZM35.5556 24.6222V27.3404H33.1324V24.6204L35.5556 24.6222ZM35.5378 19.4542V21.8791H27.3529V19.4542H35.5378ZM35.5484 0V16.16H19.3902V0H35.5484ZM33.1253 2.42489H21.8151V13.7369H33.1253V2.42489ZM30.0462 5.75467V10.6027H25.1982V5.75467H30.0462Z" fill="black"/>
+</svg>
+
+            </div>
+
+            <div>
+              <p class="font-medium text-[#2C3E50]">SUMMER1004</p>
+              <p class="text-xs text-gray-500">Expire le 31/08/2025</p>
+            </div>
+          </td>
+
+          <td class="px-2 text-gray-500">
+            Du 24/11/2025 au 26/11/2025
+          </td>
+
+          <td class="px-2 text-gray-500">Elimane Ly</td>
+
+          <td class="px-2 text-gray-500">08/10/2025</td>
+
+          <td class="px-2 text-gray-500">Orange Money</td>
+
+          <td class="px-2">
+            <span class="flex items-center gap-1 text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full w-fit">
+              <span class="w-2 h-2 bg-green-600 rounded-full"></span>
+              Utilisé
+            </span>
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+
+
+
+
+
 
 
 </div>
