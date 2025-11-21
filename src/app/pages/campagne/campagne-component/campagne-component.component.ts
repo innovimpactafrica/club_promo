@@ -1,11 +1,12 @@
 import { Component } from '@angular/core';
+import { RouterModule } from '@angular/router';
 import { Chart, registerables } from 'chart.js';
 
 Chart.register(...registerables);
 @Component({
   selector: 'app-campagne-component',
   standalone: true,
-  imports: [],
+  imports: [RouterModule],
   templateUrl: './campagne-component.component.html',
   styleUrl: './campagne-component.component.css'
 })

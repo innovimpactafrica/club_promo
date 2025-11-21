@@ -5,5 +5,5 @@
 
 
 .active-menu {
-  @apply bg-green-100 text-green-600 font-medium;
+  @apply bg-[#008D3614] text-green-600 font-medium;
 }

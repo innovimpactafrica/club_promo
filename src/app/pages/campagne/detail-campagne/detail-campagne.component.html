@@ -1,0 +1,247 @@
+<div class="p-2 space-y-6">
+ <div class="flex items-center justify-between mb-6">
+
+  <!-- Gauche : retour + titre -->
+  <div class="flex items-center gap-3">
+    <button class="w-10 h-10 bg-white rounded-lg shadow flex items-center justify-center">
+      ←
+    </button>
+
+    <div>
+      <h1 class="text-xl font-bold text-gray-800">Promotion d'été</h1>
+      <p class="text-sm text-gray-500">
+        Catégorie : Mode et Vêtements • Créée le 01/06/2023
+      </p>
+    </div>
+  </div>
+
+  <!-- Droite : boutons -->
+  <div class="flex gap-3">
+    <button class="bg-green-600 text-white px-6 py-2 rounded-lg text-sm font-medium">
+      Valider
+    </button>
+
+    <button class="border border-red-500 text-red-500 px-6 py-2 rounded-lg text-sm font-medium">
+      Bloquer
+    </button>
+  </div>
+
+</div>
+<div class="bg-white rounded-xl p-6 shadow-sm mb-6">
+
+  <div class="flex justify-between items-center mb-4">
+    <div class="flex items-center gap-3">
+      <img src="image1.jpg" class="w-10 h-10 rounded-full" />
+      <div>
+        <p class="font-semibold">Détails de la campagne</p>
+        <p class="text-sm text-gray-500">Réduction sur tous les articles d’été</p>
+      </div>
+    </div>
+
+    <span class="bg-gray-100 text-gray-600 text-xs px-3 py-1 rounded-full">
+      • En attente
+    </span>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-sm">
+    <div>
+      <p class="text-gray-500">Réduction</p>
+      <p class="font-bold text-gray-800">15%</p>
+    </div>
+
+    <div>
+      <p class="text-gray-500">Prix initial</p>
+      <p class="font-bold text-gray-800">20000 FCFA</p>
+    </div>
+
+    <div>
+      <p class="text-gray-500">Prix après réduction</p>
+      <p class="font-bold text-gray-800">17000 FCFA</p>
+    </div>
+
+    <div>
+      <p class="text-gray-500">Période</p>
+      <p class="font-bold text-gray-800">Du 01/06/2025 au 31/08/2025</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+
+  <!-- Disponible -->
+  <div class="bg-white rounded-xl p-4 shadow-sm">
+    <p class="text-sm text-gray-600">Coupons disponibles</p>
+    <h2 class="text-2xl font-bold">15</h2>
+
+    <div class="w-full h-2 bg-gray-200 rounded mt-2">
+      <div class="h-2 bg-gray-500 rounded w-[50%]"></div>
+    </div>
+
+    <p class="text-xs text-gray-400 mt-1 text-right">50%</p>
+  </div>
+
+  <!-- Utilisés -->
+  <div class="bg-white rounded-xl p-4 shadow-sm">
+    <p class="text-sm text-gray-600">Coupons utilisés</p>
+    <h2 class="text-2xl font-bold">12</h2>
+
+    <div class="w-full h-2 bg-gray-200 rounded mt-2">
+      <div class="h-2 bg-green-600 rounded w-[40%]"></div>
+    </div>
+
+    <p class="text-xs text-gray-400 mt-1 text-right">40%</p>
+  </div>
+
+  <!-- Expirés -->
+  <div class="bg-white rounded-xl p-4 shadow-sm">
+    <p class="text-sm text-gray-600">Coupons expirés</p>
+    <h2 class="text-2xl font-bold">3</h2>
+
+    <div class="w-full h-2 bg-gray-200 rounded mt-2">
+      <div class="h-2 bg-red-500 rounded w-[10%]"></div>
+    </div>
+
+    <p class="text-xs text-gray-400 mt-1 text-right">10%</p>
+  </div>
+
+</div>
+<div class="bg-white rounded-xl shadow-sm p-6 mt-6">
+
+  <!-- ✅ Titre + Recherche + Filtres -->
+  <div class="flex items-center justify-between mb-6">
+
+    <!-- Titre -->
+    <h2 class="text-2xl font-bold text-[#2C3E50]">
+      Liste des coupons
+    </h2>
+
+    <!-- Recherche + filtre -->
+    <div class="flex items-center gap-3">
+
+      <!-- Search input -->
+      <div class="flex items-center bg-white border border-gray-200 rounded-lg px-3 py-2">
+        <svg class="w-4 h-4 text-gray-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8" stroke-width="2"></circle>
+          <path d="M21 21L16.65 16.65" stroke-width="2"></path>
+        </svg>
+
+        <input
+          type="text"
+          placeholder="Rechercher un coupon"
+          class="outline-none text-sm w-48"
+        >
+      </div>
+
+      <!-- Filtre -->
+      <button class="flex items-center gap-2 border border-gray-200 px-4 py-2 rounded-lg text-sm bg-white">
+        <svg class="w-4 h-4 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-width="2" d="M3 4h18M6 12h12M10 20h4"/>
+        </svg>
+        Tous les statuts
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ✅ TABLEAU -->
+  <div class="overflow-auto">
+
+    <table class="w-full text-sm">
+
+      <!-- Header -->
+      <thead class="bg-gray-50 text-gray-500 border-b border-gray-200">
+        <tr>
+          <th class="text-left py-3 px-2">Campagne</th>
+          <th class="text-left py-3 px-2">Période</th>
+          <th class="text-left py-3 px-2">Client</th>
+          <th class="text-left py-3 px-2">Date de paiement</th>
+          <th class="text-left py-3 px-2">Mode de paiement</th>
+          <th class="text-left py-3 px-2">Statut</th>
+        </tr>
+      </thead>
+
+      <!-- Body -->
+      <tbody class="divide-y divide-gray-100">
+
+        <!-- Ligne exemple 1 -->
+        <tr class="hover:bg-gray-50">
+
+          <td class="py-4 px-2 flex items-center gap-3">
+            <div class="w-10 h-10 bg-gray-200 rounded flex items-center justify-center">
+             <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M2.42311 2.42489V13.7369H13.7351V2.42489H2.42311ZM16.1582 19.3938V35.5556H0V19.3956L16.1582 19.3938ZM13.7351 21.8187H2.42311V33.1307H13.7351V21.8187ZM10.656 25.1484V29.9964H5.808V25.1484H10.656ZM16.1582 0V16.16H0V0H16.1582ZM10.656 5.75467H5.808V10.6027H10.656V5.75467ZM35.5431 30.1013V35.5538H27.3476V33.1289H33.1182V30.1013H35.5431ZM24.6098 33.1253V35.5502H19.3884V33.1253H24.6098ZM21.8098 19.3831V30.048H19.3867V19.3831H21.8098ZM27.6231 25.1484V27.5698H30.0516V29.9929H25.2V25.1484H27.6231ZM35.5556 24.6222V27.3404H33.1324V24.6204L35.5556 24.6222ZM35.5378 19.4542V21.8791H27.3529V19.4542H35.5378ZM35.5484 0V16.16H19.3902V0H35.5484ZM33.1253 2.42489H21.8151V13.7369H33.1253V2.42489ZM30.0462 5.75467V10.6027H25.1982V5.75467H30.0462Z" fill="black"/>
+</svg>
+
+            </div>
+
+            <div>
+              <p class="font-medium text-[#2C3E50]">SUMMER1006</p>
+              <p class="text-xs text-gray-500">Expire le 31/08/2025</p>
+            </div>
+          </td>
+
+          <td class="px-2 text-gray-500">
+            Du 01/06/2025 au 31/08/2025
+          </td>
+
+          <td class="px-2 text-gray-500">-</td>
+
+          <td class="px-2 text-gray-500">-</td>
+
+          <td class="px-2 text-gray-500">-</td>
+
+          <td class="px-2">
+            <span class="flex items-center gap-1 text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full w-fit">
+              <span class="w-2 h-2 bg-gray-400 rounded-full"></span>
+              Disponible
+            </span>
+          </td>
+
+        </tr>
+
+        <!-- Ligne exemple 2 -->
+        <tr class="hover:bg-gray-50">
+
+          <td class="py-4 px-2 flex items-center gap-3">
+            <div class="w-10 h-10 bg-gray-200 rounded flex items-center justify-center">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M2.42311 2.42489V13.7369H13.7351V2.42489H2.42311ZM16.1582 19.3938V35.5556H0V19.3956L16.1582 19.3938ZM13.7351 21.8187H2.42311V33.1307H13.7351V21.8187ZM10.656 25.1484V29.9964H5.808V25.1484H10.656ZM16.1582 0V16.16H0V0H16.1582ZM10.656 5.75467H5.808V10.6027H10.656V5.75467ZM35.5431 30.1013V35.5538H27.3476V33.1289H33.1182V30.1013H35.5431ZM24.6098 33.1253V35.5502H19.3884V33.1253H24.6098ZM21.8098 19.3831V30.048H19.3867V19.3831H21.8098ZM27.6231 25.1484V27.5698H30.0516V29.9929H25.2V25.1484H27.6231ZM35.5556 24.6222V27.3404H33.1324V24.6204L35.5556 24.6222ZM35.5378 19.4542V21.8791H27.3529V19.4542H35.5378ZM35.5484 0V16.16H19.3902V0H35.5484ZM33.1253 2.42489H21.8151V13.7369H33.1253V2.42489ZM30.0462 5.75467V10.6027H25.1982V5.75467H30.0462Z" fill="black"/>
+</svg>
+
+            </div>
+
+            <div>
+              <p class="font-medium text-[#2C3E50]">SUMMER1004</p>
+              <p class="text-xs text-gray-500">Expire le 31/08/2025</p>
+            </div>
+          </td>
+
+          <td class="px-2 text-gray-500">
+            Du 24/11/2025 au 26/11/2025
+          </td>
+
+          <td class="px-2 text-gray-500">Elimane Ly</td>
+
+          <td class="px-2 text-gray-500">08/10/2025</td>
+
+          <td class="px-2 text-gray-500">Orange Money</td>
+
+          <td class="px-2">
+            <span class="flex items-center gap-1 text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full w-fit">
+              <span class="w-2 h-2 bg-green-600 rounded-full"></span>
+              Utilisé
+            </span>
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+</div>
