@@ -1,3 +1,4 @@
+import { NgIf } from '@angular/common';
 import { Component, AfterViewInit } from '@angular/core';
 import { Chart, registerables } from 'chart.js';
 
@@ -6,11 +7,50 @@ Chart.register(...registerables);
 @Component({
   selector: 'app-commission-component',
   standalone: true,
-  imports: [],
+  imports: [NgIf],
   templateUrl: './commission-component.component.html',
   styleUrl: './commission-component.component.css'
 })
 export class CommissionComponentComponent implements AfterViewInit {
+
+  // états des popups
+  showConfirmPopup = false;
+  showSuccessPopup = false;
+
+  // données simulées
+  selectedMerchant = 'Fashion';
+  selectedAmount = '42 500 FCFA';
+
+  // ouvrir popup
+  openConfirmPopup(merchant: string, amount: string) {
+    this.selectedMerchant = merchant;
+    this.selectedAmount = amount;
+    this.showConfirmPopup = true;
+  }
+
+  // fermer popup
+  closeConfirmPopup() {
+    this.showConfirmPopup = false;
+  }
+
+  // confirmer paiement
+  confirmPayment() {
+    this.showConfirmPopup = false;
+    this.showSuccessPopup = true;
+
+    setTimeout(() => {
+      this.showSuccessPopup = false;
+    }, 2000);
+  }
+
+
+
+
+
+
+
+
+
 
   ngAfterViewInit(): void {
     Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
