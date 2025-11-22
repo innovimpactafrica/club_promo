@@ -102,43 +102,6 @@ createLineChart() {
   });
 }
 
-
-
-
-
-createPieChart() {
-  const ctx = document.getElementById('pieChart') as HTMLCanvasElement;
-
-  new Chart(ctx, {
-    type: 'pie',
-
-    data: {
-      labels: [],
-      datasets: [
-        {
-          data: [45, 8, 12],   // ordre du cercle → 45 (haut) → 8 → 12
-          backgroundColor: ['#008D36', '#EF4444', '#EAB308'],
-          borderColor: '#ffffff',
-          borderWidth: 2
-        }
-      ]
-    },
-
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-
-      rotation: -Math.PI / 2,   // 🔥 IMPORTANT → commence en haut
-
-      plugins: {
-        legend: { display: false },
-        tooltip: { enabled: false }
-      }
-    }
-  });
-}
-
-
 createBarChart() {
   const ctx = document.getElementById('barChart') as HTMLCanvasElement;
 
@@ -211,5 +174,75 @@ createBarChart() {
   });
 }
 
+
+createPieChart() {
+  const ctx = document.getElementById('pieChart') as HTMLCanvasElement;
+
+  new Chart(ctx, {
+    type: 'pie',
+    data: {
+      labels: ['Validées', 'Bloquées', 'En attente'],
+      datasets: [
+        {
+          data: [45, 8, 12],
+          backgroundColor: ['#008D36', '#EF4444', '#EAB308'],
+          borderColor: '#ffffff',
+          borderWidth: 2
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      rotation: -Math.PI / 2,
+      layout: {
+        padding: {
+          left: 60,
+          right: 60,
+          top: 40,
+          bottom: 40
+        }
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: { enabled: false }
+      }
+    },
+    plugins: [{
+      id: 'customLabels',
+      afterDatasetsDraw(chart: any) {
+        const { ctx, data } = chart;
+        const meta = chart.getDatasetMeta(0);
+
+        ctx.save();
+        ctx.font = '14px ' + Chart.defaults.font.family;
+
+        data.datasets[0].data.forEach((value: number, index: number) => {
+          const arc = meta.data[index];
+          const label = data.labels[index];
+          const color = data.datasets[0].backgroundColor[index];
+
+          // Calculer l'angle du milieu de la portion
+          const angle = (arc.startAngle + arc.endAngle) / 2;
+
+          // Position du label à l'extérieur du cercle
+          const radius = arc.outerRadius + 30;
+          const x = arc.x + Math.cos(angle) * radius;
+          const y = arc.y + Math.sin(angle) * radius;
+
+          // Alignement du texte selon la position
+          ctx.textAlign = x > arc.x ? 'left' : 'right';
+          ctx.textBaseline = 'middle';
+
+          // Afficher le label avec la couleur correspondante
+          ctx.fillStyle = color;
+          ctx.fillText(`${label}: ${value}`, x, y);
+        });
+
+        ctx.restore();
+      }
+    }]
+  });
+}
 
 }

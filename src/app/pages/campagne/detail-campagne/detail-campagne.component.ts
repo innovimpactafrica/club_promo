@@ -1,11 +1,12 @@
 import { NgIf } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from "@angular/router";
 
 @Component({
   selector: 'app-detail-campagne',
   standalone: true,
-  imports: [NgIf,FormsModule],
+  imports: [NgIf, FormsModule, RouterLink],
   templateUrl: './detail-campagne.component.html',
   styleUrl: './detail-campagne.component.css'
 })

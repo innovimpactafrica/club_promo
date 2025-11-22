@@ -42,6 +42,7 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/campagne/detail-campagne/detail-campagne.component')
             .then(m => m.DetailCampagneComponent),
+            data: { title: 'Campagnes' }
 
       },
 
@@ -64,6 +65,15 @@ export const routes: Routes = [
             data: { title: 'Utilisateurs' }
       },
 
+      //Commissions
+
+      {
+        path: 'commission',
+        loadComponent: () =>
+          import('./pages/commission/commission-component/commission-component.component')
+            .then(m => m.CommissionComponentComponent),
+            data: { title: 'Commissions' }
+      },
 
     ]
   }
