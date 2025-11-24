@@ -27,10 +27,37 @@ export class SidebarComponent {
   }
 
 
-  
-  logout() {
-  // tu vas remplacer ça plus tard
-  console.log('Déconnexion…');
+
+
+
+
+
+
+
+
+
+
+  showLogoutPopup = false;
+
+// ouvrir la popup
+openLogoutPopup() {
+  this.showLogoutPopup = true;
 }
+
+// fermer la popup
+closeLogoutPopup() {
+  this.showLogoutPopup = false;
+}
+
+// confirmer la déconnexion
+confirmLogout() {
+  this.showLogoutPopup = false;
+
+  // 👉 ici plus tard tu pourras appeler ton service logout
+  // pour l’instant on simule le retour vers login
+  window.location.href = '/auth/login';
+}
+
+
 
 }
