@@ -1,8 +1,6 @@
 <div class="min-h-screen bg-[#EFF4EE] p-6">
-
   <!-- 🔙 Retour + Titre + Boutons -->
   <div class="flex items-center justify-between mb-6">
-
     <div class="flex items-center gap-4">
       <a
         routerLink="/utilisateur"
@@ -41,19 +39,18 @@
         Désactiver
       </button>
     </div>
-
   </div>
 
   <!-- ✅ CARTES 30% / 70% -->
   <div class="flex gap-6">
-
     <!-- 🟩 Carte gauche – 30% -->
     <div class="w-[30%] bg-white rounded-2xl shadow-sm p-6 text-center">
-
       <div class="w-full h-32 bg-[#FDF2EF] rounded-xl mb-6"></div>
 
       <div class="relative w-24 h-24 mx-auto -mt-16 mb-4">
-        <div class="w-24 h-24 rounded-full bg-orange-500 flex items-center justify-center text-white font-bold text-xl shadow">
+        <div
+          class="w-24 h-24 rounded-full bg-orange-500 flex items-center justify-center text-white font-bold text-xl shadow"
+        >
           MW
         </div>
 
@@ -84,18 +81,15 @@
       >
         ● Compte inactif
       </span>
-
     </div>
 
     <!-- 🟩 Carte droite – 70% -->
     <div class="bg-white rounded-2xl shadow-sm p-8 w-[70%]">
-
       <h2 class="text-lg font-bold text-[#2C3E50] mb-6">
         Informations personnelles
       </h2>
 
       <div class="grid grid-cols-2 gap-x-12 gap-y-6">
-
         <!-- ✅ Visible SEULEMENT si compte ACTIF -->
         <ng-container *ngIf="isActive">
           <div>
@@ -107,73 +101,50 @@
 
           <div>
             <p class="text-xs text-gray-500 mb-1">Catégorie d’activité</p>
-            <p class="text-sm font-semibold text-gray-800">
-              Shop
-            </p>
+            <p class="text-sm font-semibold text-gray-800">Shop</p>
           </div>
 
           <div>
             <p class="text-xs text-gray-500 mb-1">Prénom et nom</p>
-            <p class="text-sm font-semibold text-gray-800">
-              Baye Ndiaye
-            </p>
+            <p class="text-sm font-semibold text-gray-800">Baye Ndiaye</p>
           </div>
 
           <div>
-            <p class="text-xs text-gray-500 mb-1">Adresse e-mail professionnelle</p>
+            <p class="text-xs text-gray-500 mb-1">
+              Adresse e-mail professionnelle
+            </p>
             <p class="text-sm font-semibold text-gray-800">
               bndiayeelegancebeautysalon.sn
             </p>
           </div>
 
           <div>
-            <p class="text-xs text-gray-500 mb-1">Numéro de téléphone professionnel</p>
-            <p class="text-sm font-semibold text-gray-800">
-              33 888 88 88
+            <p class="text-xs text-gray-500 mb-1">
+              Numéro de téléphone professionnel
             </p>
+            <p class="text-sm font-semibold text-gray-800">33 888 88 88</p>
           </div>
         </ng-container>
 
         <!-- ✅ Visible SEULEMENT si compte INACTIF -->
         <ng-container *ngIf="!isActive">
           <div>
-            <p class="text-xs text-gray-500 mb-1">Adresse e-mail professionnelle</p>
+            <p class="text-xs text-gray-500 mb-1">
+              Adresse e-mail professionnelle
+            </p>
             <p class="text-sm font-semibold text-gray-800">
               moussawadegmail.com
             </p>
           </div>
 
           <div>
-            <p class="text-xs text-gray-500 mb-1">Numéro de téléphone professionnel</p>
-            <p class="text-sm font-semibold text-gray-800">
-              77 123 45 67
+            <p class="text-xs text-gray-500 mb-1">
+              Numéro de téléphone professionnel
             </p>
+            <p class="text-sm font-semibold text-gray-800">77 123 45 67</p>
           </div>
         </ng-container>
-
       </div>
-
     </div>
-
   </div>
-
 </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

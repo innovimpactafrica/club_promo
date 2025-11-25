@@ -1,282 +1,300 @@
 <div class="p-2 space-y-6">
- <div class="flex items-center justify-between mb-6">
-
-  <!-- Gauche : retour + titre -->
-  <div class="flex items-center gap-3">
-    <button class="w-10 h-10 bg-white rounded-lg shadow flex items-center justify-center" routerLink="/campagne">
-      ←
-    </button>
-
-    <div>
-      <h1 class="text-xl font-bold text-gray-800">Promotion d'été</h1>
-      <p class="text-sm text-gray-500">
-        Catégorie : Mode et Vêtements • Créée le 01/06/2023
-      </p>
-    </div>
-  </div>
-
-  <!-- Droite : boutons -->
-  <div class="flex gap-3">
-    <button class="bg-green-600 text-white px-6 py-2 rounded-lg text-sm font-medium" (click)="openValider()">
-      Valider
-    </button>
-
-    <button class="border border-red-500 text-red-500 px-6 py-2 rounded-lg text-sm font-medium" (click)="openRejeter()">
-      Bloquer
-    </button>
-  </div>
-
-</div>
-<div class="bg-white rounded-xl p-6 shadow-sm mb-6">
-
-  <div class="flex justify-between items-center mb-4">
-    <div class="flex items-center gap-3">
-      <img src="image1.jpg" class="w-10 h-10 rounded-full" />
-      <div>
-        <p class="font-semibold">Détails de la campagne</p>
-        <p class="text-sm text-gray-500">Réduction sur tous les articles d’été</p>
-      </div>
-    </div>
-
-    <span class="bg-gray-100 text-gray-600 text-xs px-3 py-1 rounded-full">
-      • En attente
-    </span>
-  </div>
-
-  <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-sm">
-    <div>
-      <p class="text-gray-500">Réduction</p>
-      <p class="font-bold text-gray-800">15%</p>
-    </div>
-
-    <div>
-      <p class="text-gray-500">Prix initial</p>
-      <p class="font-bold text-gray-800">20000 FCFA</p>
-    </div>
-
-    <div>
-      <p class="text-gray-500">Prix après réduction</p>
-      <p class="font-bold text-gray-800">17000 FCFA</p>
-    </div>
-
-    <div>
-      <p class="text-gray-500">Période</p>
-      <p class="font-bold text-gray-800">Du 01/06/2025 au 31/08/2025</p>
-    </div>
-  </div>
-
-</div>
-
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-
-  <!-- Disponible -->
-  <div class="bg-white rounded-xl p-4 shadow-sm">
-    <p class="text-sm text-gray-600">Coupons disponibles</p>
-    <h2 class="text-2xl font-bold">15</h2>
-
-    <div class="w-full h-2 bg-gray-200 rounded mt-2">
-      <div class="h-2 bg-gray-500 rounded w-[50%]"></div>
-    </div>
-
-    <p class="text-xs text-gray-400 mt-1 text-right">50%</p>
-  </div>
-
-  <!-- Utilisés -->
-  <div class="bg-white rounded-xl p-4 shadow-sm">
-    <p class="text-sm text-gray-600">Coupons utilisés</p>
-    <h2 class="text-2xl font-bold">12</h2>
-
-    <div class="w-full h-2 bg-gray-200 rounded mt-2">
-      <div class="h-2 bg-green-600 rounded w-[40%]"></div>
-    </div>
-
-    <p class="text-xs text-gray-400 mt-1 text-right">40%</p>
-  </div>
-
-  <!-- Expirés -->
-  <div class="bg-white rounded-xl p-4 shadow-sm">
-    <p class="text-sm text-gray-600">Coupons expirés</p>
-    <h2 class="text-2xl font-bold">3</h2>
-
-    <div class="w-full h-2 bg-gray-200 rounded mt-2">
-      <div class="h-2 bg-red-500 rounded w-[10%]"></div>
-    </div>
-
-    <p class="text-xs text-gray-400 mt-1 text-right">10%</p>
-  </div>
-
-</div>
-<div class="bg-white rounded-xl shadow-sm p-6 mt-6">
-
-  <!-- ✅ Titre + Recherche + Filtres -->
   <div class="flex items-center justify-between mb-6">
-
-    <!-- Titre -->
-    <h2 class="text-2xl font-bold text-[#2C3E50]">
-      Liste des coupons
-    </h2>
-
-    <!-- Recherche + filtre -->
+    <!-- Gauche : retour + titre -->
     <div class="flex items-center gap-3">
-
-      <!-- Search input -->
-      <div class="flex items-center bg-white border border-gray-200 rounded-lg px-3 py-2">
-        <svg class="w-4 h-4 text-gray-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <circle cx="11" cy="11" r="8" stroke-width="2"></circle>
-          <path d="M21 21L16.65 16.65" stroke-width="2"></path>
-        </svg>
-
-        <input
-          type="text"
-          placeholder="Rechercher un coupon"
-          class="outline-none text-sm w-48"
-        >
-      </div>
-
-      <!-- Filtre -->
-      <button class="flex items-center gap-2 border border-gray-200 px-4 py-2 rounded-lg text-sm bg-white">
-        <svg class="w-4 h-4 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-width="2" d="M3 4h18M6 12h12M10 20h4"/>
-        </svg>
-        Tous les statuts
+      <button
+        class="w-10 h-10 bg-white rounded-lg shadow flex items-center justify-center"
+        routerLink="/campagne"
+      >
+        ←
       </button>
 
+      <div>
+        <h1 class="text-xl font-bold text-gray-800">Promotion d'été</h1>
+        <p class="text-sm text-gray-500">
+          Catégorie : Mode et Vêtements • Créée le 01/06/2023
+        </p>
+      </div>
+    </div>
+
+    <!-- Droite : boutons -->
+    <div class="flex gap-3">
+      <button
+        class="bg-green-600 text-white px-6 py-2 rounded-lg text-sm font-medium"
+        (click)="openValider()"
+      >
+        Valider
+      </button>
+
+      <button
+        class="border border-red-500 text-red-500 px-6 py-2 rounded-lg text-sm font-medium"
+        (click)="openRejeter()"
+      >
+        Bloquer
+      </button>
+    </div>
+  </div>
+  <div class="bg-white rounded-xl p-6 shadow-sm mb-6">
+    <div class="flex justify-between items-center mb-4">
+      <div class="flex items-center gap-3">
+        <img src="image1.jpg" class="w-10 h-10 rounded-full" />
+        <div>
+          <p class="font-semibold">Détails de la campagne</p>
+          <p class="text-sm text-gray-500">
+            Réduction sur tous les articles d’été
+          </p>
+        </div>
+      </div>
+
+      <span class="bg-gray-100 text-gray-600 text-xs px-3 py-1 rounded-full">
+        • En attente
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-sm">
+      <div>
+        <p class="text-gray-500">Réduction</p>
+        <p class="font-bold text-gray-800">15%</p>
+      </div>
+
+      <div>
+        <p class="text-gray-500">Prix initial</p>
+        <p class="font-bold text-gray-800">20000 FCFA</p>
+      </div>
+
+      <div>
+        <p class="text-gray-500">Prix après réduction</p>
+        <p class="font-bold text-gray-800">17000 FCFA</p>
+      </div>
+
+      <div>
+        <p class="text-gray-500">Période</p>
+        <p class="font-bold text-gray-800">Du 01/06/2025 au 31/08/2025</p>
+      </div>
     </div>
   </div>
 
-  <!-- ✅ TABLEAU -->
-  <div class="overflow-auto">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+    <!-- Disponible -->
+    <div class="bg-white rounded-xl p-4 shadow-sm">
+      <p class="text-sm text-gray-600">Coupons disponibles</p>
+      <h2 class="text-2xl font-bold">15</h2>
 
-    <table class="w-full text-sm">
+      <div class="w-full h-2 bg-gray-200 rounded mt-2">
+        <div class="h-2 bg-gray-500 rounded w-[50%]"></div>
+      </div>
 
-      <!-- Header -->
-      <thead class="bg-gray-50 text-gray-500 border-b border-gray-200">
-        <tr>
-          <th class="text-left py-3 px-2">Campagne</th>
-          <th class="text-left py-3 px-2">Période</th>
-          <th class="text-left py-3 px-2">Client</th>
-          <th class="text-left py-3 px-2">Date de paiement</th>
-          <th class="text-left py-3 px-2">Mode de paiement</th>
-          <th class="text-left py-3 px-2">Statut</th>
-        </tr>
-      </thead>
+      <p class="text-xs text-gray-400 mt-1 text-right">50%</p>
+    </div>
 
-      <!-- Body -->
-      <tbody class="divide-y divide-gray-100">
+    <!-- Utilisés -->
+    <div class="bg-white rounded-xl p-4 shadow-sm">
+      <p class="text-sm text-gray-600">Coupons utilisés</p>
+      <h2 class="text-2xl font-bold">12</h2>
 
-        <!-- Ligne exemple 1 -->
-        <tr class="hover:bg-gray-50">
+      <div class="w-full h-2 bg-gray-200 rounded mt-2">
+        <div class="h-2 bg-green-600 rounded w-[40%]"></div>
+      </div>
 
-          <td class="py-4 px-2 flex items-center gap-3">
-            <div class="w-10 h-10 bg-gray-200 rounded flex items-center justify-center">
-             <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M2.42311 2.42489V13.7369H13.7351V2.42489H2.42311ZM16.1582 19.3938V35.5556H0V19.3956L16.1582 19.3938ZM13.7351 21.8187H2.42311V33.1307H13.7351V21.8187ZM10.656 25.1484V29.9964H5.808V25.1484H10.656ZM16.1582 0V16.16H0V0H16.1582ZM10.656 5.75467H5.808V10.6027H10.656V5.75467ZM35.5431 30.1013V35.5538H27.3476V33.1289H33.1182V30.1013H35.5431ZM24.6098 33.1253V35.5502H19.3884V33.1253H24.6098ZM21.8098 19.3831V30.048H19.3867V19.3831H21.8098ZM27.6231 25.1484V27.5698H30.0516V29.9929H25.2V25.1484H27.6231ZM35.5556 24.6222V27.3404H33.1324V24.6204L35.5556 24.6222ZM35.5378 19.4542V21.8791H27.3529V19.4542H35.5378ZM35.5484 0V16.16H19.3902V0H35.5484ZM33.1253 2.42489H21.8151V13.7369H33.1253V2.42489ZM30.0462 5.75467V10.6027H25.1982V5.75467H30.0462Z" fill="black"/>
-</svg>
+      <p class="text-xs text-gray-400 mt-1 text-right">40%</p>
+    </div>
 
-            </div>
+    <!-- Expirés -->
+    <div class="bg-white rounded-xl p-4 shadow-sm">
+      <p class="text-sm text-gray-600">Coupons expirés</p>
+      <h2 class="text-2xl font-bold">3</h2>
 
-            <div>
-              <p class="font-medium text-[#2C3E50]">SUMMER1006</p>
-              <p class="text-xs text-gray-500">Expire le 31/08/2025</p>
-            </div>
-          </td>
+      <div class="w-full h-2 bg-gray-200 rounded mt-2">
+        <div class="h-2 bg-red-500 rounded w-[10%]"></div>
+      </div>
 
-          <td class="px-2 text-gray-500">
-            Du 01/06/2025 au 31/08/2025
-          </td>
-
-          <td class="px-2 text-gray-500">-</td>
-
-          <td class="px-2 text-gray-500">-</td>
-
-          <td class="px-2 text-gray-500">-</td>
-
-          <td class="px-2">
-            <span class="flex items-center gap-1 text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full w-fit">
-              <span class="w-2 h-2 bg-gray-400 rounded-full"></span>
-              Disponible
-            </span>
-          </td>
-
-        </tr>
-
-        <!-- Ligne exemple 2 -->
-        <tr class="hover:bg-gray-50">
-
-          <td class="py-4 px-2 flex items-center gap-3">
-            <div class="w-10 h-10 bg-gray-200 rounded flex items-center justify-center">
-              <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M2.42311 2.42489V13.7369H13.7351V2.42489H2.42311ZM16.1582 19.3938V35.5556H0V19.3956L16.1582 19.3938ZM13.7351 21.8187H2.42311V33.1307H13.7351V21.8187ZM10.656 25.1484V29.9964H5.808V25.1484H10.656ZM16.1582 0V16.16H0V0H16.1582ZM10.656 5.75467H5.808V10.6027H10.656V5.75467ZM35.5431 30.1013V35.5538H27.3476V33.1289H33.1182V30.1013H35.5431ZM24.6098 33.1253V35.5502H19.3884V33.1253H24.6098ZM21.8098 19.3831V30.048H19.3867V19.3831H21.8098ZM27.6231 25.1484V27.5698H30.0516V29.9929H25.2V25.1484H27.6231ZM35.5556 24.6222V27.3404H33.1324V24.6204L35.5556 24.6222ZM35.5378 19.4542V21.8791H27.3529V19.4542H35.5378ZM35.5484 0V16.16H19.3902V0H35.5484ZM33.1253 2.42489H21.8151V13.7369H33.1253V2.42489ZM30.0462 5.75467V10.6027H25.1982V5.75467H30.0462Z" fill="black"/>
-</svg>
-
-            </div>
-
-            <div>
-              <p class="font-medium text-[#2C3E50]">SUMMER1004</p>
-              <p class="text-xs text-gray-500">Expire le 31/08/2025</p>
-            </div>
-          </td>
-
-          <td class="px-2 text-gray-500">
-            Du 24/11/2025 au 26/11/2025
-          </td>
-
-          <td class="px-2 text-gray-500">Elimane Ly</td>
-
-          <td class="px-2 text-gray-500">08/10/2025</td>
-
-          <td class="px-2 text-gray-500">Orange Money</td>
-
-          <td class="px-2">
-            <span class="flex items-center gap-1 text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full w-fit">
-              <span class="w-2 h-2 bg-green-600 rounded-full"></span>
-              Utilisé
-            </span>
-          </td>
-
-        </tr>
-
-      </tbody>
-
-    </table>
-
+      <p class="text-xs text-gray-400 mt-1 text-right">10%</p>
+    </div>
   </div>
+  <div class="bg-white rounded-xl shadow-sm p-6 mt-6">
+    <!-- ✅ Titre + Recherche + Filtres -->
+    <div class="flex items-center justify-between mb-6">
+      <!-- Titre -->
+      <h2 class="text-2xl font-bold text-[#2C3E50]">Liste des coupons</h2>
 
+      <!-- Recherche + filtre -->
+      <div class="flex items-center gap-3">
+        <!-- Search input -->
+        <div
+          class="flex items-center bg-white border border-gray-200 rounded-lg px-3 py-2"
+        >
+          <svg
+            class="w-4 h-4 text-gray-400 mr-2"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <circle cx="11" cy="11" r="8" stroke-width="2"></circle>
+            <path d="M21 21L16.65 16.65" stroke-width="2"></path>
+          </svg>
+
+          <input
+            type="text"
+            placeholder="Rechercher un coupon"
+            class="outline-none text-sm w-48"
+          />
+        </div>
+
+        <!-- Filtre -->
+        <button
+          class="flex items-center gap-2 border border-gray-200 px-4 py-2 rounded-lg text-sm bg-white"
+        >
+          <svg
+            class="w-4 h-4 text-gray-500"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path stroke-width="2" d="M3 4h18M6 12h12M10 20h4" />
+          </svg>
+          Tous les statuts
+        </button>
+      </div>
+    </div>
+
+    <!-- ✅ TABLEAU -->
+    <div class="overflow-auto">
+      <table class="w-full text-sm">
+        <!-- Header -->
+        <thead class="bg-gray-50 text-gray-500 border-b border-gray-200">
+          <tr>
+            <th class="text-left py-3 px-2">Campagne</th>
+            <th class="text-left py-3 px-2">Période</th>
+            <th class="text-left py-3 px-2">Client</th>
+            <th class="text-left py-3 px-2">Date de paiement</th>
+            <th class="text-left py-3 px-2">Mode de paiement</th>
+            <th class="text-left py-3 px-2">Statut</th>
+          </tr>
+        </thead>
+
+        <!-- Body -->
+        <tbody class="divide-y divide-gray-100">
+          <!-- Ligne exemple 1 -->
+          <tr class="hover:bg-gray-50">
+            <td class="py-4 px-2 flex items-center gap-3">
+              <div
+                class="w-10 h-10 bg-gray-200 rounded flex items-center justify-center"
+              >
+                <svg
+                  width="36"
+                  height="36"
+                  viewBox="0 0 36 36"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M2.42311 2.42489V13.7369H13.7351V2.42489H2.42311ZM16.1582 19.3938V35.5556H0V19.3956L16.1582 19.3938ZM13.7351 21.8187H2.42311V33.1307H13.7351V21.8187ZM10.656 25.1484V29.9964H5.808V25.1484H10.656ZM16.1582 0V16.16H0V0H16.1582ZM10.656 5.75467H5.808V10.6027H10.656V5.75467ZM35.5431 30.1013V35.5538H27.3476V33.1289H33.1182V30.1013H35.5431ZM24.6098 33.1253V35.5502H19.3884V33.1253H24.6098ZM21.8098 19.3831V30.048H19.3867V19.3831H21.8098ZM27.6231 25.1484V27.5698H30.0516V29.9929H25.2V25.1484H27.6231ZM35.5556 24.6222V27.3404H33.1324V24.6204L35.5556 24.6222ZM35.5378 19.4542V21.8791H27.3529V19.4542H35.5378ZM35.5484 0V16.16H19.3902V0H35.5484ZM33.1253 2.42489H21.8151V13.7369H33.1253V2.42489ZM30.0462 5.75467V10.6027H25.1982V5.75467H30.0462Z"
+                    fill="black"
+                  />
+                </svg>
+              </div>
+
+              <div>
+                <p class="font-medium text-[#2C3E50]">SUMMER1006</p>
+                <p class="text-xs text-gray-500">Expire le 31/08/2025</p>
+              </div>
+            </td>
+
+            <td class="px-2 text-gray-500">Du 01/06/2025 au 31/08/2025</td>
+
+            <td class="px-2 text-gray-500">-</td>
+
+            <td class="px-2 text-gray-500">-</td>
+
+            <td class="px-2 text-gray-500">-</td>
+
+            <td class="px-2">
+              <span
+                class="flex items-center gap-1 text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full w-fit"
+              >
+                <span class="w-2 h-2 bg-gray-400 rounded-full"></span>
+                Disponible
+              </span>
+            </td>
+          </tr>
+
+          <!-- Ligne exemple 2 -->
+          <tr class="hover:bg-gray-50">
+            <td class="py-4 px-2 flex items-center gap-3">
+              <div
+                class="w-10 h-10 bg-gray-200 rounded flex items-center justify-center"
+              >
+                <svg
+                  width="36"
+                  height="36"
+                  viewBox="0 0 36 36"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M2.42311 2.42489V13.7369H13.7351V2.42489H2.42311ZM16.1582 19.3938V35.5556H0V19.3956L16.1582 19.3938ZM13.7351 21.8187H2.42311V33.1307H13.7351V21.8187ZM10.656 25.1484V29.9964H5.808V25.1484H10.656ZM16.1582 0V16.16H0V0H16.1582ZM10.656 5.75467H5.808V10.6027H10.656V5.75467ZM35.5431 30.1013V35.5538H27.3476V33.1289H33.1182V30.1013H35.5431ZM24.6098 33.1253V35.5502H19.3884V33.1253H24.6098ZM21.8098 19.3831V30.048H19.3867V19.3831H21.8098ZM27.6231 25.1484V27.5698H30.0516V29.9929H25.2V25.1484H27.6231ZM35.5556 24.6222V27.3404H33.1324V24.6204L35.5556 24.6222ZM35.5378 19.4542V21.8791H27.3529V19.4542H35.5378ZM35.5484 0V16.16H19.3902V0H35.5484ZM33.1253 2.42489H21.8151V13.7369H33.1253V2.42489ZM30.0462 5.75467V10.6027H25.1982V5.75467H30.0462Z"
+                    fill="black"
+                  />
+                </svg>
+              </div>
+
+              <div>
+                <p class="font-medium text-[#2C3E50]">SUMMER1004</p>
+                <p class="text-xs text-gray-500">Expire le 31/08/2025</p>
+              </div>
+            </td>
+
+            <td class="px-2 text-gray-500">Du 24/11/2025 au 26/11/2025</td>
+
+            <td class="px-2 text-gray-500">Elimane Ly</td>
+
+            <td class="px-2 text-gray-500">08/10/2025</td>
+
+            <td class="px-2 text-gray-500">Orange Money</td>
+
+            <td class="px-2">
+              <span
+                class="flex items-center gap-1 text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full w-fit"
+              >
+                <span class="w-2 h-2 bg-green-600 rounded-full"></span>
+                Utilisé
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </div>
-
-</div>
-
-
-
-
-
-
-
-
-
-
-
-
 
 <!-- POPUPS DE CONFIRMATION-->
-
-
-
-
-
-<div *ngIf="showValiderPopup"
-     class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-
+<div
+  *ngIf="showValiderPopup"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
+>
   <div class="bg-white rounded-2xl w-[520px] px-12 py-14 text-center shadow-xl">
-
     <!-- Icon -->
     <div class="w-20 h-20 mx-auto mb-6 flex items-center justify-center">
-      <svg width="95" height="95" viewBox="0 0 95 95" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M51.2407 58.166L43.8188 58.166L43.8188 28.4785L51.2407 28.4785L51.2407 58.166Z" fill="#EFBD8E"/>
-<path d="M47.5 65.291C45.3685 65.291 43.6406 67.0189 43.6406 69.1504C43.6406 71.2819 45.3685 73.0098 47.5 73.0098C49.6315 73.0098 51.3594 71.2819 51.3594 69.1504C51.3594 67.0189 49.6315 65.291 47.5 65.291Z" fill="#EFBD8E"/>
-<path d="M47.5 94.9776C59.6972 95.3703 71.5436 90.595 80.446 81.6968C89.3483 72.7986 94.5815 60.5025 95 47.5C94.5815 34.4975 89.3483 22.2014 80.446 13.3032C71.5436 4.40504 59.6972 -0.370316 47.5 0.0224457C35.3028 -0.370316 23.4564 4.40504 14.554 13.3032C5.65166 22.2014 0.418472 34.4975 0 47.5C0.418472 60.5025 5.65166 72.7986 14.554 81.6968C23.4564 90.595 35.3028 95.3703 47.5 94.9776ZM47.5 7.93537C57.7293 7.54133 67.6886 11.4827 75.1994 18.8972C82.7101 26.3117 87.1609 36.5959 87.5781 47.5C87.1609 58.4041 82.7101 68.6883 75.1994 76.1028C67.6886 83.5174 57.7293 87.4587 47.5 87.0646C37.2707 87.4587 27.3114 83.5174 19.8006 76.1028C12.2899 68.6883 7.83908 58.4041 7.42188 47.5C7.83908 36.5959 12.2899 26.3117 19.8006 18.8972C27.3114 11.4827 37.2707 7.54133 47.5 7.93537Z" fill="#EFBD8E"/>
-</svg>
-
+      <svg
+        width="95"
+        height="95"
+        viewBox="0 0 95 95"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M51.2407 58.166L43.8188 58.166L43.8188 28.4785L51.2407 28.4785L51.2407 58.166Z"
+          fill="#EFBD8E"
+        />
+        <path
+          d="M47.5 65.291C45.3685 65.291 43.6406 67.0189 43.6406 69.1504C43.6406 71.2819 45.3685 73.0098 47.5 73.0098C49.6315 73.0098 51.3594 71.2819 51.3594 69.1504C51.3594 67.0189 49.6315 65.291 47.5 65.291Z"
+          fill="#EFBD8E"
+        />
+        <path
+          d="M47.5 94.9776C59.6972 95.3703 71.5436 90.595 80.446 81.6968C89.3483 72.7986 94.5815 60.5025 95 47.5C94.5815 34.4975 89.3483 22.2014 80.446 13.3032C71.5436 4.40504 59.6972 -0.370316 47.5 0.0224457C35.3028 -0.370316 23.4564 4.40504 14.554 13.3032C5.65166 22.2014 0.418472 34.4975 0 47.5C0.418472 60.5025 5.65166 72.7986 14.554 81.6968C23.4564 90.595 35.3028 95.3703 47.5 94.9776ZM47.5 7.93537C57.7293 7.54133 67.6886 11.4827 75.1994 18.8972C82.7101 26.3117 87.1609 36.5959 87.5781 47.5C87.1609 58.4041 82.7101 68.6883 75.1994 76.1028C67.6886 83.5174 57.7293 87.4587 47.5 87.0646C37.2707 87.4587 27.3114 83.5174 19.8006 76.1028C12.2899 68.6883 7.83908 58.4041 7.42188 47.5C7.83908 36.5959 12.2899 26.3117 19.8006 18.8972C27.3114 11.4827 37.2707 7.54133 47.5 7.93537Z"
+          fill="#EFBD8E"
+        />
+      </svg>
     </div>
 
     <!-- Title -->
@@ -285,34 +303,34 @@
     <!-- Text -->
     <p class="text-sm text-gray-600 leading-relaxed mb-8">
       Êtes-vous sûr de vouloir valider la campagne
-      <b>"{{ selectedCampagne }}"</b> ?
-      <br><br>
+      <b>"{{ selectedCampagne }}"</b> ? <br /><br />
       Une notification sera envoyée au marchand et l’action sera journalisée.
     </p>
 
     <!-- Buttons -->
     <div class="flex justify-center gap-6">
-      <button (click)="confirmValider()"
-              class="bg-green-600 text-white px-10 py-3 rounded-lg text-sm font-medium">
+      <button
+        (click)="confirmValider()"
+        class="bg-green-600 text-white px-10 py-3 rounded-lg text-sm font-medium"
+      >
         Confirmer
       </button>
 
-      <button (click)="closeValider()"
-              class="bg-gray-100 px-10 py-3 rounded-lg text-sm font-medium text-gray-600">
+      <button
+        (click)="closeValider()"
+        class="bg-gray-100 px-10 py-3 rounded-lg text-sm font-medium text-gray-600"
+      >
         Annuler
       </button>
     </div>
-
   </div>
-
 </div>
 
-
-<div *ngIf="showRejeterPopup"
-     class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-
+<div
+  *ngIf="showRejeterPopup"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
+>
   <div class="bg-white rounded-2xl w-[600px] px-12 py-12 shadow-xl">
-
     <!-- Header -->
     <div class="flex justify-between items-center mb-6">
       <h2 class="text-2xl font-bold">Bloquer la campagne</h2>
@@ -340,32 +358,41 @@
 
     <!-- Buttons -->
     <div class="flex gap-6">
-      <button (click)="confirmRejet()"
-              class="bg-orange-600 text-white px-10 py-3 rounded-lg text-sm w-full">
+      <button
+        (click)="confirmRejet()"
+        class="bg-orange-600 text-white px-10 py-3 rounded-lg text-sm w-full"
+      >
         Confirmer
       </button>
 
-      <button (click)="closeRejeter()"
-              class="bg-gray-100 px-10 py-3 rounded-lg text-sm w-full text-gray-600">
+      <button
+        (click)="closeRejeter()"
+        class="bg-gray-100 px-10 py-3 rounded-lg text-sm w-full text-gray-600"
+      >
         Annuler
       </button>
     </div>
-
   </div>
-
 </div>
 
-
-<div *ngIf="showSuccessValider"
-     class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-
+<div
+  *ngIf="showSuccessValider"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
+>
   <div class="bg-white rounded-2xl w-[520px] px-12 py-16 text-center shadow-xl">
-
     <div class="w-24 h-24 mx-auto mb-6 flex items-center justify-center">
-      <svg width="95" height="95" viewBox="0 0 95 95" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M70.2452 34.0264C70.9106 34.7294 71.27 35.6677 71.2443 36.6353C71.2186 37.6029 70.81 38.5208 70.1082 39.1875L43.3438 64.7644C42.6518 65.4153 41.736 65.7751 40.7861 65.7692C39.8501 65.7728 38.9494 65.4125 38.2741 64.7644L24.8918 51.976C24.5207 51.6521 24.2188 51.2566 24.0044 50.8131C23.79 50.3696 23.6675 49.8874 23.6442 49.3954C23.6209 48.9033 23.6973 48.4117 23.8689 47.9499C24.0405 47.4882 24.3037 47.0659 24.6426 46.7085C24.9816 46.3511 25.3893 46.0659 25.8413 45.87C26.2932 45.6742 26.7801 45.5718 27.2727 45.5689C27.7653 45.566 28.2534 45.6628 28.7076 45.8534C29.1618 46.044 29.5728 46.3244 29.9159 46.6779L40.7861 57.0457L65.0841 33.8894C65.7871 33.224 66.7254 32.8646 67.693 32.8903C68.6606 32.916 69.5785 33.3246 70.2452 34.0264ZM95 47.5C95 56.8946 92.2142 66.0782 86.9948 73.8896C81.7754 81.7009 74.357 87.7891 65.6775 91.3843C56.998 94.9794 47.4473 95.9201 38.2332 94.0873C29.0191 92.2545 20.5554 87.7305 13.9124 81.0876C7.26945 74.4446 2.74552 65.9809 0.91272 56.7668C-0.920077 47.5527 0.020581 38.002 3.61574 29.3225C7.2109 20.643 13.2991 13.2246 21.1104 8.00519C28.9218 2.78583 38.1054 0 47.5 0C60.0904 0.0241427 72.1582 5.03635 81.0609 13.9391C89.9637 22.8418 94.9759 34.9096 95 47.5ZM87.6923 47.5C87.6923 39.5507 85.3351 31.7799 80.9187 25.1703C76.5023 18.5608 70.2251 13.4092 62.8809 10.3671C55.5368 7.32509 47.4554 6.52915 39.6589 8.07997C31.8623 9.6308 24.7008 13.4587 19.0798 19.0797C13.4588 24.7007 9.63082 31.8623 8.08 39.6589C6.52917 47.4554 7.32511 55.5367 10.3672 62.8809C13.4092 70.2251 18.5608 76.5023 25.1704 80.9187C31.78 85.3351 39.5507 87.6923 47.5 87.6923C58.156 87.6802 68.372 83.4418 75.9069 75.9069C83.4418 68.372 87.6802 58.1559 87.6923 47.5Z" fill="#008D36"/>
-</svg>
-
+      <svg
+        width="95"
+        height="95"
+        viewBox="0 0 95 95"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M70.2452 34.0264C70.9106 34.7294 71.27 35.6677 71.2443 36.6353C71.2186 37.6029 70.81 38.5208 70.1082 39.1875L43.3438 64.7644C42.6518 65.4153 41.736 65.7751 40.7861 65.7692C39.8501 65.7728 38.9494 65.4125 38.2741 64.7644L24.8918 51.976C24.5207 51.6521 24.2188 51.2566 24.0044 50.8131C23.79 50.3696 23.6675 49.8874 23.6442 49.3954C23.6209 48.9033 23.6973 48.4117 23.8689 47.9499C24.0405 47.4882 24.3037 47.0659 24.6426 46.7085C24.9816 46.3511 25.3893 46.0659 25.8413 45.87C26.2932 45.6742 26.7801 45.5718 27.2727 45.5689C27.7653 45.566 28.2534 45.6628 28.7076 45.8534C29.1618 46.044 29.5728 46.3244 29.9159 46.6779L40.7861 57.0457L65.0841 33.8894C65.7871 33.224 66.7254 32.8646 67.693 32.8903C68.6606 32.916 69.5785 33.3246 70.2452 34.0264ZM95 47.5C95 56.8946 92.2142 66.0782 86.9948 73.8896C81.7754 81.7009 74.357 87.7891 65.6775 91.3843C56.998 94.9794 47.4473 95.9201 38.2332 94.0873C29.0191 92.2545 20.5554 87.7305 13.9124 81.0876C7.26945 74.4446 2.74552 65.9809 0.91272 56.7668C-0.920077 47.5527 0.020581 38.002 3.61574 29.3225C7.2109 20.643 13.2991 13.2246 21.1104 8.00519C28.9218 2.78583 38.1054 0 47.5 0C60.0904 0.0241427 72.1582 5.03635 81.0609 13.9391C89.9637 22.8418 94.9759 34.9096 95 47.5ZM87.6923 47.5C87.6923 39.5507 85.3351 31.7799 80.9187 25.1703C76.5023 18.5608 70.2251 13.4092 62.8809 10.3671C55.5368 7.32509 47.4554 6.52915 39.6589 8.07997C31.8623 9.6308 24.7008 13.4587 19.0798 19.0797C13.4588 24.7007 9.63082 31.8623 8.08 39.6589C6.52917 47.4554 7.32511 55.5367 10.3672 62.8809C13.4092 70.2251 18.5608 76.5023 25.1704 80.9187C31.78 85.3351 39.5507 87.6923 47.5 87.6923C58.156 87.6802 68.372 83.4418 75.9069 75.9069C83.4418 68.372 87.6802 58.1559 87.6923 47.5Z"
+          fill="#008D36"
+        />
+      </svg>
     </div>
 
     <h2 class="text-2xl font-bold mb-3">Campagne validée !</h2>
@@ -373,22 +400,27 @@
     <p class="text-base text-gray-500 leading-relaxed">
       Campagne <b>CAMP-2025-001</b> validée avec succès.
     </p>
-
   </div>
-
 </div>
 
-
-<div *ngIf="showSuccessRejeter"
-     class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-
+<div
+  *ngIf="showSuccessRejeter"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
+>
   <div class="bg-white rounded-2xl w-[520px] px-12 py-16 text-center shadow-xl">
-
     <div class="w-24 h-24 mx-auto mb-6 flex items-center justify-center">
-      <svg width="95" height="95" viewBox="0 0 95 95" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M70.2452 34.0264C70.9106 34.7294 71.27 35.6677 71.2443 36.6353C71.2186 37.6029 70.81 38.5208 70.1082 39.1875L43.3438 64.7644C42.6518 65.4153 41.736 65.7751 40.7861 65.7692C39.8501 65.7728 38.9494 65.4125 38.2741 64.7644L24.8918 51.976C24.5207 51.6521 24.2188 51.2566 24.0044 50.8131C23.79 50.3696 23.6675 49.8874 23.6442 49.3954C23.6209 48.9033 23.6973 48.4117 23.8689 47.9499C24.0405 47.4882 24.3037 47.0659 24.6426 46.7085C24.9816 46.3511 25.3893 46.0659 25.8413 45.87C26.2932 45.6742 26.7801 45.5718 27.2727 45.5689C27.7653 45.566 28.2534 45.6628 28.7076 45.8534C29.1618 46.044 29.5728 46.3244 29.9159 46.6779L40.7861 57.0457L65.0841 33.8894C65.7871 33.224 66.7254 32.8646 67.693 32.8903C68.6606 32.916 69.5785 33.3246 70.2452 34.0264ZM95 47.5C95 56.8946 92.2142 66.0782 86.9948 73.8896C81.7754 81.7009 74.357 87.7891 65.6775 91.3843C56.998 94.9794 47.4473 95.9201 38.2332 94.0873C29.0191 92.2545 20.5554 87.7305 13.9124 81.0876C7.26945 74.4446 2.74552 65.9809 0.91272 56.7668C-0.920077 47.5527 0.020581 38.002 3.61574 29.3225C7.2109 20.643 13.2991 13.2246 21.1104 8.00519C28.9218 2.78583 38.1054 0 47.5 0C60.0904 0.0241427 72.1582 5.03635 81.0609 13.9391C89.9637 22.8418 94.9759 34.9096 95 47.5ZM87.6923 47.5C87.6923 39.5507 85.3351 31.7799 80.9187 25.1703C76.5023 18.5608 70.2251 13.4092 62.8809 10.3671C55.5368 7.32509 47.4554 6.52915 39.6589 8.07997C31.8623 9.6308 24.7008 13.4587 19.0798 19.0797C13.4588 24.7007 9.63082 31.8623 8.08 39.6589C6.52917 47.4554 7.32511 55.5367 10.3672 62.8809C13.4092 70.2251 18.5608 76.5023 25.1704 80.9187C31.78 85.3351 39.5507 87.6923 47.5 87.6923C58.156 87.6802 68.372 83.4418 75.9069 75.9069C83.4418 68.372 87.6802 58.1559 87.6923 47.5Z" fill="#008D36"/>
-</svg>
-
+      <svg
+        width="95"
+        height="95"
+        viewBox="0 0 95 95"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M70.2452 34.0264C70.9106 34.7294 71.27 35.6677 71.2443 36.6353C71.2186 37.6029 70.81 38.5208 70.1082 39.1875L43.3438 64.7644C42.6518 65.4153 41.736 65.7751 40.7861 65.7692C39.8501 65.7728 38.9494 65.4125 38.2741 64.7644L24.8918 51.976C24.5207 51.6521 24.2188 51.2566 24.0044 50.8131C23.79 50.3696 23.6675 49.8874 23.6442 49.3954C23.6209 48.9033 23.6973 48.4117 23.8689 47.9499C24.0405 47.4882 24.3037 47.0659 24.6426 46.7085C24.9816 46.3511 25.3893 46.0659 25.8413 45.87C26.2932 45.6742 26.7801 45.5718 27.2727 45.5689C27.7653 45.566 28.2534 45.6628 28.7076 45.8534C29.1618 46.044 29.5728 46.3244 29.9159 46.6779L40.7861 57.0457L65.0841 33.8894C65.7871 33.224 66.7254 32.8646 67.693 32.8903C68.6606 32.916 69.5785 33.3246 70.2452 34.0264ZM95 47.5C95 56.8946 92.2142 66.0782 86.9948 73.8896C81.7754 81.7009 74.357 87.7891 65.6775 91.3843C56.998 94.9794 47.4473 95.9201 38.2332 94.0873C29.0191 92.2545 20.5554 87.7305 13.9124 81.0876C7.26945 74.4446 2.74552 65.9809 0.91272 56.7668C-0.920077 47.5527 0.020581 38.002 3.61574 29.3225C7.2109 20.643 13.2991 13.2246 21.1104 8.00519C28.9218 2.78583 38.1054 0 47.5 0C60.0904 0.0241427 72.1582 5.03635 81.0609 13.9391C89.9637 22.8418 94.9759 34.9096 95 47.5ZM87.6923 47.5C87.6923 39.5507 85.3351 31.7799 80.9187 25.1703C76.5023 18.5608 70.2251 13.4092 62.8809 10.3671C55.5368 7.32509 47.4554 6.52915 39.6589 8.07997C31.8623 9.6308 24.7008 13.4587 19.0798 19.0797C13.4588 24.7007 9.63082 31.8623 8.08 39.6589C6.52917 47.4554 7.32511 55.5367 10.3672 62.8809C13.4092 70.2251 18.5608 76.5023 25.1704 80.9187C31.78 85.3351 39.5507 87.6923 47.5 87.6923C58.156 87.6802 68.372 83.4418 75.9069 75.9069C83.4418 68.372 87.6802 58.1559 87.6923 47.5Z"
+          fill="#008D36"
+        />
+      </svg>
     </div>
 
     <h2 class="text-2xl font-bold mb-3">Campagne bloquée !</h2>
@@ -396,8 +428,5 @@
     <p class="text-base text-gray-500 leading-relaxed">
       Campagne <b>CAMP-2025-001</b> bloquée avec succès.
     </p>
-
   </div>
-
 </div>
-

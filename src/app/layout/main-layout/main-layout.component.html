@@ -1,19 +1,23 @@
 <div class="flex h-screen w-full">
-
-  <!-- SIDEBAR -->
-  <app-sidebar></app-sidebar>
+  <!-- SIDEBAR AVEC ANIMATION -->
+  <div
+    class="transition-all duration-1000 bg-white h-full z-50 md:static md:overflow-hidden fixed top-0 left-0"
+    (click)="$event.stopPropagation()"
+    [class.w-64]="sidebarOpen && !isMobile"
+    [class.w-0]="!sidebarOpen && !isMobile"
+    [class.-translate-x-full]="!sidebarOpen && isMobile"
+    [class.translate-x-0]="sidebarOpen && isMobile"
+  >
+    <div class="w-64 h-full">
+      <app-sidebar></app-sidebar>
+    </div>
+  </div>
 
   <!-- CONTENU DROITE -->
   <div class="flex flex-col flex-1">
-
-    <!-- TOPBAR -->
     <app-topbar></app-topbar>
-
-    <!-- CONTENU DES PAGES -->
     <div class="p-6 overflow-auto bg-[#E8EEE7] h-full">
       <router-outlet></router-outlet>
     </div>
-
   </div>
-
 </div>

@@ -6,24 +6,16 @@ import { BehaviorSubject } from 'rxjs';
 })
 export class TransfererdonnerSidebarTopbarService {
 
-  // ✅ Etat du sidebar (ouvert / fermé)
-  private sidebarState = new BehaviorSubject<boolean>(true);
+  private open = new BehaviorSubject<boolean>(true);
+  open$ = this.open.asObservable();
 
-  // Observable pour écouter les changements
-  sidebarState$ = this.sidebarState.asObservable();
-
-  // ✅ Ouvrir / fermer le sidebar
-  toggleSidebar() {
-    this.sidebarState.next(!this.sidebarState.value);
+  // ouvrir / fermer
+  toggle() {
+    this.open.next(!this.open.value);
   }
 
-  // ✅ Forcer ouverture
-  openSidebar() {
-    this.sidebarState.next(true);
-  }
-
-  // ✅ Forcer fermeture
-  closeSidebar() {
-    this.sidebarState.next(false);
+  // forcer la valeur (true / false)
+  set(value: boolean) {
+    this.open.next(value);
   }
 }

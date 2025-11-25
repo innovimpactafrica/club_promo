@@ -11,21 +11,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 })
 export class SidebarComponent {
 
-  open = false;
-  isDesktop = window.innerWidth >= 1024;
-
-  constructor() {
-    if (this.isDesktop) {
-      this.open = true; // always open on PC
-    }
-  }
-
-  @HostListener('window:resize')
-  onResize() {
-    this.isDesktop = window.innerWidth >= 1024;
-    this.open = this.isDesktop;
-  }
-
+  
 
 
 
