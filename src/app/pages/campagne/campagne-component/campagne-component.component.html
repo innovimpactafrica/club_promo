@@ -4,97 +4,51 @@
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
     <!-- 🟩 CARD 1 : Utilisateurs -->
 
-    <div
-      class="bg-white rounded-2xl shadow-sm p-4 flex flex-col justify-between"
-    >
+    <div class="bg-white rounded-2xl shadow-sm p-4 flex flex-col justify-between">
       <div class="flex items-start justify-between">
         <p class="text-xs text-gray-500">Campagnes</p>
 
         <!-- Icone Figma d'origine -->
-        <div
-          class="bg-white rounded-lg shadow p-1.5 flex items-center justify-center w-9 h-9"
-        >
-          <svg
-            width="22"
-            height="16"
-            viewBox="0 0 22 16"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
+        <div class="bg-white rounded-lg shadow p-1.5 flex items-center justify-center w-9 h-9">
+          <svg width="22" height="16" viewBox="0 0 22 16" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
               d="M12 1V3M12 13V15M12 7V9M1 5C1.79565 5 2.55871 5.31607 3.12132 5.87868C3.68393 6.44129 4 7.20435 4 8C4 8.79565 3.68393 9.55871 3.12132 10.1213C2.55871 10.6839 1.79565 11 1 11V13C1 13.5304 1.21071 14.0391 1.58579 14.4142C1.96086 14.7893 2.46957 15 3 15H19C19.5304 15 20.0391 14.7893 20.4142 14.4142C20.7893 14.0391 21 13.5304 21 13V11C20.2044 11 19.4413 10.6839 18.8787 10.1213C18.3161 9.55871 18 8.79565 18 8C18 7.20435 18.3161 6.44129 18.8787 5.87868C19.4413 5.31607 20.2044 5 21 5V3C21 2.46957 20.7893 1.96086 20.4142 1.58579C20.0391 1.21071 19.5304 1 19 1H3C2.46957 1 1.96086 1.21071 1.58579 1.58579C1.21071 1.96086 1 2.46957 1 3V5Z"
-              stroke="#343A40"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
+              stroke="#343A40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </div>
       </div>
 
       <!-- Valeur -->
       <div>
-        <h2 class="text-xl font-bold text-[#111111]">12</h2>
+        <h2 class="text-xl font-bold text-[#111111]">{{ totalCampagnes }}</h2>
         <div class="flex items-center gap-2 mt-2">
-          <svg
-            width="9"
-            height="9"
-            viewBox="0 0 9 9"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M2.24185 0.194311C2.12123 0.314932 2.04734 0.482553 2.04758 0.666637L2.04758 0.747659C2.04758 1.1163 2.346 1.41473 2.71417 1.41425L6.35651 1.41425L0.195104 7.57566C-0.0651117 7.83587 -0.0651117 8.25825 0.195104 8.51847C0.455319 8.77868 0.877697 8.77868 1.13791 8.51847L7.29932 2.35706L7.29932 5.9994C7.29932 6.36804 7.59775 6.66647 7.96591 6.666L8.04693 6.666C8.41557 6.666 8.714 6.36757 8.71353 5.9994L8.71353 0.666637C8.71353 0.297999 8.4151 -0.000429941 8.04693 4.14546e-05L2.71417 4.12162e-05C2.52985 4.11588e-05 2.36247 0.0736908 2.24185 0.194311Z"
-              fill="#008D36"
-            />
-          </svg>
-
-          <span class="text-xs font-light ml-1 text-green-600">+12%</span>
-          <span class="text-xs text-[#64748B] font-light ml-2">ce mois</span>
+          <span class="text-xs text-[#64748B] font-light">total</span>
         </div>
       </div>
     </div>
 
     <!-- 🟩 CARD 2 : Campagnes actives -->
 
-    <div
-      class="bg-white rounded-2xl shadow-sm p-4 flex flex-col justify-between"
-    >
+    <div class="bg-white rounded-2xl shadow-sm p-4 flex flex-col justify-between">
       <div class="flex items-start justify-between">
         <p class="text-xs text-gray-500">Campagnes en attente</p>
 
-        <div
-          class="bg-white rounded-lg shadow p-1.5 flex items-center justify-center w-9 h-9"
-        >
-          <svg
-            width="29"
-            height="24"
-            viewBox="0 0 29 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
+        <div class="bg-white rounded-lg shadow p-1.5 flex items-center justify-center w-9 h-9">
+          <svg width="29" height="24" viewBox="0 0 29 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
               d="M17 19H4C3.46957 19 2.96086 18.7893 2.58579 18.4142C2.21071 18.0391 2 17.5304 2 17V15C2.79565 15 3.55871 14.6839 4.12132 14.1213C4.68393 13.5587 5 12.7956 5 12C5 11.2044 4.68393 10.4413 4.12132 9.87868C3.55871 9.31607 2.79565 9 2 9V7C2 6.46957 2.21071 5.96086 2.58579 5.58579C2.96086 5.21071 3.46957 5 4 5H20C20.5304 5 21.0391 5.21071 21.4142 5.58579C21.7893 5.96086 22 6.46957 22 7V9C21.2044 9 20.4413 9.31607 19.8787 9.87868C19.3161 10.4413 19 11.2044 19 12M13 5V7M13 17V19M13 11V13"
-              stroke="#EAB308"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
+              stroke="#EAB308" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             <path
               d="M26.0832 16.75C26.0832 17.3688 25.8373 17.9623 25.3998 18.3999C24.9622 18.8375 24.3687 19.0833 23.7498 19.0833C23.131 19.0833 22.5375 18.8375 22.0999 18.3999C21.6623 17.9623 21.4165 17.3688 21.4165 16.75C21.4165 16.1311 21.6623 15.5376 22.0999 15.1C22.5375 14.6625 23.131 14.4166 23.7498 14.4166C24.3687 14.4166 24.9622 14.6625 25.3998 15.1C25.8373 15.5376 26.0832 16.1311 26.0832 16.75Z"
-              fill="#EAB308"
-            />
-            <path
-              fill-rule="evenodd"
-              clip-rule="evenodd"
+              fill="#EAB308" />
+            <path fill-rule="evenodd" clip-rule="evenodd"
               d="M23.75 20.8333C24.2862 20.8333 24.8172 20.7277 25.3126 20.5225C25.808 20.3173 26.2582 20.0165 26.6374 19.6374C27.0165 19.2582 27.3173 18.808 27.5225 18.3126C27.7277 17.8172 27.8333 17.2862 27.8333 16.75C27.8333 16.2138 27.7277 15.6828 27.5225 15.1874C27.3173 14.692 27.0165 14.2418 26.6374 13.8626C26.2582 13.4835 25.808 13.1827 25.3126 12.9775C24.8172 12.7723 24.2862 12.6667 23.75 12.6667C22.667 12.6667 21.6284 13.0969 20.8626 13.8626C20.0969 14.6284 19.6667 15.667 19.6667 16.75C19.6667 17.833 20.0969 18.8716 20.8626 19.6374C21.6284 20.4031 22.667 20.8333 23.75 20.8333ZM23.75 22C24.4394 22 25.1221 21.8642 25.7591 21.6004C26.396 21.3365 26.9748 20.9498 27.4623 20.4623C27.9498 19.9748 28.3365 19.396 28.6004 18.7591C28.8642 18.1221 29 17.4394 29 16.75C29 16.0606 28.8642 15.3779 28.6004 14.7409C28.3365 14.104 27.9498 13.5252 27.4623 13.0377C26.9748 12.5502 26.396 12.1635 25.7591 11.8996C25.1221 11.6358 24.4394 11.5 23.75 11.5C22.3576 11.5 21.0223 12.0531 20.0377 13.0377C19.0531 14.0223 18.5 15.3576 18.5 16.75C18.5 18.1424 19.0531 19.4777 20.0377 20.4623C21.0223 21.4469 22.3576 22 23.75 22Z"
-              fill="#EAB308"
-            />
+              fill="#EAB308" />
           </svg>
         </div>
       </div>
 
-      <h2 class="text-xl font-bold text-[#111111]">08</h2>
+      <h2 class="text-xl font-bold text-[#111111]">{{ totalEnAttente }}</h2>
       <div class="flex items-center gap-2 mt-2">
         <span class="text-xs text-[#64748B] font-light">total</span>
       </div>
@@ -102,82 +56,49 @@
 
     <!-- 🟩 CARD 3 : Revenus mensuels    -->
 
-    <div
-      class="bg-white rounded-2xl shadow-sm p-4 flex flex-col justify-between"
-    >
+    <div class="bg-white rounded-2xl shadow-sm p-4 flex flex-col justify-between">
       <div class="flex items-start justify-between">
         <p class="text-xs text-gray-500">Campagnes validées</p>
 
-        <div
-          class="bg-white rounded-lg shadow p-1.5 flex items-center justify-center w-9 h-9"
-        >
-          <svg
-            width="29"
-            height="24"
-            viewBox="0 0 29 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
+        <div class="bg-white rounded-lg shadow p-1.5 flex items-center justify-center w-9 h-9">
+          <svg width="29" height="24" viewBox="0 0 29 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
               d="M17 19H4C3.46957 19 2.96086 18.7893 2.58579 18.4142C2.21071 18.0391 2 17.5304 2 17V15C2.79565 15 3.55871 14.6839 4.12132 14.1213C4.68393 13.5587 5 12.7956 5 12C5 11.2044 4.68393 10.4413 4.12132 9.87868C3.55871 9.31607 2.79565 9 2 9V7C2 6.46957 2.21071 5.96086 2.58579 5.58579C2.96086 5.21071 3.46957 5 4 5H20C20.5304 5 21.0391 5.21071 21.4142 5.58579C21.7893 5.96086 22 6.46957 22 7V9C21.2044 9 20.4413 9.31607 19.8787 9.87868C19.3161 10.4413 19 11.2044 19 12M13 5V7M13 17V19M13 11V13"
-              stroke="#008D36"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
+              stroke="#008D36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             <path
               d="M29 16.75C29 18.1424 28.4469 19.4777 27.4623 20.4623C26.4777 21.4469 25.1424 22 23.75 22C22.3576 22 21.0223 21.4469 20.0377 20.4623C19.0531 19.4777 18.5 18.1424 18.5 16.75C18.5 15.3576 19.0531 14.0223 20.0377 13.0377C21.0223 12.0531 22.3576 11.5 23.75 11.5C25.1424 11.5 26.4777 12.0531 27.4623 13.0377C28.4469 14.0223 29 15.3576 29 16.75ZM26.3947 14.7616C26.3478 14.7148 26.292 14.6781 26.2306 14.6534C26.1692 14.6288 26.1034 14.6168 26.0372 14.6181C25.9711 14.6195 25.9059 14.6341 25.8455 14.6613C25.7851 14.6884 25.7309 14.7274 25.6859 14.776L23.4068 17.6799L22.0332 16.3057C21.9399 16.2188 21.8165 16.1714 21.689 16.1737C21.5615 16.1759 21.4399 16.2276 21.3497 16.3178C21.2595 16.408 21.2079 16.5296 21.2056 16.6571C21.2034 16.7846 21.2507 16.908 21.3376 17.0013L23.0741 18.7384C23.1208 18.7851 23.1765 18.8219 23.2379 18.8466C23.2992 18.8713 23.3648 18.8834 23.4309 18.8822C23.497 18.881 23.5621 18.8664 23.6225 18.8395C23.6828 18.8125 23.7371 18.7737 23.7822 18.7253L26.4019 15.4506C26.4912 15.3578 26.5406 15.2336 26.5393 15.1048C26.5381 14.9759 26.4864 14.8527 26.3953 14.7616H26.3947Z"
-              fill="#008D36"
-            />
+              fill="#008D36" />
           </svg>
         </div>
       </div>
 
-      <h2 class="text-xl font-bold text-[#111111]">03</h2>
+      <h2 class="text-xl font-bold text-[#111111]">{{ totalValidees }}</h2>
 
       <div class="flex items-center gap-2 mt-2">
         <span class="text-xs text-[#64748B] font-light">total</span>
       </div>
     </div>
     <!-- 🟩 CARD 4 : En attente validation -->
-    <div
-      class="bg-white rounded-2xl shadow-sm p-4 flex flex-col justify-between"
-    >
+    <div class="bg-white rounded-2xl shadow-sm p-4 flex flex-col justify-between">
       <div class="flex items-start justify-between">
         <p class="text-xs text-gray-500">Campagnes bloquées</p>
 
-        <div
-          class="bg-white rounded-lg shadow p-1.5 flex items-center justify-center w-9 h-9"
-        >
-          <svg
-            width="21"
-            height="17"
-            viewBox="0 0 21 17"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
+        <div class="bg-white rounded-lg shadow p-1.5 flex items-center justify-center w-9 h-9">
+          <svg width="21" height="17" viewBox="0 0 21 17" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
               d="M6.78 12L14.28 4.5M0.75 14.25C0.749999 14.6473 0.907623 15.0284 1.18828 15.3096C1.46893 15.5908 1.8497 15.7492 2.247 15.75H18.753C19.1503 15.7492 19.5311 15.5908 19.8117 15.3096C20.0924 15.0284 20.25 14.6473 20.25 14.25V11.199C19.6023 11.0234 19.0305 10.6394 18.6228 10.1064C18.2151 9.57344 17.9942 8.92105 17.9942 8.25C17.9942 7.57895 18.2151 6.92656 18.6228 6.39357C19.0305 5.86058 19.6023 5.47662 20.25 5.301V2.25C20.25 1.85269 20.0924 1.47162 19.8117 1.1904C19.5311 0.909181 19.1503 0.750795 18.753 0.75H2.247C1.8497 0.750795 1.46893 0.909181 1.18828 1.1904C0.907623 1.47162 0.749999 1.85269 0.75 2.25V5.295C1.40283 5.4667 1.98042 5.84976 2.39259 6.38435C2.80475 6.91894 3.02829 7.57497 3.02829 8.25C3.02829 8.92503 2.80475 9.58106 2.39259 10.1157C1.98042 10.6502 1.40283 11.0333 0.75 11.205V14.25Z"
-              stroke="#E94E1B"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
+              stroke="#E94E1B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
             <path
               d="M7.53027 5.99988C7.72919 5.99988 7.91995 5.92086 8.0606 5.78021C8.20126 5.63956 8.28027 5.44879 8.28027 5.24988C8.28027 5.05097 8.20126 4.8602 8.0606 4.71955C7.91995 4.5789 7.72919 4.49988 7.53027 4.49988C7.33136 4.49988 7.1406 4.5789 6.99994 4.71955C6.85929 4.8602 6.78027 5.05097 6.78027 5.24988C6.78027 5.44879 6.85929 5.63956 6.99994 5.78021C7.1406 5.92086 7.33136 5.99988 7.53027 5.99988ZM13.5303 11.9999C13.7292 11.9999 13.92 11.9209 14.0606 11.7802C14.2013 11.6396 14.2803 11.4488 14.2803 11.2499C14.2803 11.051 14.2013 10.8602 14.0606 10.7195C13.92 10.5789 13.7292 10.4999 13.5303 10.4999C13.3314 10.4999 13.1406 10.5789 12.9999 10.7195C12.8593 10.8602 12.7803 11.051 12.7803 11.2499C12.7803 11.4488 12.8593 11.6396 12.9999 11.7802C13.1406 11.9209 13.3314 11.9999 13.5303 11.9999Z"
-              stroke="#E94E1B"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
+              stroke="#E94E1B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </div>
       </div>
 
-      <h2 class="text-xl font-bold text-[#111111]">01</h2>
+      <h2 class="text-xl font-bold text-[#111111]">{{ totalBloquees }}</h2>
 
       <div class="flex items-center gap-2 mt-2">
-        <span class="text-xs text-[#64748B] font-light">ce mois</span>
+        <span class="text-xs text-[#64748B] font-light">total</span>
       </div>
     </div>
   </div>
@@ -211,57 +132,33 @@
   <div class="bg-white rounded-xl shadow-sm p-4 mt-8">
     <!-- 🔍 Barre de recherche + filtres -->
 
-    <div
-      class="flex flex-col lg:flex-row lg:items-center justify-between gap-4"
-    >
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <!-- Champ de recherche -->
       <div class="relative w-full max-w-sm">
         <!-- Icône recherche-->
         <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 14 14"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
               d="M13.1539 12.2073L10.6806 9.75393C11.6407 8.55687 12.1056 7.03747 11.9798 5.50813C11.854 3.9788 11.147 2.55579 10.0043 1.5317C8.86151 0.507604 7.3698 -0.0397263 5.83588 0.00224731C4.30196 0.0442209 2.84241 0.672308 1.75736 1.75736C0.672308 2.84241 0.0442209 4.30196 0.00224731 5.83588C-0.0397263 7.3698 0.507604 8.86151 1.5317 10.0043C2.55579 11.147 3.9788 11.854 5.50813 11.9798C7.03747 12.1056 8.55687 11.6407 9.75393 10.6806L12.2073 13.1339C12.2692 13.1964 12.343 13.246 12.4242 13.2799C12.5055 13.3137 12.5926 13.3311 12.6806 13.3311C12.7686 13.3311 12.8557 13.3137 12.937 13.2799C13.0182 13.246 13.092 13.1964 13.1539 13.1339C13.2741 13.0096 13.3413 12.8435 13.3413 12.6706C13.3413 12.4977 13.2741 12.3316 13.1539 12.2073ZM6.01393 10.6806C5.09095 10.6806 4.1887 10.4069 3.42127 9.89412C2.65384 9.38134 2.0557 8.65251 1.7025 7.79979C1.34929 6.94707 1.25687 6.00876 1.43694 5.10351C1.617 4.19827 2.06146 3.36675 2.7141 2.7141C3.36675 2.06146 4.19827 1.617 5.10351 1.43694C6.00876 1.25687 6.94707 1.34929 7.79979 1.7025C8.65251 2.0557 9.38134 2.65384 9.89412 3.42127C10.4069 4.1887 10.6806 5.09095 10.6806 6.01393C10.6806 7.25161 10.1889 8.43859 9.31376 9.31376C8.43859 10.1889 7.25161 10.6806 6.01393 10.6806Z"
-              fill="#777777"
-            />
+              fill="#777777" />
           </svg>
         </span>
 
         <!-- Input -->
-        <input
-          type="text"
-          placeholder="Rechercher une campagne"
-          class="w-full pl-12 pr-4 py-3 text-sm bg-white border border-gray-200 rounded-xl outline-none focus:border-gray-300"
-        />
+        <input type="text" placeholder="Rechercher une campagne" [(ngModel)]="searchTerm" (input)="onSearchCampagnes()"
+          class="w-full pl-12 pr-4 py-3 text-sm bg-white border border-gray-200 rounded-xl outline-none focus:border-gray-300" />
       </div>
 
       <!-- Boutons filtres -->
       <div class="flex items-center gap-3">
         <!-- Filtre Statuts -->
         <button
-          class="flex items-center gap-2 bg-white border border-gray-200 px-4 py-3 rounded-xl text-sm text-gray-600 hover:bg-gray-50"
-        >
+          class="flex items-center gap-2 bg-white border border-gray-200 px-4 py-3 rounded-xl text-sm text-gray-600 hover:bg-gray-50">
           <!-- Icône filtre exemple -->
           <span>
-            <svg
-              width="14"
-              height="10"
-              viewBox="0 0 14 10"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M0.625 0.625H13.125M2.70833 4.79167H11.0417M5.20833 8.95833H8.54167"
-                stroke="#777777"
-                stroke-width="1.25"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0.625 0.625H13.125M2.70833 4.79167H11.0417M5.20833 8.95833H8.54167" stroke="#777777"
+                stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </span>
           <span class="font-bold">Tous les statuts</span>
@@ -269,24 +166,12 @@
 
         <!-- Filtre Catégories -->
         <button
-          class="flex items-center gap-2 bg-white border border-gray-200 px-4 py-3 rounded-xl text-sm text-gray-600 hover:bg-gray-50"
-        >
+          class="flex items-center gap-2 bg-white border border-gray-200 px-4 py-3 rounded-xl text-sm text-gray-600 hover:bg-gray-50">
           <!-- Icône filtre exemple -->
           <span>
-            <svg
-              width="14"
-              height="10"
-              viewBox="0 0 14 10"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M0.625 0.625H13.125M2.70833 4.79167H11.0417M5.20833 8.95833H8.54167"
-                stroke="#777777"
-                stroke-width="1.25"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0.625 0.625H13.125M2.70833 4.79167H11.0417M5.20833 8.95833H8.54167" stroke="#777777"
+                stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </span>
           <span class="font-bold">Toutes les catégories</span>
@@ -310,325 +195,75 @@
 
         <!-- Corps -->
         <tbody class="divide-y divide-gray-100">
-          <!-- ==== LIGNE 1 ==== -->
-          <tr class="hover:bg-gray-50">
-            <!-- Nom -->
-            <td class="py-4 flex items-center gap-3">
-              <img src="image1.jpg" class="w-10 h-10 rounded-full" />
-              <div>
-                <p class="text-[#2C3E50] font-bold">Promotion de lancement</p>
-                <p class="text-xs text-gray-500">Nouvelle campagne d’accueil</p>
-              </div>
-            </td>
-
-            <td>
-              <span
-                class="bg-orange-100 text-orange-600 px-2 py-1 rounded text-xs"
-                >-30%</span
-              >
-            </td>
-
-            <td>
-              <span class="text-gray-500">Du 24/11/2025 au 26/11/2025</span>
-            </td>
-
-            <td class="min-w-[200px]">
-              <div class="flex items-center gap-3">
-                <span class="text-gray-500 text-xs whitespace-nowrap">
-                  0 / 500
-                </span>
-
-                <!-- Barre de progression (réduite) -->
-                <div class="w-[120px] h-2 bg-gray-200 rounded">
-                  <div
-                    class="h-2 bg-[#0D823B] rounded"
-                    style="width: 10%"
-                  ></div>
-                </div>
-              </div>
-            </td>
-
-            <td class="px-2">
-              <span
-                class="flex items-center gap-1 text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full w-fit"
-              >
-                <span class="w-2 h-2 bg-green-600 rounded-full"></span>
-                Active
-              </span>
-            </td>
-
-            <td>
-              <div class="flex items-center gap-5">
-                <a
-                  routerLink="/detail-campagne"
-                  class="cursor-pointer text-gray-600 text-xl"
-                >
-                  <svg
-                    width="20"
-                    height="14"
-                    viewBox="0 0 20 14"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M20 6.875C20 6.875 16.25 0 10 0C3.75 0 0 6.875 0 6.875C0 6.875 3.75 13.75 10 13.75C16.25 13.75 20 6.875 20 6.875ZM1.46625 6.875C2.06973 5.95573 2.76496 5.1001 3.54125 4.32125C5.15 2.71 7.35 1.25 10 1.25C12.65 1.25 14.8488 2.71 16.46 4.32125C17.2363 5.1001 17.9315 5.95573 18.535 6.875C18.4633 6.98333 18.3821 7.10333 18.2913 7.235C17.8725 7.835 17.2537 8.635 16.46 9.42875C14.8488 11.04 12.6488 12.5 10 12.5C7.35125 12.5 5.15125 11.04 3.54 9.42875C2.76371 8.6499 2.06973 7.79427 1.46625 6.875Z"
-                      fill="#6B7280"
-                    />
-                    <path
-                      d="M10 3.75C9.1712 3.75 8.37634 4.07924 7.79029 4.66529C7.20424 5.25134 6.875 6.0462 6.875 6.875C6.875 7.7038 7.20424 8.49866 7.79029 9.08471C8.37634 9.67076 9.1712 10 10 10C10.8288 10 11.6237 9.67076 12.2097 9.08471C12.7958 8.49866 13.125 7.7038 13.125 6.875C13.125 6.0462 12.7958 5.25134 12.2097 4.66529C11.6237 4.07924 10.8288 3.75 10 3.75ZM5.625 6.875C5.625 5.71468 6.08594 4.60188 6.90641 3.78141C7.72688 2.96094 8.83968 2.5 10 2.5C11.1603 2.5 12.2731 2.96094 13.0936 3.78141C13.9141 4.60188 14.375 5.71468 14.375 6.875C14.375 8.03532 13.9141 9.14812 13.0936 9.96859C12.2731 10.7891 11.1603 11.25 10 11.25C8.83968 11.25 7.72688 10.7891 6.90641 9.96859C6.08594 9.14812 5.625 8.03532 5.625 6.875Z"
-                      fill="#6B7280"
-                    />
-                  </svg>
-                </a>
-                <a
-                  class="cursor-pointer text-green-600 text-xl"
-                  (click)="openValider()"
-                >
-                  <svg
-                    width="14"
-                    height="11"
-                    viewBox="0 0 14 11"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M12.1694 0.274917C12.2547 0.187875 12.3565 0.118727 12.4689 0.0715208C12.5812 0.0243148 12.7019 0 12.8237 0C12.9456 0 13.0663 0.0243148 13.1786 0.0715208C13.291 0.118727 13.3928 0.187875 13.4781 0.274917C13.8356 0.636167 13.8406 1.21992 13.4906 1.58742L6.09936 10.3249C6.01545 10.4171 5.91361 10.4911 5.80009 10.5426C5.68656 10.594 5.56374 10.6218 5.43912 10.6241C5.31451 10.6264 5.19073 10.6033 5.07535 10.5562C4.95998 10.509 4.85543 10.4389 4.76812 10.3499L0.270615 5.79242C0.0971613 5.61552 0 5.37766 0 5.12992C0 4.88217 0.0971613 4.64431 0.270615 4.46742C0.355922 4.38037 0.457738 4.31123 0.570101 4.26402C0.682463 4.21681 0.803114 4.1925 0.92499 4.1925C1.04687 4.1925 1.16752 4.21681 1.27988 4.26402C1.39224 4.31123 1.49406 4.38037 1.57936 4.46742L5.39436 8.33367L12.1444 0.302418L12.1694 0.274917Z"
-                      fill="#008D36"
-                    />
-                  </svg>
-                </a>
-                <a
-                  class="cursor-pointer text-red-600 text-xl"
-                  (click)="openRejeter()"
-                >
-                  <svg
-                    width="9"
-                    height="9"
-                    viewBox="0 0 9 9"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M0.183617 0.183617C0.241674 0.125413 0.310643 0.0792341 0.386575 0.047726C0.462506 0.016218 0.543908 0 0.626117 0C0.708326 0 0.789728 0.016218 0.865659 0.047726C0.941591 0.0792341 1.01056 0.125413 1.06862 0.183617L4.37612 3.49237L7.68362 0.183617C7.74173 0.125507 7.81071 0.0794115 7.88664 0.0479627C7.96256 0.0165138 8.04394 0.000327229 8.12612 0.000327229C8.2083 0.000327229 8.28967 0.0165138 8.3656 0.0479627C8.44152 0.0794115 8.51051 0.125507 8.56862 0.183617C8.62673 0.241727 8.67282 0.310713 8.70427 0.386637C8.73572 0.462562 8.75191 0.543937 8.75191 0.626117C8.75191 0.708297 8.73572 0.789672 8.70427 0.865597C8.67282 0.941521 8.62673 1.01051 8.56862 1.06862L5.25987 4.37612L8.56862 7.68362C8.62673 7.74173 8.67282 7.81071 8.70427 7.88664C8.73572 7.96256 8.75191 8.04394 8.75191 8.12612C8.75191 8.2083 8.73572 8.28967 8.70427 8.3656C8.67282 8.44152 8.62673 8.51051 8.56862 8.56862C8.51051 8.62673 8.44152 8.67282 8.3656 8.70427C8.28967 8.73572 8.2083 8.75191 8.12612 8.75191C8.04394 8.75191 7.96256 8.73572 7.88664 8.70427C7.81071 8.67282 7.74173 8.62673 7.68362 8.56862L4.37612 5.25987L1.06862 8.56862C1.01051 8.62673 0.941521 8.67282 0.865597 8.70427C0.789672 8.73572 0.708297 8.75191 0.626117 8.75191C0.543937 8.75191 0.462562 8.73572 0.386637 8.70427C0.310713 8.67282 0.241727 8.62673 0.183617 8.56862C0.125507 8.51051 0.0794115 8.44152 0.0479627 8.3656C0.0165138 8.28967 0.000327229 8.2083 0.000327229 8.12612C0.000327229 8.04394 0.0165138 7.96256 0.0479627 7.88664C0.0794115 7.81071 0.125507 7.74173 0.183617 7.68362L3.49237 4.37612L0.183617 1.06862C0.125413 1.01056 0.0792341 0.941591 0.047726 0.865659C0.016218 0.789728 0 0.708326 0 0.626117C0 0.543908 0.016218 0.462506 0.047726 0.386575C0.0792341 0.310643 0.125413 0.241674 0.183617 0.183617Z"
-                      fill="#E94E1B"
-                    />
-                  </svg>
-                </a>
-              </div>
-            </td>
+          <tr *ngIf="isLoadingCampagnes">
+            <td colspan="6" class="py-8 text-center text-gray-400">Chargement...</td>
           </tr>
-
-
-          <!-- ==== LIGNE 2 ==== -->
-          <tr class="hover:bg-gray-50">
-            <!-- Nom -->
-            <td class="py-4 flex items-center gap-3">
-              <img src="image1.jpg" class="w-10 h-10 rounded-full" />
-              <div>
-                <p class="text-[#2C3E50] font-bold">Promotion de lancement</p>
-                <p class="text-xs text-gray-500">Nouvelle campagne d’accueil</p>
-              </div>
-            </td>
-
-            <td>
-              <span
-                class="bg-orange-100 text-orange-600 px-2 py-1 rounded text-xs"
-                >-30%</span
-              >
-            </td>
-
-            <td>
-              <span class="text-gray-500">Du 24/11/2025 au 26/11/2025</span>
-            </td>
-
-            <td class="min-w-[200px]">
-              <div class="flex items-center gap-3">
-                <span class="text-gray-500 text-xs whitespace-nowrap">
-                  0 / 500
-                </span>
-
-                <!-- Barre de progression (réduite) -->
-                <div class="w-[120px] h-2 bg-gray-200 rounded">
-                  <div
-                    class="h-2 bg-[#0D823B] rounded"
-                    style="width: 10%"
-                  ></div>
-                </div>
-              </div>
-            </td>
-
-            <td class="px-2">
-              <span
-                class="flex items-center gap-1 text-xs bg-[#edeeef] text-[#6B7280] px-2 py-1 rounded-full w-fit"
-              >
-                <span class="w-2 h-2 bg-[#6B7280] rounded-full"></span>
-                En attente
-              </span>
-            </td>
-
-            <td>
-              <div class="flex items-center gap-5">
-                <a
-                  routerLink="/detail-campagne"
-                  class="cursor-pointer text-gray-600 text-xl"
-                >
-                  <svg
-                    width="20"
-                    height="14"
-                    viewBox="0 0 20 14"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M20 6.875C20 6.875 16.25 0 10 0C3.75 0 0 6.875 0 6.875C0 6.875 3.75 13.75 10 13.75C16.25 13.75 20 6.875 20 6.875ZM1.46625 6.875C2.06973 5.95573 2.76496 5.1001 3.54125 4.32125C5.15 2.71 7.35 1.25 10 1.25C12.65 1.25 14.8488 2.71 16.46 4.32125C17.2363 5.1001 17.9315 5.95573 18.535 6.875C18.4633 6.98333 18.3821 7.10333 18.2913 7.235C17.8725 7.835 17.2537 8.635 16.46 9.42875C14.8488 11.04 12.6488 12.5 10 12.5C7.35125 12.5 5.15125 11.04 3.54 9.42875C2.76371 8.6499 2.06973 7.79427 1.46625 6.875Z"
-                      fill="#6B7280"
-                    />
-                    <path
-                      d="M10 3.75C9.1712 3.75 8.37634 4.07924 7.79029 4.66529C7.20424 5.25134 6.875 6.0462 6.875 6.875C6.875 7.7038 7.20424 8.49866 7.79029 9.08471C8.37634 9.67076 9.1712 10 10 10C10.8288 10 11.6237 9.67076 12.2097 9.08471C12.7958 8.49866 13.125 7.7038 13.125 6.875C13.125 6.0462 12.7958 5.25134 12.2097 4.66529C11.6237 4.07924 10.8288 3.75 10 3.75ZM5.625 6.875C5.625 5.71468 6.08594 4.60188 6.90641 3.78141C7.72688 2.96094 8.83968 2.5 10 2.5C11.1603 2.5 12.2731 2.96094 13.0936 3.78141C13.9141 4.60188 14.375 5.71468 14.375 6.875C14.375 8.03532 13.9141 9.14812 13.0936 9.96859C12.2731 10.7891 11.1603 11.25 10 11.25C8.83968 11.25 7.72688 10.7891 6.90641 9.96859C6.08594 9.14812 5.625 8.03532 5.625 6.875Z"
-                      fill="#6B7280"
-                    />
-                  </svg>
-                </a>
-                <a
-                  class="cursor-pointer text-green-600 text-xl"
-                  (click)="openValider()"
-                >
-                  <svg
-                    width="14"
-                    height="11"
-                    viewBox="0 0 14 11"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M12.1694 0.274917C12.2547 0.187875 12.3565 0.118727 12.4689 0.0715208C12.5812 0.0243148 12.7019 0 12.8237 0C12.9456 0 13.0663 0.0243148 13.1786 0.0715208C13.291 0.118727 13.3928 0.187875 13.4781 0.274917C13.8356 0.636167 13.8406 1.21992 13.4906 1.58742L6.09936 10.3249C6.01545 10.4171 5.91361 10.4911 5.80009 10.5426C5.68656 10.594 5.56374 10.6218 5.43912 10.6241C5.31451 10.6264 5.19073 10.6033 5.07535 10.5562C4.95998 10.509 4.85543 10.4389 4.76812 10.3499L0.270615 5.79242C0.0971613 5.61552 0 5.37766 0 5.12992C0 4.88217 0.0971613 4.64431 0.270615 4.46742C0.355922 4.38037 0.457738 4.31123 0.570101 4.26402C0.682463 4.21681 0.803114 4.1925 0.92499 4.1925C1.04687 4.1925 1.16752 4.21681 1.27988 4.26402C1.39224 4.31123 1.49406 4.38037 1.57936 4.46742L5.39436 8.33367L12.1444 0.302418L12.1694 0.274917Z"
-                      fill="#008D36"
-                    />
-                  </svg>
-                </a>
-                <a
-                  class="cursor-pointer text-red-600 text-xl"
-                  (click)="openRejeter()"
-                >
-                  <svg
-                    width="9"
-                    height="9"
-                    viewBox="0 0 9 9"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M0.183617 0.183617C0.241674 0.125413 0.310643 0.0792341 0.386575 0.047726C0.462506 0.016218 0.543908 0 0.626117 0C0.708326 0 0.789728 0.016218 0.865659 0.047726C0.941591 0.0792341 1.01056 0.125413 1.06862 0.183617L4.37612 3.49237L7.68362 0.183617C7.74173 0.125507 7.81071 0.0794115 7.88664 0.0479627C7.96256 0.0165138 8.04394 0.000327229 8.12612 0.000327229C8.2083 0.000327229 8.28967 0.0165138 8.3656 0.0479627C8.44152 0.0794115 8.51051 0.125507 8.56862 0.183617C8.62673 0.241727 8.67282 0.310713 8.70427 0.386637C8.73572 0.462562 8.75191 0.543937 8.75191 0.626117C8.75191 0.708297 8.73572 0.789672 8.70427 0.865597C8.67282 0.941521 8.62673 1.01051 8.56862 1.06862L5.25987 4.37612L8.56862 7.68362C8.62673 7.74173 8.67282 7.81071 8.70427 7.88664C8.73572 7.96256 8.75191 8.04394 8.75191 8.12612C8.75191 8.2083 8.73572 8.28967 8.70427 8.3656C8.67282 8.44152 8.62673 8.51051 8.56862 8.56862C8.51051 8.62673 8.44152 8.67282 8.3656 8.70427C8.28967 8.73572 8.2083 8.75191 8.12612 8.75191C8.04394 8.75191 7.96256 8.73572 7.88664 8.70427C7.81071 8.67282 7.74173 8.62673 7.68362 8.56862L4.37612 5.25987L1.06862 8.56862C1.01051 8.62673 0.941521 8.67282 0.865597 8.70427C0.789672 8.73572 0.708297 8.75191 0.626117 8.75191C0.543937 8.75191 0.462562 8.73572 0.386637 8.70427C0.310713 8.67282 0.241727 8.62673 0.183617 8.56862C0.125507 8.51051 0.0794115 8.44152 0.0479627 8.3656C0.0165138 8.28967 0.000327229 8.2083 0.000327229 8.12612C0.000327229 8.04394 0.0165138 7.96256 0.0479627 7.88664C0.0794115 7.81071 0.125507 7.74173 0.183617 7.68362L3.49237 4.37612L0.183617 1.06862C0.125413 1.01056 0.0792341 0.941591 0.047726 0.865659C0.016218 0.789728 0 0.708326 0 0.626117C0 0.543908 0.016218 0.462506 0.047726 0.386575C0.0792341 0.310643 0.125413 0.241674 0.183617 0.183617Z"
-                      fill="#E94E1B"
-                    />
-                  </svg>
-                </a>
-              </div>
-            </td>
+          <tr *ngIf="!isLoadingCampagnes && campagnes.length === 0">
+            <td colspan="6" class="py-8 text-center text-gray-400">Aucune campagne trouvée</td>
           </tr>
-
-          <!-- ==== LIGNE 3 ==== -->
-          <tr class="hover:bg-gray-50">
-            <!-- Nom -->
+          <tr *ngFor="let c of campagnes" class="hover:bg-gray-50">
             <td class="py-4 flex items-center gap-3">
-              <img src="image1.jpg" class="w-10 h-10 rounded-full" />
+              <div
+                class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-bold text-sm">
+                {{ c.nom.charAt(0).toUpperCase() || 'C' }}
+              </div>
               <div>
-                <p class="text-[#2C3E50] font-bold">Promotion de lancement</p>
-                <p class="text-xs text-gray-500">Nouvelle campagne d’accueil</p>
+                <p class="text-[#2C3E50] font-bold">{{ c.nom }}</p>
+                <p class="text-xs text-gray-500">{{ c.marchand_nom || c.categorie_nom }}</p>
               </div>
             </td>
 
             <td>
-              <span
-                class="bg-orange-100 text-orange-600 px-2 py-1 rounded text-xs"
-                >-30%</span
-              >
+              <span class="bg-orange-100 text-orange-600 px-2 py-1 rounded text-xs">{{ getReductionLabel(c) }}</span>
             </td>
 
             <td>
-              <span class="text-gray-500">Du 24/11/2025 au 26/11/2025</span>
+              <span class="text-gray-500">{{ c.cree_le | date:'dd/MM/yyyy' }}</span>
             </td>
 
             <td class="min-w-[200px]">
               <div class="flex items-center gap-3">
                 <span class="text-gray-500 text-xs whitespace-nowrap">
-                  0 / 500
+                  {{ c.total_coupons }} coupons
                 </span>
-
-                <!-- Barre de progression (réduite) -->
-                <div class="w-[120px] h-2 bg-gray-200 rounded">
-                  <div
-                    class="h-2 bg-[#0D823B] rounded"
-                    style="width: 10%"
-                  ></div>
-                </div>
               </div>
             </td>
 
             <td class="px-2">
-             <span
-                class="flex items-center gap-1 text-xs bg-[#edeeef] text-[#003B8D] px-2 py-1 rounded-full w-fit"
-              >
-                <span class="w-2 h-2 bg-[#003B8D] rounded-full"></span>
-                Terminer
+              <span
+                [class]="'flex items-center gap-1 text-xs px-2 py-1 rounded-full w-fit ' + getStatutClass(c.statut)">
+                <span [class]="'w-2 h-2 rounded-full ' + getStatutDotClass(c.statut)"></span>
+                {{ getStatutLabel(c.statut) }}
               </span>
             </td>
 
             <td>
               <div class="flex items-center gap-5">
-                <a
-                  routerLink="/detail-campagne"
-                  class="cursor-pointer text-gray-600 text-xl"
-                >
-                  <svg
-                    width="20"
-                    height="14"
-                    viewBox="0 0 20 14"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
+                <a [routerLink]="['/detail-campagne', c.id]" class="cursor-pointer text-gray-600 text-xl">
+                  <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+
                     <path
                       d="M20 6.875C20 6.875 16.25 0 10 0C3.75 0 0 6.875 0 6.875C0 6.875 3.75 13.75 10 13.75C16.25 13.75 20 6.875 20 6.875ZM1.46625 6.875C2.06973 5.95573 2.76496 5.1001 3.54125 4.32125C5.15 2.71 7.35 1.25 10 1.25C12.65 1.25 14.8488 2.71 16.46 4.32125C17.2363 5.1001 17.9315 5.95573 18.535 6.875C18.4633 6.98333 18.3821 7.10333 18.2913 7.235C17.8725 7.835 17.2537 8.635 16.46 9.42875C14.8488 11.04 12.6488 12.5 10 12.5C7.35125 12.5 5.15125 11.04 3.54 9.42875C2.76371 8.6499 2.06973 7.79427 1.46625 6.875Z"
-                      fill="#6B7280"
-                    />
+                      fill="#6B7280" />
                     <path
                       d="M10 3.75C9.1712 3.75 8.37634 4.07924 7.79029 4.66529C7.20424 5.25134 6.875 6.0462 6.875 6.875C6.875 7.7038 7.20424 8.49866 7.79029 9.08471C8.37634 9.67076 9.1712 10 10 10C10.8288 10 11.6237 9.67076 12.2097 9.08471C12.7958 8.49866 13.125 7.7038 13.125 6.875C13.125 6.0462 12.7958 5.25134 12.2097 4.66529C11.6237 4.07924 10.8288 3.75 10 3.75ZM5.625 6.875C5.625 5.71468 6.08594 4.60188 6.90641 3.78141C7.72688 2.96094 8.83968 2.5 10 2.5C11.1603 2.5 12.2731 2.96094 13.0936 3.78141C13.9141 4.60188 14.375 5.71468 14.375 6.875C14.375 8.03532 13.9141 9.14812 13.0936 9.96859C12.2731 10.7891 11.1603 11.25 10 11.25C8.83968 11.25 7.72688 10.7891 6.90641 9.96859C6.08594 9.14812 5.625 8.03532 5.625 6.875Z"
-                      fill="#6B7280"
-                    />
+                      fill="#6B7280" />
                   </svg>
                 </a>
-                <a
-                  class="cursor-pointer text-green-600 text-xl"
-                  (click)="openValider()"
-                >
-                  <svg
-                    width="14"
-                    height="11"
-                    viewBox="0 0 14 11"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
+                <a *ngIf="c.statut === 'en_attente'" class="cursor-pointer text-green-600 text-xl"
+                  (click)="openValider(c)">
+                  <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
                       d="M12.1694 0.274917C12.2547 0.187875 12.3565 0.118727 12.4689 0.0715208C12.5812 0.0243148 12.7019 0 12.8237 0C12.9456 0 13.0663 0.0243148 13.1786 0.0715208C13.291 0.118727 13.3928 0.187875 13.4781 0.274917C13.8356 0.636167 13.8406 1.21992 13.4906 1.58742L6.09936 10.3249C6.01545 10.4171 5.91361 10.4911 5.80009 10.5426C5.68656 10.594 5.56374 10.6218 5.43912 10.6241C5.31451 10.6264 5.19073 10.6033 5.07535 10.5562C4.95998 10.509 4.85543 10.4389 4.76812 10.3499L0.270615 5.79242C0.0971613 5.61552 0 5.37766 0 5.12992C0 4.88217 0.0971613 4.64431 0.270615 4.46742C0.355922 4.38037 0.457738 4.31123 0.570101 4.26402C0.682463 4.21681 0.803114 4.1925 0.92499 4.1925C1.04687 4.1925 1.16752 4.21681 1.27988 4.26402C1.39224 4.31123 1.49406 4.38037 1.57936 4.46742L5.39436 8.33367L12.1444 0.302418L12.1694 0.274917Z"
-                      fill="#008D36"
-                    />
+                      fill="#008D36" />
                   </svg>
                 </a>
-                <a
-                  class="cursor-pointer text-red-600 text-xl"
-                  (click)="openRejeter()"
-                >
-                  <svg
-                    width="9"
-                    height="9"
-                    viewBox="0 0 9 9"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
+                <a *ngIf="c.statut === 'en_attente'" class="cursor-pointer text-red-600 text-xl"
+                  (click)="openRejeter(c)">
+                  <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
                       d="M0.183617 0.183617C0.241674 0.125413 0.310643 0.0792341 0.386575 0.047726C0.462506 0.016218 0.543908 0 0.626117 0C0.708326 0 0.789728 0.016218 0.865659 0.047726C0.941591 0.0792341 1.01056 0.125413 1.06862 0.183617L4.37612 3.49237L7.68362 0.183617C7.74173 0.125507 7.81071 0.0794115 7.88664 0.0479627C7.96256 0.0165138 8.04394 0.000327229 8.12612 0.000327229C8.2083 0.000327229 8.28967 0.0165138 8.3656 0.0479627C8.44152 0.0794115 8.51051 0.125507 8.56862 0.183617C8.62673 0.241727 8.67282 0.310713 8.70427 0.386637C8.73572 0.462562 8.75191 0.543937 8.75191 0.626117C8.75191 0.708297 8.73572 0.789672 8.70427 0.865597C8.67282 0.941521 8.62673 1.01051 8.56862 1.06862L5.25987 4.37612L8.56862 7.68362C8.62673 7.74173 8.67282 7.81071 8.70427 7.88664C8.73572 7.96256 8.75191 8.04394 8.75191 8.12612C8.75191 8.2083 8.73572 8.28967 8.70427 8.3656C8.67282 8.44152 8.62673 8.51051 8.56862 8.56862C8.51051 8.62673 8.44152 8.67282 8.3656 8.70427C8.28967 8.73572 8.2083 8.75191 8.12612 8.75191C8.04394 8.75191 7.96256 8.73572 7.88664 8.70427C7.81071 8.67282 7.74173 8.62673 7.68362 8.56862L4.37612 5.25987L1.06862 8.56862C1.01051 8.62673 0.941521 8.67282 0.865597 8.70427C0.789672 8.73572 0.708297 8.75191 0.626117 8.75191C0.543937 8.75191 0.462562 8.73572 0.386637 8.70427C0.310713 8.67282 0.241727 8.62673 0.183617 8.56862C0.125507 8.51051 0.0794115 8.44152 0.0479627 8.3656C0.0165138 8.28967 0.000327229 8.2083 0.000327229 8.12612C0.000327229 8.04394 0.0165138 7.96256 0.0479627 7.88664C0.0794115 7.81071 0.125507 7.74173 0.183617 7.68362L3.49237 4.37612L0.183617 1.06862C0.125413 1.01056 0.0792341 0.941591 0.047726 0.865659C0.016218 0.789728 0 0.708326 0 0.626117C0 0.543908 0.016218 0.462506 0.047726 0.386575C0.0792341 0.310643 0.125413 0.241674 0.183617 0.183617Z"
-                      fill="#E94E1B"
-                    />
+                      fill="#E94E1B" />
                   </svg>
                 </a>
               </div>
@@ -637,37 +272,47 @@
         </tbody>
       </table>
     </div>
+
+    <!-- Pagination -->
+    <div *ngIf="totalCampagnePages > 1" class="flex items-center justify-between mt-6">
+      <p class="text-sm text-gray-500">
+        Page {{ campagnePagination.page }} sur {{ totalCampagnePages }} ({{ campagnePagination.total }} résultats)
+      </p>
+      <div class="flex items-center gap-2">
+        <button (click)="onCampagnePageChange(campagnePagination.page - 1)" [disabled]="campagnePagination.page <= 1"
+          class="px-3 py-1 rounded-lg border border-gray-200 text-sm disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50">
+          Précédent
+        </button>
+        <button *ngFor="let p of [].constructor(totalCampagnePages); let i = index"
+          (click)="onCampagnePageChange(i + 1)" [class]="campagnePagination.page === i + 1
+            ? 'px-3 py-1 rounded-lg bg-orange-600 text-white text-sm'
+            : 'px-3 py-1 rounded-lg border border-gray-200 text-sm hover:bg-gray-50'">
+          {{ i + 1 }}
+        </button>
+        <button (click)="onCampagnePageChange(campagnePagination.page + 1)"
+          [disabled]="campagnePagination.page >= totalCampagnePages"
+          class="px-3 py-1 rounded-lg border border-gray-200 text-sm disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50">
+          Suivant
+        </button>
+      </div>
+    </div>
   </div>
 </div>
 
 <!-- POPUPS DE CONFIRMATION HORS DU DIV PRINCIPALE -->
 
-<div
-  *ngIf="showValiderPopup"
-  class="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
->
+<div *ngIf="showValiderPopup" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
   <div class="bg-white rounded-2xl w-[520px] px-12 py-14 text-center shadow-xl">
     <!-- Icon -->
     <div class="w-20 h-20 mx-auto mb-6 flex items-center justify-center">
-      <svg
-        width="95"
-        height="95"
-        viewBox="0 0 95 95"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M51.2407 58.166L43.8188 58.166L43.8188 28.4785L51.2407 28.4785L51.2407 58.166Z"
-          fill="#EFBD8E"
-        />
+      <svg width="95" height="95" viewBox="0 0 95 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M51.2407 58.166L43.8188 58.166L43.8188 28.4785L51.2407 28.4785L51.2407 58.166Z" fill="#EFBD8E" />
         <path
           d="M47.5 65.291C45.3685 65.291 43.6406 67.0189 43.6406 69.1504C43.6406 71.2819 45.3685 73.0098 47.5 73.0098C49.6315 73.0098 51.3594 71.2819 51.3594 69.1504C51.3594 67.0189 49.6315 65.291 47.5 65.291Z"
-          fill="#EFBD8E"
-        />
+          fill="#EFBD8E" />
         <path
           d="M47.5 94.9776C59.6972 95.3703 71.5436 90.595 80.446 81.6968C89.3483 72.7986 94.5815 60.5025 95 47.5C94.5815 34.4975 89.3483 22.2014 80.446 13.3032C71.5436 4.40504 59.6972 -0.370316 47.5 0.0224457C35.3028 -0.370316 23.4564 4.40504 14.554 13.3032C5.65166 22.2014 0.418472 34.4975 0 47.5C0.418472 60.5025 5.65166 72.7986 14.554 81.6968C23.4564 90.595 35.3028 95.3703 47.5 94.9776ZM47.5 7.93537C57.7293 7.54133 67.6886 11.4827 75.1994 18.8972C82.7101 26.3117 87.1609 36.5959 87.5781 47.5C87.1609 58.4041 82.7101 68.6883 75.1994 76.1028C67.6886 83.5174 57.7293 87.4587 47.5 87.0646C37.2707 87.4587 27.3114 83.5174 19.8006 76.1028C12.2899 68.6883 7.83908 58.4041 7.42188 47.5C7.83908 36.5959 12.2899 26.3117 19.8006 18.8972C27.3114 11.4827 37.2707 7.54133 47.5 7.93537Z"
-          fill="#EFBD8E"
-        />
+          fill="#EFBD8E" />
       </svg>
     </div>
 
@@ -683,27 +328,18 @@
 
     <!-- Buttons -->
     <div class="flex justify-center gap-6">
-      <button
-        (click)="confirmValider()"
-        class="bg-green-600 text-white px-10 py-3 rounded-lg text-sm font-medium"
-      >
+      <button (click)="confirmValider()" class="bg-green-600 text-white px-10 py-3 rounded-lg text-sm font-medium">
         Confirmer
       </button>
 
-      <button
-        (click)="closeValider()"
-        class="bg-gray-100 px-10 py-3 rounded-lg text-sm font-medium text-gray-600"
-      >
+      <button (click)="closeValider()" class="bg-gray-100 px-10 py-3 rounded-lg text-sm font-medium text-gray-600">
         Annuler
       </button>
     </div>
   </div>
 </div>
 
-<div
-  *ngIf="showRejeterPopup"
-  class="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
->
+<div *ngIf="showRejeterPopup" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
   <div class="bg-white rounded-2xl w-[600px] px-12 py-12 shadow-xl">
     <!-- Header -->
     <div class="flex justify-between items-center mb-6">
@@ -723,49 +359,29 @@
     </label>
 
     <!-- Textarea -->
-    <textarea
-      [(ngModel)]="motifRejet"
-      rows="4"
-      class="w-full border rounded-lg p-4 text-sm text-gray-700 mb-10"
-      placeholder="Expliquez pourquoi cette campagne ne peut pas être validée..."
-    ></textarea>
+    <textarea [(ngModel)]="motifRejet" rows="4" class="w-full border rounded-lg p-4 text-sm text-gray-700 mb-10"
+      placeholder="Expliquez pourquoi cette campagne ne peut pas être validée..."></textarea>
 
     <!-- Buttons -->
     <div class="flex gap-6">
-      <button
-        (click)="confirmRejet()"
-        class="bg-orange-600 text-white px-10 py-3 rounded-lg text-sm w-full"
-      >
+      <button (click)="confirmRejet()" class="bg-orange-600 text-white px-10 py-3 rounded-lg text-sm w-full">
         Confirmer
       </button>
 
-      <button
-        (click)="closeRejeter()"
-        class="bg-gray-100 px-10 py-3 rounded-lg text-sm w-full text-gray-600"
-      >
+      <button (click)="closeRejeter()" class="bg-gray-100 px-10 py-3 rounded-lg text-sm w-full text-gray-600">
         Annuler
       </button>
     </div>
   </div>
 </div>
 
-<div
-  *ngIf="showSuccessValider"
-  class="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
->
+<div *ngIf="showSuccessValider" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
   <div class="bg-white rounded-2xl w-[520px] px-12 py-16 text-center shadow-xl">
     <div class="w-24 h-24 mx-auto mb-6 flex items-center justify-center">
-      <svg
-        width="95"
-        height="95"
-        viewBox="0 0 95 95"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
+      <svg width="95" height="95" viewBox="0 0 95 95" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
           d="M70.2452 34.0264C70.9106 34.7294 71.27 35.6677 71.2443 36.6353C71.2186 37.6029 70.81 38.5208 70.1082 39.1875L43.3438 64.7644C42.6518 65.4153 41.736 65.7751 40.7861 65.7692C39.8501 65.7728 38.9494 65.4125 38.2741 64.7644L24.8918 51.976C24.5207 51.6521 24.2188 51.2566 24.0044 50.8131C23.79 50.3696 23.6675 49.8874 23.6442 49.3954C23.6209 48.9033 23.6973 48.4117 23.8689 47.9499C24.0405 47.4882 24.3037 47.0659 24.6426 46.7085C24.9816 46.3511 25.3893 46.0659 25.8413 45.87C26.2932 45.6742 26.7801 45.5718 27.2727 45.5689C27.7653 45.566 28.2534 45.6628 28.7076 45.8534C29.1618 46.044 29.5728 46.3244 29.9159 46.6779L40.7861 57.0457L65.0841 33.8894C65.7871 33.224 66.7254 32.8646 67.693 32.8903C68.6606 32.916 69.5785 33.3246 70.2452 34.0264ZM95 47.5C95 56.8946 92.2142 66.0782 86.9948 73.8896C81.7754 81.7009 74.357 87.7891 65.6775 91.3843C56.998 94.9794 47.4473 95.9201 38.2332 94.0873C29.0191 92.2545 20.5554 87.7305 13.9124 81.0876C7.26945 74.4446 2.74552 65.9809 0.91272 56.7668C-0.920077 47.5527 0.020581 38.002 3.61574 29.3225C7.2109 20.643 13.2991 13.2246 21.1104 8.00519C28.9218 2.78583 38.1054 0 47.5 0C60.0904 0.0241427 72.1582 5.03635 81.0609 13.9391C89.9637 22.8418 94.9759 34.9096 95 47.5ZM87.6923 47.5C87.6923 39.5507 85.3351 31.7799 80.9187 25.1703C76.5023 18.5608 70.2251 13.4092 62.8809 10.3671C55.5368 7.32509 47.4554 6.52915 39.6589 8.07997C31.8623 9.6308 24.7008 13.4587 19.0798 19.0797C13.4588 24.7007 9.63082 31.8623 8.08 39.6589C6.52917 47.4554 7.32511 55.5367 10.3672 62.8809C13.4092 70.2251 18.5608 76.5023 25.1704 80.9187C31.78 85.3351 39.5507 87.6923 47.5 87.6923C58.156 87.6802 68.372 83.4418 75.9069 75.9069C83.4418 68.372 87.6802 58.1559 87.6923 47.5Z"
-          fill="#008D36"
-        />
+          fill="#008D36" />
       </svg>
     </div>
 
@@ -777,23 +393,13 @@
   </div>
 </div>
 
-<div
-  *ngIf="showSuccessRejeter"
-  class="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
->
+<div *ngIf="showSuccessRejeter" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
   <div class="bg-white rounded-2xl w-[520px] px-12 py-16 text-center shadow-xl">
     <div class="w-24 h-24 mx-auto mb-6 flex items-center justify-center">
-      <svg
-        width="95"
-        height="95"
-        viewBox="0 0 95 95"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
+      <svg width="95" height="95" viewBox="0 0 95 95" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
           d="M70.2452 34.0264C70.9106 34.7294 71.27 35.6677 71.2443 36.6353C71.2186 37.6029 70.81 38.5208 70.1082 39.1875L43.3438 64.7644C42.6518 65.4153 41.736 65.7751 40.7861 65.7692C39.8501 65.7728 38.9494 65.4125 38.2741 64.7644L24.8918 51.976C24.5207 51.6521 24.2188 51.2566 24.0044 50.8131C23.79 50.3696 23.6675 49.8874 23.6442 49.3954C23.6209 48.9033 23.6973 48.4117 23.8689 47.9499C24.0405 47.4882 24.3037 47.0659 24.6426 46.7085C24.9816 46.3511 25.3893 46.0659 25.8413 45.87C26.2932 45.6742 26.7801 45.5718 27.2727 45.5689C27.7653 45.566 28.2534 45.6628 28.7076 45.8534C29.1618 46.044 29.5728 46.3244 29.9159 46.6779L40.7861 57.0457L65.0841 33.8894C65.7871 33.224 66.7254 32.8646 67.693 32.8903C68.6606 32.916 69.5785 33.3246 70.2452 34.0264ZM95 47.5C95 56.8946 92.2142 66.0782 86.9948 73.8896C81.7754 81.7009 74.357 87.7891 65.6775 91.3843C56.998 94.9794 47.4473 95.9201 38.2332 94.0873C29.0191 92.2545 20.5554 87.7305 13.9124 81.0876C7.26945 74.4446 2.74552 65.9809 0.91272 56.7668C-0.920077 47.5527 0.020581 38.002 3.61574 29.3225C7.2109 20.643 13.2991 13.2246 21.1104 8.00519C28.9218 2.78583 38.1054 0 47.5 0C60.0904 0.0241427 72.1582 5.03635 81.0609 13.9391C89.9637 22.8418 94.9759 34.9096 95 47.5ZM87.6923 47.5C87.6923 39.5507 85.3351 31.7799 80.9187 25.1703C76.5023 18.5608 70.2251 13.4092 62.8809 10.3671C55.5368 7.32509 47.4554 6.52915 39.6589 8.07997C31.8623 9.6308 24.7008 13.4587 19.0798 19.0797C13.4588 24.7007 9.63082 31.8623 8.08 39.6589C6.52917 47.4554 7.32511 55.5367 10.3672 62.8809C13.4092 70.2251 18.5608 76.5023 25.1704 80.9187C31.78 85.3351 39.5507 87.6923 47.5 87.6923C58.156 87.6802 68.372 83.4418 75.9069 75.9069C83.4418 68.372 87.6802 58.1559 87.6923 47.5Z"
-          fill="#008D36"
-        />
+          fill="#008D36" />
       </svg>
     </div>
 

@@ -1,0 +1,79 @@
+<!-- ✅ Notification Popup Dropdown -->
+<div class="popup-overlay" (click)="onClose()"></div>
+
+<div class="popup-container">
+    <!-- Header -->
+    <div class="popup-header">
+        <div class="popup-header-left">
+            <h3 class="popup-title">Notifications</h3>
+            <span *ngIf="unreadCount > 0" class="unread-badge">{{ unreadCount }}</span>
+        </div>
+        <button (click)="onClose()" class="popup-close-btn">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path d="M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M4.5 4.5L13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- Scrollable content -->
+    <div class="popup-body">
+
+        <!-- Loading -->
+        <div *ngIf="isLoading" class="popup-empty-state">
+            <div class="popup-spinner"></div>
+            <p>Chargement...</p>
+        </div>
+
+        <!-- Empty -->
+        <div *ngIf="!isLoading && notifications.length === 0" class="popup-empty-state">
+            <span class="popup-empty-icon">🔔</span>
+            <p>Aucune notification</p>
+        </div>
+
+        <!-- List -->
+        <div *ngIf="!isLoading && notifications.length > 0">
+            <div *ngFor="let notif of notifications" class="notif-item" [class.notif-unread]="!notif.lu">
+
+                <!-- Icon -->
+                <div class="notif-item-icon" [ngClass]="getIconBg(notif.type)">
+                    {{ getTypeIcon(notif.type) }}
+                </div>
+
+                <!-- Content -->
+                <div class="notif-item-content">
+                    <div class="notif-item-top">
+                        <span class="notif-item-type">{{ getTypeLabel(notif.type) }}</span>
+                        <span class="notif-item-time">{{ notif.temps_ecoule }}</span>
+                    </div>
+                    <p class="notif-item-message" [class.notif-item-message-bold]="!notif.lu">
+                        {{ notif.message }}
+                    </p>
+                    <div class="notif-item-meta">
+                        <span class="notif-item-canal">{{ getCanalIcon(notif.canal) }} {{ notif.canal }}</span>
+                        <span class="notif-meta-separator">·</span>
+                        <span class="notif-item-user">{{ notif.utilisateur.nom }}</span>
+                        <button *ngIf="!notif.lu" (click)="markAsRead(notif, $event)" class="notif-mark-read-btn"
+                            title="Marquer comme lu">
+                            ✓
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Unread dot -->
+                <span *ngIf="!notif.lu" class="notif-unread-dot"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="popup-footer">
+        <a routerLink="/notifications" (click)="onClose()" class="popup-see-all">
+            Voir toutes les notifications
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none">
+                <path d="M7 15L12 10L7 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </a>
+    </div>
+</div>

@@ -1,107 +1,154 @@
 <div class="grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-6 items-start p-2">
 
-
-  <!-- 🧾 Carte profil gauche -->
+  <!-- Carte profil gauche -->
   <div class="bg-white rounded-xl p-6 flex flex-col items-center text-center">
 
     <!-- Cover -->
     <div class="w-full h-32 bg-[#FCF0EA] rounded-xl mb-6"></div>
 
     <!-- Avatar -->
-    <div class="-mt-12 w-20 h-20 bg-[#FF5C02] text-white rounded-full flex items-center justify-center text-2xl font-bold relative">
-      ML
-      <!-- bouton camera -->
-      <div class="absolute bottom-0 right-0 w-6 h-6 bg-white rounded-full flex items-center justify-center shadow text-xs">
-        <svg width="12" height="9" viewBox="0 0 12 9" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M11.25 7.5C11.25 7.69891 11.171 7.88968 11.0303 8.03033C10.8897 8.17098 10.6989 8.25 10.5 8.25H1.5C1.30109 8.25 1.11032 8.17098 0.96967 8.03033C0.829018 7.88968 0.75 7.69891 0.75 7.5V3C0.75 2.80109 0.829018 2.61032 0.96967 2.46967C1.11032 2.32902 1.30109 2.25 1.5 2.25H2.379C2.97543 2.24967 3.54732 2.01255 3.969 1.59075L4.5915 0.96975C4.73175 0.829455 4.92187 0.75044 5.12025 0.75H6.87825C7.07715 0.750042 7.26788 0.829088 7.4085 0.96975L8.0295 1.59075C8.23847 1.79979 8.48658 1.9656 8.75966 2.07872C9.03274 2.19183 9.32542 2.25004 9.621 2.25H10.5C10.6989 2.25 10.8897 2.32902 11.0303 2.46967C11.171 2.61032 11.25 2.80109 11.25 3V7.5ZM1.5 1.5C1.10218 1.5 0.720644 1.65804 0.43934 1.93934C0.158035 2.22064 0 2.60218 0 3L0 7.5C0 7.89782 0.158035 8.27936 0.43934 8.56066C0.720644 8.84196 1.10218 9 1.5 9H10.5C10.8978 9 11.2794 8.84196 11.5607 8.56066C11.842 8.27936 12 7.89782 12 7.5V3C12 2.60218 11.842 2.22064 11.5607 1.93934C11.2794 1.65804 10.8978 1.5 10.5 1.5H9.621C9.22321 1.49992 8.84174 1.34182 8.5605 1.0605L7.9395 0.4395C7.65826 0.158176 7.27679 8.49561e-05 6.879 0H5.121C4.72321 8.49561e-05 4.34174 0.158176 4.0605 0.4395L3.4395 1.0605C3.15826 1.34182 2.77679 1.49992 2.379 1.5H1.5Z" fill="#777777"/>
-<path d="M6 6.75012C5.50272 6.75012 5.02581 6.55258 4.67417 6.20095C4.32254 5.84932 4.125 5.3724 4.125 4.87512C4.125 4.37784 4.32254 3.90093 4.67417 3.5493C5.02581 3.19767 5.50272 3.00012 6 3.00012C6.49728 3.00012 6.97419 3.19767 7.32583 3.5493C7.67746 3.90093 7.875 4.37784 7.875 4.87512C7.875 5.3724 7.67746 5.84932 7.32583 6.20095C6.97419 6.55258 6.49728 6.75012 6 6.75012ZM6 7.50012C6.69619 7.50012 7.36387 7.22356 7.85616 6.73128C8.34844 6.23899 8.625 5.57132 8.625 4.87512C8.625 4.17893 8.34844 3.51125 7.85616 3.01897C7.36387 2.52668 6.69619 2.25012 6 2.25012C5.30381 2.25012 4.63613 2.52668 4.14384 3.01897C3.65156 3.51125 3.375 4.17893 3.375 4.87512C3.375 5.57132 3.65156 6.23899 4.14384 6.73128C4.63613 7.22356 5.30381 7.50012 6 7.50012ZM2.25 3.37512C2.25 3.47458 2.21049 3.56996 2.14016 3.64029C2.06984 3.71061 1.97446 3.75012 1.875 3.75012C1.77554 3.75012 1.68016 3.71061 1.60984 3.64029C1.53951 3.56996 1.5 3.47458 1.5 3.37512C1.5 3.27567 1.53951 3.18028 1.60984 3.10996C1.68016 3.03963 1.77554 3.00012 1.875 3.00012C1.97446 3.00012 2.06984 3.03963 2.14016 3.10996C2.21049 3.18028 2.25 3.27567 2.25 3.37512Z" fill="#777777"/>
-</svg>
+    <div class="-mt-12 relative w-20 h-20">
 
+      <!-- Photo si disponible -->
+      <img
+        *ngIf="photoUrl"
+        [src]="photoUrl"
+        class="w-20 h-20 rounded-full object-cover border-2 border-white shadow"
+        alt="Photo de profil"
+      />
+
+      <!-- Initiales si pas de photo -->
+      <div
+        *ngIf="!photoUrl"
+        class="w-20 h-20 bg-[#FF5C02] text-white rounded-full flex items-center justify-center text-2xl font-bold"
+      >
+        {{ initials }}
       </div>
+
+      <!-- Bouton camera -->
+      <label
+        class="absolute bottom-0 right-0 w-6 h-6 bg-white rounded-full flex items-center justify-center shadow text-xs cursor-pointer"
+        [class.opacity-50]="isUploadingPhoto"
+        title="Changer la photo"
+      >
+        <input
+          type="file"
+          accept="image/jpeg,image/png,image/webp,image/gif"
+          class="hidden"
+          (change)="onPhotoSelected($event)"
+          [disabled]="isUploadingPhoto"
+        />
+        <svg *ngIf="!isUploadingPhoto" width="12" height="9" viewBox="0 0 12 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M11.25 7.5C11.25 7.69891 11.171 7.88968 11.0303 8.03033C10.8897 8.17098 10.6989 8.25 10.5 8.25H1.5C1.30109 8.25 1.11032 8.17098 0.96967 8.03033C0.829018 7.88968 0.75 7.69891 0.75 7.5V3C0.75 2.80109 0.829018 2.61032 0.96967 2.46967C1.11032 2.32902 1.30109 2.25 1.5 2.25H2.379C2.97543 2.24967 3.54732 2.01255 3.969 1.59075L4.5915 0.96975C4.73175 0.829455 4.92187 0.75044 5.12025 0.75H6.87825C7.07715 0.750042 7.26788 0.829088 7.4085 0.96975L8.0295 1.59075C8.23847 1.79979 8.48658 1.9656 8.75966 2.07872C9.03274 2.19183 9.32542 2.25004 9.621 2.25H10.5C10.6989 2.25 10.8897 2.32902 11.0303 2.46967C11.171 2.61032 11.25 2.80109 11.25 3V7.5ZM1.5 1.5C1.10218 1.5 0.720644 1.65804 0.43934 1.93934C0.158035 2.22064 0 2.60218 0 3L0 7.5C0 7.89782 0.158035 8.27936 0.43934 8.56066C0.720644 8.84196 1.10218 9 1.5 9H10.5C10.8978 9 11.2794 8.84196 11.5607 8.56066C11.842 8.27936 12 7.89782 12 7.5V3C12 2.60218 11.842 2.22064 11.5607 1.93934C11.2794 1.65804 10.8978 1.5 10.5 1.5H9.621C9.22321 1.49992 8.84174 1.34182 8.5605 1.0605L7.9395 0.4395C7.65826 0.158176 7.27679 8.49561e-05 6.879 0H5.121C4.72321 8.49561e-05 4.34174 0.158176 4.0605 0.4395L3.4395 1.0605C3.15826 1.34182 2.77679 1.49992 2.379 1.5H1.5Z" fill="#777777"/>
+          <path d="M6 6.75012C5.50272 6.75012 5.02581 6.55258 4.67417 6.20095C4.32254 5.84932 4.125 5.3724 4.125 4.87512C4.125 4.37784 4.32254 3.90093 4.67417 3.5493C5.02581 3.19767 5.50272 3.00012 6 3.00012C6.49728 3.00012 6.97419 3.19767 7.32583 3.5493C7.67746 3.90093 7.875 4.37784 7.875 4.87512C7.875 5.3724 7.67746 5.84932 7.32583 6.20095C6.97419 6.55258 6.49728 6.75012 6 6.75012ZM6 7.50012C6.69619 7.50012 7.36387 7.22356 7.85616 6.73128C8.34844 6.23899 8.625 5.57132 8.625 4.87512C8.625 4.17893 8.34844 3.51125 7.85616 3.01897C7.36387 2.52668 6.69619 2.25012 6 2.25012C5.30381 2.25012 4.63613 2.52668 4.14384 3.01897C3.65156 3.51125 3.375 4.17893 3.375 4.87512C3.375 5.57132 3.65156 6.23899 4.14384 6.73128C4.63613 7.22356 5.30381 7.50012 6 7.50012ZM2.25 3.37512C2.25 3.47458 2.21049 3.56996 2.14016 3.64029C2.06984 3.71061 1.97446 3.75012 1.875 3.75012C1.77554 3.75012 1.68016 3.71061 1.60984 3.64029C1.53951 3.56996 1.5 3.47458 1.5 3.37512C1.5 3.27567 1.53951 3.18028 1.60984 3.10996C1.68016 3.03963 1.77554 3.00012 1.875 3.00012C1.97446 3.00012 2.06984 3.03963 2.14016 3.10996C2.21049 3.18028 2.25 3.27567 2.25 3.37512Z" fill="#777777"/>
+        </svg>
+        <!-- Spinner si upload en cours -->
+        <span *ngIf="isUploadingPhoto" class="w-3 h-3 border border-gray-400 border-t-transparent rounded-full animate-spin"></span>
+      </label>
     </div>
 
-    <h2 class="mt-3 font-semibold text-lg text-gray-800">Moussa Ly</h2>
-    <p class="text-sm text-gray-500">Admin</p>
+    <h2 class="mt-3 font-semibold text-lg text-gray-800">{{ profile?.nom_complet || '...' }}</h2>
+    <p class="text-sm text-gray-500">{{ profile?.role || 'Admin' }}</p>
   </div>
 
 
-  <!-- 🧾 Carte informations -->
-  <div class="bg-white rounded-xl p-6 min-h-[500px] ">
+  <!-- Carte informations -->
+  <div class="bg-white rounded-xl p-6 min-h-[500px]">
 
     <h2 class="text-xl font-semibold text-gray-800 mb-6">
       Informations personnelles
     </h2>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-      <!-- Prénom -->
-      <div>
-        <label class="text-sm text-gray-600 font-bold">Prénom</label>
-        <input
-          type="text"
-          class="w-full h-14 mt-1 px-4 py-2 border  rounded-lg focus:outline-none focus:ring"
-          value="Moussa"
-        />
+    <!-- Skeleton loader -->
+    <div *ngIf="isLoading" class="animate-pulse space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="h-14 bg-gray-200 rounded-lg"></div>
+        <div class="h-14 bg-gray-200 rounded-lg"></div>
+        <div class="h-14 bg-gray-200 rounded-lg"></div>
+        <div class="h-14 bg-gray-200 rounded-lg"></div>
       </div>
-
-      <!-- Nom -->
-      <div>
-        <label class="text-sm text-gray-600 font-bold">Nom</label>
-        <input
-          type="text"
-          class="w-full   h-14 mt-1 px-4 py-2 border rounded-sm focus:outline-none focus:ring-1 focus:ring-green-500"
-          value="Ly"
-        />
-      </div>
-
-      <!-- Téléphone -->
-      <div>
-        <label class="text-sm text-gray-600 font-bold">Numéro de téléphone</label>
-        <input
-          type="text"
-          class="w-full  h-14 mt-1 px-4 py-2 border rounded-sm focus:outline-none focus:ring-1 focus:ring-green-500"
-          value="77 000 00 00"
-        />
-      </div>
-
-      <!-- Email -->
-      <div>
-        <label class="text-sm text-gray-600 font-bold">Email</label>
-        <input
-          type="email"
-          class="w-full   h-14 mt-1 px-4 py-2 border rounded-sm focus:outline-none focus:ring-1 focus:ring-green-500"
-          value="mly@gmail.com"
-        />
-      </div>
-
-      <!-- Profil -->
-      <div>
-        <label class="text-sm text-gray-600 font-bold">Profil</label>
-        <input
-  type="text"
-  class="w-full h-14 mt-1 px-4 py-2 border rounded-sm bg-gray-50"
-  value="Admin"
-  disabled
-/>
-
-      </div>
-
     </div>
 
-    <!-- Boutons -->
-    <div class="flex justify-end gap-4 mt-8">
-      <button
-        class="bg-[#008D36] text-white px-6 py-2 rounded-md  transition h-12"
-      >
-        Mettre à jour
-      </button>
+    <!-- Formulaire -->
+    <form *ngIf="!isLoading" (ngSubmit)="onSubmit()">
 
-      <button
-        class="bg-gray-100 text-gray-500 px-6 py-2 rounded-md hover:bg-gray-200 transition h-12"
-      >
-        Annuler
-      </button>
-    </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Nom complet -->
+        <div class="md:col-span-2">
+          <label class="text-sm text-gray-600 font-bold">Nom complet</label>
+          <input
+            type="text"
+            [(ngModel)]="nom_complet"
+            name="nom_complet"
+            class="w-full h-14 mt-1 px-4 py-2 border rounded-sm focus:outline-none focus:ring-1 focus:ring-green-500"
+          />
+        </div>
+
+        <!-- Téléphone -->
+        <div>
+          <label class="text-sm text-gray-600 font-bold">Numéro de téléphone</label>
+          <input
+            type="text"
+            [(ngModel)]="telephone"
+            name="telephone"
+            class="w-full h-14 mt-1 px-4 py-2 border rounded-sm focus:outline-none focus:ring-1 focus:ring-green-500"
+          />
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label class="text-sm text-gray-600 font-bold">Email</label>
+          <input
+            type="email"
+            [(ngModel)]="email"
+            name="email"
+            class="w-full h-14 mt-1 px-4 py-2 border rounded-sm focus:outline-none focus:ring-1 focus:ring-green-500"
+          />
+        </div>
+
+        <!-- Profil (lecture seule) -->
+        <div>
+          <label class="text-sm text-gray-600 font-bold">Profil</label>
+          <input
+            type="text"
+            [value]="profile?.role || 'Admin'"
+            class="w-full h-14 mt-1 px-4 py-2 border rounded-sm bg-gray-50"
+            disabled
+          />
+        </div>
+
+      </div>
+
+      <!-- Messages de retour -->
+      <div *ngIf="showSuccess" class="mt-4 px-4 py-3 bg-green-50 border border-green-200 text-green-700 rounded-lg text-sm">
+        Profil mis à jour avec succès.
+      </div>
+      <div *ngIf="showError" class="mt-4 px-4 py-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">
+        {{ errorMessage }}
+      </div>
+
+      <!-- Boutons -->
+      <div class="flex justify-end gap-4 mt-8">
+        <button
+          type="submit"
+          [disabled]="isSaving"
+          class="bg-[#008D36] text-white px-6 py-2 rounded-md transition h-12 disabled:opacity-50"
+        >
+          {{ isSaving ? 'Enregistrement...' : 'Mettre à jour' }}
+        </button>
+
+        <button
+          type="button"
+          (click)="onCancel()"
+          [disabled]="isSaving"
+          class="bg-gray-100 text-gray-500 px-6 py-2 rounded-md hover:bg-gray-200 transition h-12 disabled:opacity-50"
+        >
+          Annuler
+        </button>
+      </div>
+
+    </form>
 
   </div>
 

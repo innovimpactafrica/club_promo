@@ -1,6 +1,7 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, inject } from '@angular/core';
 import { NgIf } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthService } from '../../core/services/auth.service';
 
 @Component({
   selector: 'app-sidebar',
@@ -11,38 +12,26 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 })
 export class SidebarComponent {
 
-  
-
-
-
-
-
-
-
-
-
-
+  private readonly authService = inject(AuthService);
 
   showLogoutPopup = false;
 
-// ouvrir la popup
-openLogoutPopup() {
-  this.showLogoutPopup = true;
-}
+  // ouvrir le popup
+  openLogoutPopup() {
+    this.showLogoutPopup = true;
+  }
 
-// fermer la popup
-closeLogoutPopup() {
-  this.showLogoutPopup = false;
-}
+  // fermer le popup
+  closeLogoutPopup() {
+    this.showLogoutPopup = false;
+  }
 
-// confirmer la déconnexion
-confirmLogout() {
-  this.showLogoutPopup = false;
-
-  // 👉 ici plus tard tu pourras appeler ton service logout
-  // pour l’instant on simule le retour vers login
-  window.location.href = '/auth/login';
-}
+  // confirmer la déconnexion
+  confirmLogout() {
+    this.showLogoutPopup = false;
+    // ✅ Call AuthService.logout() to properly clear token and redirect
+    this.authService.logout();
+  }
 
 
 

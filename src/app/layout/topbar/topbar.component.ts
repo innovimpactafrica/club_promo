@@ -1,13 +1,18 @@
-import { Component } from '@angular/core';
+import { Component, inject, HostListener } from '@angular/core';
 import { NgIf } from '@angular/common';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { filter } from 'rxjs';
 import { TransfererdonnerSidebarTopbarService } from '../../core/service/transfererdonner-sidebar-topbar.service';
+import { AuthService } from '../../core/services/auth.service';
+import { ProfileService } from '../../core/services/profile.service';
+import { NotificationService } from '../../core/services/notification.service';
+import { NotificationPopupComponent } from './notification-popup/notification-popup.component';
+import { AdminProfile } from '../../core/models/api.models';
 
 @Component({
   selector: 'app-topbar',
   standalone: true,
-  imports: [NgIf, RouterModule],
+  imports: [NgIf, RouterModule, NotificationPopupComponent],
   templateUrl: './topbar.component.html',
   styleUrls: ['./topbar.component.css']
 })
@@ -15,14 +20,18 @@ export class TopbarComponent {
 
   // ✅ Déclarations
   menuOpen = false;
+  notificationsOpen = false;
   pageTitle: string = 'Tableau de bord';
   showLogoutPopup = false;
+  profile: AdminProfile | null = null;
+  unreadCount = 0;
 
-  // ✅ Un seul constructeur propre
-  constructor(
-    private router: Router,
-    private sidebarService: TransfererdonnerSidebarTopbarService
-  ) {}
+  // ✅ Services
+  private readonly router = inject(Router);
+  private readonly sidebarService = inject(TransfererdonnerSidebarTopbarService);
+  private readonly authService = inject(AuthService);
+  private readonly profileService = inject(ProfileService);
+  private readonly notificationService = inject(NotificationService);
 
   // ✅ Lifecycle
   ngOnInit(): void {
@@ -37,11 +46,56 @@ export class TopbarComponent {
         const title = route.snapshot.data['title'];
         this.pageTitle = title || '...';
       });
+
+    this.loadProfile();
+    this.loadUnreadCount();
+
+    // S'abonner aux changements de profil (ex: après upload photo dans mon-compte)
+    this.profileService.profile$.subscribe((p) => {
+      if (p) this.profile = p;
+    });
+  }
+
+  loadProfile(): void {
+    this.profileService.getProfile().subscribe({
+      next: (data) => {
+        this.profile = data;
+      },
+      error: (err) => {
+        console.error('Erreur chargement profil', err);
+      }
+    });
+  }
+
+  loadUnreadCount(): void {
+    this.notificationService.getNotifications({ limit: 1 }).subscribe({
+      next: (res) => {
+        this.unreadCount = res.stats.non_lues;
+      }
+    });
+  }
+
+  get photoUrl(): string | null {
+    return ProfileService.getPhotoUrl(this.profile?.photo);
   }
 
   // ✅ Méthodes du menu
   toggleMenu(): void {
     this.menuOpen = !this.menuOpen;
+    if (this.menuOpen) this.notificationsOpen = false;
+  }
+
+  toggleNotifications(): void {
+    this.notificationsOpen = !this.notificationsOpen;
+    if (this.notificationsOpen) {
+      this.menuOpen = false;
+    }
+  }
+
+  closeNotifications(): void {
+    this.notificationsOpen = false;
+    // Refresh unread count after closing
+    this.loadUnreadCount();
   }
 
   toggleSidebar(): void {
@@ -59,6 +113,17 @@ export class TopbarComponent {
 
   confirmLogout(): void {
     this.showLogoutPopup = false;
-    window.location.href = '/auth/login';
+    // ✅ Call AuthService.logout() to properly clear token and redirect
+    this.authService.logout();
+  }
+
+  // ✅ Fermer menus quand on clique en dehors
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    const target = event.target as HTMLElement;
+    if (!target.closest('.user-menu-area')) {
+      this.menuOpen = false;
+      this.notificationsOpen = false;
+    }
   }
 }

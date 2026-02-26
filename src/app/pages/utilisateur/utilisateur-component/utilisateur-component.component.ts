@@ -1,7 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { UserService } from '../../../core/services/user.service';
+import { ExportService } from '../../../core/services/export.service';
+import { Utilisateur } from '../../../core/models/api.models';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-utilisateur-component',
@@ -10,20 +14,98 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './utilisateur-component.component.html',
   styleUrl: './utilisateur-component.component.css'
 })
-export class UtilisateurComponentComponent {
+export class UtilisateurComponentComponent implements OnInit {
+
+  private readonly userService = inject(UserService);
+  private readonly exportService = inject(ExportService);
+
+  // Data
+  utilisateurs: Utilisateur[] = [];
+  pagination = { page: 1, limit: 10, total: 0, total_pages: 0 };
+  isLoading = false;
+  searchTerm = '';
+
+  // Filters
+  filterStatut = '';  // '', 'actif', 'inactif'
+  filterType = '';    // '', 'Particulier', 'Marchand'
+
+  // Stats calculées
+  get totalUsers(): number { return this.pagination.total; }
+  get totalParticuliers(): number { return this.utilisateurs.filter(u => u.type?.toLowerCase() === 'particulier').length; }
+  get totalMarchands(): number { return this.utilisateurs.filter(u => u.type?.toLowerCase() === 'marchand').length; }
+  get totalActifs(): number { return this.utilisateurs.filter(u => u.est_actif).length; }
 
   // Popup states
   showActivatePopup = false;
   showDeactivatePopup = false;
   showSuccessActivate = false;
   showSuccessDeactivate = false;
-
-  // utilisateur sélectionné
   selectedUser = '';
+  selectedUserId = '';
+  isToggling = false;
+  toggleError = '';
 
-  // Ouvrir popup activer
-  openActivate(userName: string) {
+  ngOnInit(): void {
+    this.loadUsers();
+  }
+
+  loadUsers(): void {
+    this.isLoading = true;
+    this.userService.getUsers({
+      page: this.pagination.page,
+      limit: this.pagination.limit,
+      search: this.searchTerm || undefined,
+      statut: this.filterStatut || undefined,
+      type: this.filterType || undefined,
+    }).subscribe({
+      next: (res) => {
+        this.utilisateurs = res.utilisateurs;
+        this.pagination = res.pagination;
+        this.isLoading = false;
+      },
+      error: (err) => {
+        console.error('Erreur chargement utilisateurs', err);
+        this.isLoading = false;
+      }
+    });
+  }
+
+  onSearch(): void {
+    this.pagination.page = 1;
+    this.loadUsers();
+  }
+
+  onFilter(): void {
+    this.pagination.page = 1;
+    this.loadUsers();
+  }
+
+  onPageChange(page: number): void {
+    this.pagination.page = page;
+    this.loadUsers();
+  }
+
+  get totalPages(): number {
+    return this.pagination.total_pages;
+  }
+
+  getUserLogo(user: Utilisateur): string | null {
+    if (!user.logo) return null;
+    return `${environment.apiUrl.replace('/api', '')}${user.logo}`;
+  }
+
+  getUserInitials(user: Utilisateur): string {
+    const name = user.nom_ou_raison_sociale || user.nom_complet || '?';
+    const parts = name.trim().split(' ');
+    return parts.map(p => p[0]).join('').toUpperCase().slice(0, 2);
+  }
+
+  // ─── Popup activer ───────────────────────────────────────────────────────────
+
+  openActivate(userId: string, userName: string) {
+    this.selectedUserId = userId;
     this.selectedUser = userName;
+    this.toggleError = '';
     this.showActivatePopup = true;
   }
 
@@ -32,17 +114,34 @@ export class UtilisateurComponentComponent {
   }
 
   confirmActivate() {
-    this.showActivatePopup = false;
-    this.showSuccessActivate = true;
-
-    setTimeout(() => {
-      this.showSuccessActivate = false;
-    }, 2000);
+    if (!this.selectedUserId || this.isToggling) return;
+    this.isToggling = true;
+    this.userService.toggleStatus(this.selectedUserId).subscribe({
+      next: (res) => {
+        // Update user in list
+        const user = this.utilisateurs.find(u => u.id === this.selectedUserId);
+        if (user) {
+          user.est_actif = res.utilisateur.est_actif;
+          user.statut = res.utilisateur.statut;
+        }
+        this.showActivatePopup = false;
+        this.showSuccessActivate = true;
+        this.isToggling = false;
+        setTimeout(() => { this.showSuccessActivate = false; }, 2500);
+      },
+      error: (err) => {
+        this.toggleError = err.message || 'Erreur lors de l\'activation';
+        this.isToggling = false;
+      }
+    });
   }
 
-  // Ouvrir popup désactiver
-  openDeactivate(userName: string) {
+  // ─── Popup désactiver ─────────────────────────────────────────────────────────
+
+  openDeactivate(userId: string, userName: string) {
+    this.selectedUserId = userId;
     this.selectedUser = userName;
+    this.toggleError = '';
     this.showDeactivatePopup = true;
   }
 
@@ -51,11 +150,55 @@ export class UtilisateurComponentComponent {
   }
 
   confirmDeactivate() {
-    this.showDeactivatePopup = false;
-    this.showSuccessDeactivate = true;
+    if (!this.selectedUserId || this.isToggling) return;
+    this.isToggling = true;
+    this.userService.toggleStatus(this.selectedUserId).subscribe({
+      next: (res) => {
+        // Update user in list
+        const user = this.utilisateurs.find(u => u.id === this.selectedUserId);
+        if (user) {
+          user.est_actif = res.utilisateur.est_actif;
+          user.statut = res.utilisateur.statut;
+        }
+        this.showDeactivatePopup = false;
+        this.showSuccessDeactivate = true;
+        this.isToggling = false;
+        setTimeout(() => { this.showSuccessDeactivate = false; }, 2500);
+      },
+      error: (err) => {
+        this.toggleError = err.message || 'Erreur lors de la désactivation';
+        this.isToggling = false;
+      }
+    });
+  }
 
-    setTimeout(() => {
-      this.showSuccessDeactivate = false;
-    }, 2000);
+  // ─── Export Excel ─────────────────────────────────────────────────────────────
+
+  exportToExcel(): void {
+    const data = this.utilisateurs.map(u => ({
+      nom: u.nom_ou_raison_sociale || u.nom_complet,
+      email: u.email,
+      telephone: u.telephone,
+      type: u.type,
+      role: u.role,
+      statut: u.est_actif ? 'Actif' : 'Inactif',
+      derniere_connexion: u.derniere_connexion ? new Date(u.derniere_connexion).toLocaleDateString('fr-FR') : '',
+      cree_le: u.cree_le ? new Date(u.cree_le).toLocaleDateString('fr-FR') : '',
+    }));
+
+    this.exportService.exportToExcel(
+      data as unknown as Record<string, unknown>[],
+      [
+        { header: 'Nom / Raison sociale', key: 'nom' },
+        { header: 'Email', key: 'email' },
+        { header: 'Téléphone', key: 'telephone' },
+        { header: 'Type', key: 'type' },
+        { header: 'Rôle', key: 'role' },
+        { header: 'Statut', key: 'statut' },
+        { header: 'Dernière connexion', key: 'derniere_connexion' },
+        { header: 'Créé le', key: 'cree_le' },
+      ],
+      `utilisateurs_${new Date().toISOString().split('T')[0]}`
+    );
   }
 }

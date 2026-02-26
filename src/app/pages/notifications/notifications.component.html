@@ -1,0 +1,215 @@
+<div class="p-2 space-y-4">
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+        <!-- Total -->
+        <div class="bg-white rounded-2xl shadow-sm p-4 flex flex-col justify-between">
+            <div class="flex items-start justify-between">
+                <p class="text-xs text-gray-500">Total notifications</p>
+                <div class="w-9 h-9 rounded-lg shadow bg-orange-50 flex items-center justify-center text-lg">🔔</div>
+            </div>
+            <h2 class="text-xl font-bold text-[#111111] mt-2">{{ stats.total }}</h2>
+            <span class="text-xs text-[#64748B]">{{ stats.total_utilisateurs_concernes }} utilisateurs concernés</span>
+        </div>
+
+        <!-- Non lues -->
+        <div class="bg-white rounded-2xl shadow-sm p-4 flex flex-col justify-between">
+            <div class="flex items-start justify-between">
+                <p class="text-xs text-gray-500">Non lues</p>
+                <div class="w-9 h-9 rounded-lg shadow bg-red-50 flex items-center justify-center text-lg">📬</div>
+            </div>
+            <h2 class="text-xl font-bold text-[#111111] mt-2">{{ stats.non_lues }}</h2>
+            <span class="text-xs text-red-400">En attente de lecture</span>
+        </div>
+
+        <!-- Email -->
+        <div class="bg-white rounded-2xl shadow-sm p-4 flex flex-col justify-between">
+            <div class="flex items-start justify-between">
+                <p class="text-xs text-gray-500">Par Email</p>
+                <div class="w-9 h-9 rounded-lg shadow bg-blue-50 flex items-center justify-center text-lg">📧</div>
+            </div>
+            <h2 class="text-xl font-bold text-[#111111] mt-2">{{ stats.par_canal.email }}</h2>
+            <span class="text-xs text-[#64748B]">via email</span>
+        </div>
+
+        <!-- SMS -->
+        <div class="bg-white rounded-2xl shadow-sm p-4 flex flex-col justify-between">
+            <div class="flex items-start justify-between">
+                <p class="text-xs text-gray-500">Par SMS</p>
+                <div class="w-9 h-9 rounded-lg shadow bg-green-50 flex items-center justify-center text-lg">📱</div>
+            </div>
+            <h2 class="text-xl font-bold text-[#111111] mt-2">{{ stats.par_canal.sms }}</h2>
+            <span class="text-xs text-[#64748B]">via SMS</span>
+        </div>
+    </div>
+
+    <!-- Main panel -->
+    <div class="bg-white rounded-xl shadow-sm p-4">
+
+        <!-- Filters row -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-6">
+            <!-- Search -->
+            <div class="relative w-full max-w-sm">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M13.1539 12.2073L10.6806 9.75393C11.6407 8.55687 12.1056 7.03747 11.9798 5.50813C11.854 3.9788 11.147 2.55579 10.0043 1.5317C8.86151 0.507604 7.3698 -0.0397263 5.83588 0.00224731C4.30196 0.0442209 2.84241 0.672308 1.75736 1.75736C0.672308 2.84241 0.0442209 4.30196 0.00224731 5.83588C-0.0397263 7.3698 0.507604 8.86151 1.5317 10.0043C2.55579 11.147 3.9788 11.854 5.50813 11.9798C7.03747 12.1056 8.55687 11.6407 9.75393 10.6806L12.2073 13.1339C12.2692 13.1964 12.343 13.246 12.4242 13.2799C12.5055 13.3137 12.5926 13.3311 12.6806 13.3311C12.7686 13.3311 12.8557 13.3137 12.937 13.2799C13.0182 13.246 13.092 13.1964 13.1539 13.1339C13.2741 13.0096 13.3413 12.8435 13.3413 12.6706C13.3413 12.4977 13.2741 12.3316 13.1539 12.2073ZM6.01393 10.6806C5.09095 10.6806 4.1887 10.4069 3.42127 9.89412C2.65384 9.38134 2.0557 8.65251 1.7025 7.79979C1.34929 6.94707 1.25687 6.00876 1.43694 5.10351C1.617 4.19827 2.06146 3.36675 2.7141 2.7141C3.36675 2.06146 4.19827 1.617 5.10351 1.43694C6.00876 1.25687 6.94707 1.34929 7.79979 1.7025C8.65251 2.0557 9.38134 2.65384 9.89412 3.42127C10.4069 4.1887 10.6806 5.09095 10.6806 6.01393C10.6806 7.25161 10.1889 8.43859 9.31376 9.31376C8.43859 10.1889 7.25161 10.6806 6.01393 10.6806Z"
+                            fill="#777777" />
+                    </svg>
+                </span>
+                <input type="text" placeholder="Rechercher une notification..." [(ngModel)]="searchTerm"
+                    (input)="onSearch()"
+                    class="w-full pl-12 pr-4 py-3 text-sm bg-white border border-gray-200 rounded-xl outline-none focus:border-orange-400" />
+            </div>
+
+            <!-- Filter dropdowns -->
+            <div class="flex flex-wrap items-center gap-3">
+
+                <!-- Type filter -->
+                <select [(ngModel)]="filterType" (change)="onFilter()"
+                    class="border border-gray-200 px-4 py-3 rounded-xl text-sm text-gray-600 bg-white outline-none focus:border-orange-400 cursor-pointer">
+                    <option value="">Tous les types</option>
+                    <option *ngFor="let t of availableTypes" [value]="t">{{ getTypeLabel(t) }}</option>
+                </select>
+
+                <!-- Lu filter -->
+                <select [(ngModel)]="filterLu" (change)="onFilter()"
+                    class="border border-gray-200 px-4 py-3 rounded-xl text-sm text-gray-600 bg-white outline-none focus:border-orange-400 cursor-pointer">
+                    <option value="">Tous les statuts</option>
+                    <option value="false">Non lues</option>
+                    <option value="true">Lues</option>
+                </select>
+
+                <!-- Canal filter -->
+                <select [(ngModel)]="filterCanal" (change)="onFilter()"
+                    class="border border-gray-200 px-4 py-3 rounded-xl text-sm text-gray-600 bg-white outline-none focus:border-orange-400 cursor-pointer">
+                    <option value="">Tous les canaux</option>
+                    <option value="email">Email</option>
+                    <option value="sms">SMS</option>
+                </select>
+
+                <!-- Reset -->
+                <button (click)="resetFilters()"
+                    class="flex items-center gap-2 border border-gray-200 px-4 py-3 rounded-xl text-sm text-gray-500 hover:bg-gray-50">
+                    Réinitialiser
+                </button>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <div *ngIf="isLoading" class="py-16 text-center text-gray-400">
+            <div class="loading-spinner mx-auto mb-3"></div>
+            Chargement des notifications...
+        </div>
+
+        <!-- Error -->
+        <div *ngIf="!isLoading && errorMessage" class="py-8 text-center text-red-500">
+            {{ errorMessage }}
+        </div>
+
+        <!-- Empty state -->
+        <div *ngIf="!isLoading && !errorMessage && notifications.length === 0" class="py-16 text-center">
+            <div class="text-5xl mb-4">🔔</div>
+            <p class="text-gray-400 text-sm">Aucune notification trouvée</p>
+        </div>
+
+        <!-- Grouped notifications -->
+        <div *ngIf="!isLoading && !errorMessage && notifications.length > 0">
+
+            <div *ngFor="let group of dateGroups" class="mb-6">
+                <!-- Date header -->
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">{{ group }}</span>
+                    <div class="flex-1 h-px bg-gray-100"></div>
+                    <span class="text-xs text-gray-400">{{ notificationsParDate[group].length }} notifications</span>
+                </div>
+
+                <!-- Notification items -->
+                <div class="space-y-2">
+                    <div *ngFor="let notif of notificationsParDate[group]" class="notification-card"
+                        [class.unread]="!notif.lu">
+                        <!-- Icon -->
+                        <div class="notif-icon">
+                            <span class="text-xl">{{ getTypeIcon(notif.type) }}</span>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex-1">
+                                    <!-- Type badge + canal -->
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <span class="type-badge {{ getTypeBadgeClass(notif.type) }}">
+                                            {{ getTypeLabel(notif.type) }}
+                                        </span>
+                                        <span class="text-xs text-gray-400">{{ getCanalIcon(notif.canal) }} {{
+                                            notif.canal | titlecase }}</span>
+                                        <span *ngIf="!notif.lu" class="w-2 h-2 rounded-full bg-orange-500 ml-1"
+                                            title="Non lue"></span>
+                                    </div>
+
+                                    <!-- Message -->
+                                    <p class="text-sm text-gray-700 leading-snug line-clamp-2">{{ notif.message }}</p>
+
+                                    <!-- User info -->
+                                    <div class="flex items-center gap-2 mt-1.5">
+                                        <div
+                                            class="w-5 h-5 rounded-full bg-gray-200 flex items-center justify-center text-xs font-bold text-gray-500">
+                                            {{ notif.utilisateur.nom.charAt(0).toUpperCase() }}
+                                        </div>
+                                        <span class="text-xs text-gray-500">{{ notif.utilisateur.nom }}</span>
+                                        <span class="text-xs text-gray-300">·</span>
+                                        <span class="text-xs text-gray-400 capitalize">{{ notif.utilisateur.role
+                                            }}</span>
+                                    </div>
+
+                                    <!-- Coupon / Campaign info -->
+                                    <div *ngIf="notif.campagne" class="mt-1 flex items-center gap-2">
+                                        <span class="text-xs bg-orange-50 text-orange-600 px-2 py-0.5 rounded-full">
+                                            📣 {{ notif.campagne.nom }}
+                                        </span>
+                                        <span class="text-xs text-gray-400">· {{ notif.campagne.statut }}</span>
+                                    </div>
+                                </div>
+
+                                <!-- Time + Actions -->
+                                <div class="flex flex-col items-end gap-2 shrink-0">
+                                    <span class="text-xs text-gray-400 whitespace-nowrap">{{ notif.temps_ecoule
+                                        }}</span>
+                                    <button *ngIf="!notif.lu" (click)="markAsRead(notif); $event.stopPropagation()"
+                                        class="text-[10px] font-semibold text-green-600 bg-green-50 hover:bg-green-100 px-2.5 py-1 rounded-lg border border-green-200 transition-all whitespace-nowrap cursor-pointer"
+                                        title="Marquer comme lu">
+                                        ✓ Lu
+                                    </button>
+                                    <span *ngIf="notif.lu" class="text-[10px] text-gray-400">✓ Lu</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div *ngIf="totalPages > 1" class="flex items-center justify-between mt-6">
+                <p class="text-sm text-gray-500">
+                    Page {{ pagination.page }} sur {{ totalPages }} ({{ pagination.total }} résultats)
+                </p>
+                <div class="flex items-center gap-2">
+                    <button (click)="onPageChange(pagination.page - 1)" [disabled]="pagination.page <= 1"
+                        class="px-3 py-1 rounded-lg border border-gray-200 text-sm disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50">Précédent</button>
+
+                    <ng-container *ngFor="let p of getPageNumbers()">
+                        <span *ngIf="p === -1" class="px-2 text-gray-400">...</span>
+                        <button *ngIf="p !== -1" (click)="onPageChange(p)" [class]="pagination.page === p
+                ? 'px-3 py-1 rounded-lg bg-orange-600 text-white text-sm'
+                : 'px-3 py-1 rounded-lg border border-gray-200 text-sm hover:bg-gray-50'">{{ p }}</button>
+                    </ng-container>
+
+                    <button (click)="onPageChange(pagination.page + 1)" [disabled]="pagination.page >= totalPages"
+                        class="px-3 py-1 rounded-lg border border-gray-200 text-sm disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50">Suivant</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
