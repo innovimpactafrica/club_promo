@@ -1,7 +1,7 @@
 export const environment = {
     production: true,
-    serverUrl: 'http://86.106.181.31:3001',
-    apiUrl: 'http://86.106.181.31:3001/api',
+    serverUrl: 'https://api.clubromo.innovimpactdev.cloud',
+    apiUrl: 'https://api.clubromo.innovimpactdev.cloud/api',
     endpoints: {
         auth: {
             login: '/auth/login/admin',
