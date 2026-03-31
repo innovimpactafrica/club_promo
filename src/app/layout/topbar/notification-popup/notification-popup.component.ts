@@ -40,10 +40,10 @@ export class NotificationPopupComponent implements OnInit {
 
     loadNotifications(): void {
         this.isLoading = true;
-        this.notificationService.getNotifications({ limit: 8 }).subscribe({
+        this.notificationService.getNotifications({ page: 1, limit: 8 }).subscribe({
             next: (res: NotificationListResponse) => {
-                this.notifications = res.notifications;
-                this.unreadCount = res.stats.non_lues;
+                this.notifications = res.notifications ?? [];
+                this.unreadCount = res.stats?.non_lues ?? 0;
                 this.isLoading = false;
             },
             error: () => {

@@ -68,7 +68,6 @@ export class TableauDeBordComponentComponent implements AfterViewInit, OnInit {
     this.isLoading = true;
     this.dashboardService.getDashboard().subscribe({
       next: (data) => {
-        console.log('Dashboard Data:', data);
         this.dashboardData = data;
         this.isLoading = false;
 

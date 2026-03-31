@@ -68,9 +68,13 @@ export class TopbarComponent {
   }
 
   loadUnreadCount(): void {
-    this.notificationService.getNotifications({ limit: 1 }).subscribe({
+    this.notificationService.getNotifications({ page: 1, limit: 10 }).subscribe({
       next: (res) => {
-        this.unreadCount = res.stats.non_lues;
+        this.unreadCount = res.stats?.non_lues ?? 0;
+      },
+      error: () => {
+        // Erreur silencieuse : ne pas bloquer l'UI si les notifications échouent
+        this.unreadCount = 0;
       }
     });
   }

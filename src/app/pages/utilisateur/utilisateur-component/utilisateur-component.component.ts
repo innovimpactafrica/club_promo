@@ -91,7 +91,7 @@ export class UtilisateurComponentComponent implements OnInit {
 
   getUserLogo(user: Utilisateur): string | null {
     if (!user.logo) return null;
-    return `${environment.apiUrl.replace('/api', '')}${user.logo}`;
+    return `${environment.serverUrl}${user.logo}`;
   }
 
   getUserInitials(user: Utilisateur): string {
