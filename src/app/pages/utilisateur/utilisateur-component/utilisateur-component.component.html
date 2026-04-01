@@ -164,8 +164,8 @@
             <td class="py-4 flex items-center gap-3">
               <div
                 class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center font-bold text-sm overflow-hidden">
-                <img *ngIf="getUserLogo(user)" [src]="getUserLogo(user)" alt="" class="w-full h-full object-cover">
-                <span *ngIf="!getUserLogo(user)">{{ getUserInitials(user) }}</span>
+                <img *ngIf="getUserLogo(user) && !failedImages.has(user.id)" [src]="getUserLogo(user)" alt="" class="w-full h-full object-cover" (error)="onImageError(user.id)">
+                <span *ngIf="!getUserLogo(user) || failedImages.has(user.id)">{{ getUserInitials(user) }}</span>
               </div>
               <div>
                 <p class="font-bold text-[#2C3E50]">{{ user.nom_ou_raison_sociale || user.nom_complet }}</p>

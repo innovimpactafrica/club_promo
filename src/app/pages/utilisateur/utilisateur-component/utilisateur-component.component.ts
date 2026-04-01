@@ -35,6 +35,13 @@ export class UtilisateurComponentComponent implements OnInit {
   get totalMarchands(): number { return this.utilisateurs.filter(u => u.type?.toLowerCase() === 'marchand').length; }
   get totalActifs(): number { return this.utilisateurs.filter(u => u.est_actif).length; }
 
+  // Image error tracking
+  failedImages = new Set<string>();
+
+  onImageError(userId: string): void {
+    this.failedImages.add(userId);
+  }
+
   // Popup states
   showActivatePopup = false;
   showDeactivatePopup = false;
@@ -51,6 +58,7 @@ export class UtilisateurComponentComponent implements OnInit {
 
   loadUsers(): void {
     this.isLoading = true;
+    this.failedImages.clear();
     this.userService.getUsers({
       page: this.pagination.page,
       limit: this.pagination.limit,
@@ -91,7 +99,9 @@ export class UtilisateurComponentComponent implements OnInit {
 
   getUserLogo(user: Utilisateur): string | null {
     if (!user.logo) return null;
-    return `${environment.serverUrl}${user.logo}`;
+    if (user.logo.startsWith('http://') || user.logo.startsWith('https://')) return user.logo;
+    const base = environment.serverUrl;
+    return user.logo.startsWith('/') ? `${base}${user.logo}` : `${base}/${user.logo}`;
   }
 
   getUserInitials(user: Utilisateur): string {

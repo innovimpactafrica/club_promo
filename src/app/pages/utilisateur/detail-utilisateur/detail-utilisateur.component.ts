@@ -52,8 +52,9 @@ export class DetailUtilisateurComponent implements OnInit {
 
   getLogoUrl(logo: string | null): string | null {
     if (!logo) return null;
-    if (logo.startsWith('http')) return logo;
-    return `${environment.serverUrl}${logo}`;
+    if (logo.startsWith('http://') || logo.startsWith('https://')) return logo;
+    const base = environment.serverUrl;
+    return logo.startsWith('/') ? `${base}${logo}` : `${base}/${logo}`;
   }
 
   getInitials(): string {

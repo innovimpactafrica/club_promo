@@ -93,7 +93,9 @@ export class PublicitesComponentComponent implements OnInit {
 
   getLogoUrl(logo: string): string {
     if (!logo) return '';
-    return `${environment.serverUrl}${logo}`;
+    if (logo.startsWith('http://') || logo.startsWith('https://')) return logo;
+    const base = environment.serverUrl;
+    return logo.startsWith('/') ? `${base}${logo}` : `${base}/${logo}`;
   }
 
   getCouleurClass(couleur: string): string {
