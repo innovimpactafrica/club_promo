@@ -203,9 +203,15 @@
           </tr>
           <tr *ngFor="let c of campagnes" class="hover:bg-gray-50">
             <td class="py-4 flex items-center gap-3">
-              <div
-                class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-bold text-sm">
-                {{ c.nom.charAt(0).toUpperCase() || 'C' }}
+              <div class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0">
+                <img *ngIf="getMarchandLogo(c) && !failedLogos.has(c.id)"
+                  [src]="getMarchandLogo(c)!" alt=""
+                  class="w-full h-full object-cover"
+                  (error)="onLogoError(c.id)">
+                <div *ngIf="!getMarchandLogo(c) || failedLogos.has(c.id)"
+                  class="w-full h-full bg-orange-100 flex items-center justify-center text-orange-600 font-bold text-sm">
+                  {{ c.nom.charAt(0).toUpperCase() || 'C' }}
+                </div>
               </div>
               <div>
                 <p class="text-[#2C3E50] font-bold">{{ c.nom }}</p>

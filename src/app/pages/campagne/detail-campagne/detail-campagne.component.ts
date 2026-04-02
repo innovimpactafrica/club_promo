@@ -34,6 +34,17 @@ export class DetailCampagneComponent implements OnInit {
   coupons: CouponDetail[] = [];
   isLoading = false;
   isValidating = false;
+  failedMarchandLogo = false;
+
+  onMarchandLogoError(): void {
+    this.failedMarchandLogo = true;
+  }
+
+  get resolvedMarchandLogo(): string | null {
+    if (!this.campagne) return null;
+    const c = this.campagne as any;
+    return c.marchand_logo || c.logo || c.marchand?.logo || null;
+  }
 
   // Résultat de validation
   validationResult: CampaignValidationResponse | null = null;
@@ -48,6 +59,7 @@ export class DetailCampagneComponent implements OnInit {
 
   loadCampaignDetail(id: string): void {
     this.isLoading = true;
+    this.failedMarchandLogo = false;
     this.campaignService.getCampaignDetail(id).subscribe({
       next: (res) => {
         this.campagne = res.campagne;

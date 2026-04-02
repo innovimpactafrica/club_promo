@@ -27,7 +27,16 @@
 
         <!-- Empty -->
         <div *ngIf="!isLoading && notifications.length === 0" class="popup-empty-state">
-            <span class="popup-empty-icon">🔔</span>
+
+            <span class="popup-empty-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-gray-400" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="1.5">
+
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M14.857 17.082a23.848 23.848 0 01-5.714 0M18 8a6 6 0 10-12 0c0 7-3 7-3 7h18s-3 0-3-7M13.73 21a2 2 0 01-3.46 0" />
+                </svg>
+            </span>
+
             <p>Aucune notification</p>
         </div>
 
@@ -36,9 +45,7 @@
             <div *ngFor="let notif of notifications" class="notif-item" [class.notif-unread]="!notif.lu">
 
                 <!-- Icon -->
-                <div class="notif-item-icon" [ngClass]="getIconBg(notif.type)">
-                    {{ getTypeIcon(notif.type) }}
-                </div>
+                <div class="notif-item-icon" [innerHTML]="getTypeIcon(notif.type)"></div>
 
                 <!-- Content -->
                 <div class="notif-item-content">
@@ -50,12 +57,32 @@
                         {{ notif.message }}
                     </p>
                     <div class="notif-item-meta">
-                        <span class="notif-item-canal">{{ getCanalIcon(notif.canal) }} {{ notif.canal }}</span>
+                        <span class="notif-item-canal flex items-center gap-1">
+                            <span [innerHTML]="getCanalIcon(notif.canal)"></span>
+                            {{ notif.canal }}
+                        </span>
                         <span class="notif-meta-separator">·</span>
                         <span class="notif-item-user">{{ notif.utilisateur.nom }}</span>
-                        <button *ngIf="!notif.lu" (click)="markAsRead(notif, $event)" class="notif-mark-read-btn"
-                            title="Marquer comme lu">
-                            ✓
+                        <button *ngIf="!notif.lu" (click)="markAsRead(notif, $event)"
+                            class="notif-mark-read-btn flex items-center justify-center" title="Marquer comme lu">
+
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <g clip-path="url(#clip0_443_17120)">
+                                    <path
+                                        d="M8.00065 14.6663C11.6825 14.6663 14.6673 11.6816 14.6673 7.99967C14.6673 4.31778 11.6825 1.33301 8.00065 1.33301C4.31875 1.33301 1.33398 4.31778 1.33398 7.99967C1.33398 11.6816 4.31875 14.6663 8.00065 14.6663Z"
+                                        stroke="#00A63E" stroke-width="1.33333" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <path d="M6 8.00033L7.33333 9.33366L10 6.66699" stroke="#00A63E"
+                                        stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" />
+                                </g>
+                                <defs>
+                                    <clipPath id="clip0_443_17120">
+                                        <rect width="16" height="16" fill="white" />
+                                    </clipPath>
+                                </defs>
+                            </svg>
+
                         </button>
                     </div>
                 </div>

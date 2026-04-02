@@ -15,12 +15,12 @@
 }
 
 .notification-card.unread {
-    background: #fff7f0;
-    border-color: #fed7aa;
+    background: #f8fafc;
+    border-color: #e2e8f0;
 }
 
 .notification-card.unread:hover {
-    background: #fff3e8;
+    background: #f1f5f9;
 }
 
 .notif-icon {

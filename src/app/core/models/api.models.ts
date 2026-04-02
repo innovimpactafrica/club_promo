@@ -257,6 +257,7 @@ export interface CampaignDetail {
     marchand_id: string;
     marchand_nom: string;
     marchand_email: string;
+    marchand_logo: string | null;
     categorie_id: string;
     categorie_code: string;
     categorie_nom: string;
@@ -442,6 +443,7 @@ export interface CampagneListItem {
     cree_le: string;
     marchand_id: string;
     marchand_nom: string;
+    marchand_logo: string | null;
     categorie_id: string;
     categorie_nom: string;
 }

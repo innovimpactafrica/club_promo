@@ -126,6 +126,15 @@ export class CampagneComponentComponent implements OnInit {
   isLoadingCampagnes = false;
   searchTerm = '';
   statutFilter = '';
+  failedLogos = new Set<string>();
+
+  getMarchandLogo(c: CampagneListItem): string | null {
+    return c.marchand_logo || null;
+  }
+
+  onLogoError(id: string): void {
+    this.failedLogos.add(id);
+  }
 
   // Stats calculées
   get totalCampagnes(): number { return this.campagnePagination.total; }
@@ -195,6 +204,7 @@ export class CampagneComponentComponent implements OnInit {
 
   loadCampagnes(): void {
     this.isLoadingCampagnes = true;
+    this.failedLogos.clear();
     this.campaignService.getAllCampaigns({
       page: this.campagnePagination.page,
       limit: this.campagnePagination.limit,
