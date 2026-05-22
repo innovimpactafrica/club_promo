@@ -1,0 +1,122 @@
+<div class="w-full h-16 bg-white  flex items-center justify-between px-8">
+
+  <!-- LEFT : icon + title -->
+  <div class="flex items-center gap-4">
+
+    <div (click)="toggleSidebar();$event.stopPropagation()" class="text-2xl text-gray-700">
+      <svg width="17" height="14" viewBox="0 0 17 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M15 0H1.25C0.918479 0 0.600537 0.131696 0.366116 0.366116C0.131696 0.600537 0 0.918479 0 1.25V12.5C0 12.8315 0.131696 13.1495 0.366116 13.3839C0.600537 13.6183 0.918479 13.75 1.25 13.75H15C15.3315 13.75 15.6495 13.6183 15.8839 13.3839C16.1183 13.1495 16.25 12.8315 16.25 12.5V1.25C16.25 0.918479 16.1183 0.600537 15.8839 0.366116C15.6495 0.131696 15.3315 0 15 0ZM1.25 8.75H2.5C2.66576 8.75 2.82473 8.68415 2.94194 8.56694C3.05915 8.44973 3.125 8.29076 3.125 8.125C3.125 7.95924 3.05915 7.80027 2.94194 7.68306C2.82473 7.56585 2.66576 7.5 2.5 7.5H1.25V6.25H2.5C2.66576 6.25 2.82473 6.18415 2.94194 6.06694C3.05915 5.94973 3.125 5.79076 3.125 5.625C3.125 5.45924 3.05915 5.30027 2.94194 5.18306C2.82473 5.06585 2.66576 5 2.5 5H1.25V3.75H2.5C2.66576 3.75 2.82473 3.68415 2.94194 3.56694C3.05915 3.44973 3.125 3.29076 3.125 3.125C3.125 2.95924 3.05915 2.80027 2.94194 2.68306C2.82473 2.56585 2.66576 2.5 2.5 2.5H1.25V1.25H4.375V12.5H1.25V8.75ZM15 12.5H5.625V1.25H15V12.5Z"
+          fill="#1C1C1C" />
+      </svg>
+    </div>
+
+    <h1 class="text-xl font-semibold text-gray-800">
+      {{ pageTitle }}
+    </h1>
+
+  </div>
+
+  <!-- RIGHT : notifications + profile + menu -->
+  <div class="flex items-center gap-6 user-menu-area relative">
+
+    <!-- Notification bell -->
+    <button (click)="toggleNotifications(); $event.stopPropagation()"
+      class="relative w-9 h-9 rounded-lg shadow bg-white flex items-center justify-center cursor-pointer">
+      <!-- Pulsing dot (when unread) -->
+      <span *ngIf="unreadCount > 0"
+        class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-red-500 rounded-full animate-pulse z-10"></span>
+      <!-- Count badge (when unread) -->
+      <span *ngIf="unreadCount > 0"
+        class="absolute -top-2 -right-2 min-w-[18px] h-[18px] bg-red-600 text-white text-[10px] flex items-center justify-center rounded-full border-2 border-white font-bold px-1 z-20">
+        {{ unreadCount > 99 ? '99+' : unreadCount }}
+      </span>
+      <!-- Bell SVG icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 transition-colors"
+        [class.text-red-500]="unreadCount > 0" [class.text-gray-500]="unreadCount === 0"
+        fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M14.857 17.082a23.848 23.848 0 01-5.714 0M18 8a6 6 0 10-12 0c0 7-3 7-3 7h18s-3 0-3-7M13.73 21a2 2 0 01-3.46 0" />
+      </svg>
+    </button>
+
+    <!-- Notification popup -->
+    <app-notification-popup *ngIf="notificationsOpen" (closePopup)="closeNotifications()"
+      (click)="$event.stopPropagation()">
+    </app-notification-popup>
+
+    <!-- USER Profile -->
+    <div class="relative flex items-center gap-3 cursor-pointer" (click)="toggleMenu()">
+
+      <!-- Photo si disponible -->
+      <img *ngIf="photoUrl" [src]="photoUrl" class="h-10 w-10 rounded-full object-cover border border-gray-300" />
+      <!-- Initiales si pas de photo -->
+      <div *ngIf="!photoUrl"
+        class="h-10 w-10 rounded-full bg-[#FF5C02] text-white flex items-center justify-center text-sm font-bold border border-gray-300">
+        {{ profile?.nom_complet?.charAt(0)?.toUpperCase() || '?' }}
+      </div>
+
+      <div class="hidden md:block">
+        <p class="font-semibold text-gray-800 leading-4">{{ profile?.nom_complet || '...' }}</p>
+        <p class="text-sm text-gray-500 leading-3">Administrateur</p>
+      </div>
+
+      <span class="text-xl text-gray-600 hidden md:block">⋮</span>
+    </div>
+
+    <!-- MENU -->
+    <div *ngIf="menuOpen" class="absolute right-0 top-16 bg-white shadow-xl rounded-xl py-3 w-44 z-50">
+      <button class="flex items-center gap-3 px-4 py-2 hover:bg-gray-100 cursor-pointer" routerLink="/mon-compte">
+        <svg width="24" height="24" fill="#9CA3AF">
+          <path
+            d="M12 4C13.0609 4 14.0783 4.42143 14.8284 5.17157C15.5786 5.92172 16 6.93913 16 8C16 9.06087 15.5786 10.0783 14.8284 10.8284C14.0783 11.5786 13.0609 12 12 12C10.9391 12 9.92172 11.5786 9.17157 10.8284C8.42143 10.0783 8 9.06087 8 8C8 6.93913 8.42143 5.92172 9.17157 5.17157C9.92172 4.42143 10.9391 4 12 4ZM12 14C16.42 14 20 15.79 20 18V20H4V18C4 15.79 7.58 14 12 14Z" />
+        </svg>
+        Mon compte
+      </button>
+
+      <button (click)="openLogoutPopup()"
+        class="flex items-center gap-3 px-4 py-2 text-red-600 hover:bg-gray-100 cursor-pointer">
+        <svg width="24" height="24" fill="#FF0909">
+          <path
+            d="M5 21C4.45 21 3.97933 20.8043 3.588 20.413C3.19667 20.0217 3.00067 19.5507 3 19V5C3 4.45 3.196 3.97933 3.588 3.588C3.98 3.19667 4.45067 3.00067 5 3H12V5H5V19H12V21H5ZM16 17L14.625 15.55L17.175 13H9V11H17.175L14.625 8.45L16 7L21 12L16 17Z" />
+        </svg>
+        Déconnexion
+      </button>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- popup -->
+<!-- ✅ POPUP CONFIRM LOGOUT -->
+<div *ngIf="showLogoutPopup" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+  <div class="bg-white rounded-2xl p-8 w-[480px] text-center">
+
+    <!-- Icon -->
+    <div
+      class="w-16 h-16 mx-auto mb-4 rounded-full border-4 border-orange-300 flex items-center justify-center text-orange-400 text-3xl">
+      !
+    </div>
+
+    <h2 class="text-xl font-semibold text-gray-800 mb-2">
+      Confirmation
+    </h2>
+
+    <p class="text-gray-600 mb-8">
+      Êtes-vous sûr de vouloir vous déconnecter ?
+    </p>
+
+    <div class="flex justify-center gap-4">
+      <button class="bg-green-600 text-white px-6 py-2 rounded-lg" (click)="confirmLogout()">
+        Oui, me déconnecter
+      </button>
+
+      <button class="bg-gray-100 px-6 py-2 rounded-lg text-gray-600" (click)="closeLogoutPopup()">
+        Annuler
+      </button>
+    </div>
+
+  </div>
+</div>
+<!-- ✅ POPUP CONFIRM LOGOUT END -->

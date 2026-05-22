@@ -1,0 +1,115 @@
+<div class="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-green-50 to-orange-50 px-4">
+    <div class="max-w-md w-full bg-white rounded-3xl shadow-lg p-8">
+
+        <!-- Header -->
+        <div class="flex flex-col items-center mb-6">
+            <div class="text-center w-60">
+                <img src="image.png" alt="Club Promo">
+            </div>
+            <h2 class="text-2xl font-semibold mt-4 text-[#008D36]">Verification OTP</h2>
+            <p class="text-sm text-[#49475A] mt-3 text-center">
+                Entrez le code a 4 chiffres envoye a votre adresse email
+            </p>
+        </div>
+
+        <!-- Success Message -->
+        <div *ngIf="successMessage"
+            class="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg flex items-center gap-3">
+            <svg class="w-5 h-5 text-green-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <p class="text-green-800 text-sm">{{ successMessage }}</p>
+        </div>
+
+        <!-- Error Message -->
+        <div *ngIf="errorMessage"
+            class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg flex items-center gap-3">
+            <svg class="w-5 h-5 text-red-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <p class="text-red-800 text-sm">{{ errorMessage }}</p>
+        </div>
+
+        <!-- OTP Input (ng-otp-input) -->
+        <div class="mb-6">
+            <label class="block text-sm font-bold text-gray-700 mb-4 text-center">Code OTP</label>
+            <div class="flex justify-center" [class.otp-error]="errorMessage" [class.otp-success]="successMessage">
+                <ng-otp-input
+                    (onInputChange)="onOtpChange($event)"
+                    [config]="otpConfig">
+                </ng-otp-input>
+            </div>
+        </div>
+
+        <!-- Verify Button -->
+        <button (click)="onSubmit()" [disabled]="!isOtpComplete || isLoading"
+            class="w-full bg-[#008D36] text-white py-3 rounded-md font-semibold transition hover:bg-[#007028] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center">
+            <span *ngIf="!isLoading">Verifier le code</span>
+            <span *ngIf="isLoading" class="flex items-center">
+                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none"
+                    viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                    </circle>
+                    <path class="opacity-75" fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                    </path>
+                </svg>
+                Verification...
+            </span>
+        </button>
+
+        <!-- Resend OTP -->
+        <div class="mt-6 text-center">
+            <p class="text-[#49475A] text-sm mb-2">Vous n'avez pas recu le code ?</p>
+
+            <!-- Countdown active -->
+            <div *ngIf="!canResend" class="flex items-center justify-center gap-2 text-sm text-gray-500">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Renvoyer dans <strong class="text-[#008D36]">{{ formattedCountdown }}</strong></span>
+            </div>
+
+            <!-- Resend available -->
+            <button *ngIf="canResend" type="button" (click)="resendOtp()" [disabled]="isResending"
+                class="text-[#008D36] hover:text-[#007028] text-sm font-bold transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mx-auto">
+                <span *ngIf="!isResending">
+                    <svg class="w-4 h-4 inline mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    Renvoyer le code
+                </span>
+                <span *ngIf="isResending" class="flex items-center">
+                    <svg class="animate-spin mr-2 h-4 w-4 text-[#008D36]" xmlns="http://www.w3.org/2000/svg"
+                        fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                        </circle>
+                        <path class="opacity-75" fill="currentColor"
+                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                        </path>
+                    </svg>
+                    Envoi en cours...
+                </span>
+            </button>
+        </div>
+
+        <!-- Back to Login -->
+        <div class="mt-4 text-center">
+            <a routerLink="/auth/login" class="text-[#49475A] hover:text-[#008D36] text-sm transition">
+                <svg class="w-4 h-4 inline mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Retour a la connexion
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <p class="text-center text-xs text-gray-500 mt-6">
+        &copy; 2025 Club Promo. Tous droits reserves.
+    </p>
+</div>

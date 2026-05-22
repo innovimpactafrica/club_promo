@@ -1,0 +1,184 @@
+<div class="p-6 bg-gray-50 min-h-screen">
+  <div class="mb-6">
+    <h1 class="text-2xl font-bold text-gray-800">Mon compte</h1>
+    <p class="text-sm text-gray-500">Gérez vos informations personnelles.</p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-6 items-start">
+
+    <!-- Carte profil gauche -->
+    <div class="bg-white rounded-xl p-6 flex flex-col items-center text-center shadow-sm">
+      <div class="w-full h-28 bg-[#E8F0FE] rounded-xl mb-4"></div>
+      <div class="-mt-10 relative w-20 h-20">
+        <img *ngIf="photoUrl" [src]="photoUrl"
+             class="w-20 h-20 rounded-full object-cover border-4 border-white shadow" alt="Photo de profil" />
+        <div *ngIf="!photoUrl"
+             class="w-20 h-20 bg-[#8B2A2A] text-white rounded-full flex items-center justify-center text-2xl font-bold border-4 border-white shadow">
+          {{ initials }}
+        </div>
+        <label class="absolute bottom-0 right-0 w-6 h-6 bg-white rounded-full flex items-center justify-center shadow text-xs cursor-pointer border border-gray-200"
+               [class.opacity-50]="isUploadingPhoto" title="Changer la photo">
+          <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden"
+                 (change)="onPhotoSelected($event)" [disabled]="isUploadingPhoto" />
+          <svg *ngIf="!isUploadingPhoto" width="12" height="9" viewBox="0 0 12 9" fill="none">
+            <path d="M11.25 7.5C11.25 7.69891 11.171 7.88968 11.0303 8.03033C10.8897 8.17098 10.6989 8.25 10.5 8.25H1.5C1.30109 8.25 1.11032 8.17098 0.96967 8.03033C0.829018 7.88968 0.75 7.69891 0.75 7.5V3C0.75 2.80109 0.829018 2.61032 0.96967 2.46967C1.11032 2.32902 1.30109 2.25 1.5 2.25H2.379C2.97543 2.24967 3.54732 2.01255 3.969 1.59075L4.5915 0.96975C4.73175 0.829455 4.92187 0.75044 5.12025 0.75H6.87825C7.07715 0.750042 7.26788 0.829088 7.4085 0.96975L8.0295 1.59075C8.23847 1.79979 8.48658 1.9656 8.75966 2.07872C9.03274 2.19183 9.32542 2.25004 9.621 2.25H10.5C10.6989 2.25 10.8897 2.32902 11.0303 2.46967C11.171 2.61032 11.25 2.80109 11.25 3V7.5Z" fill="#777777"/>
+            <path d="M6 6.75012C5.50272 6.75012 5.02581 6.55258 4.67417 6.20095C4.32254 5.84932 4.125 5.3724 4.125 4.87512C4.125 4.37784 4.32254 3.90093 4.67417 3.5493C5.02581 3.19767 5.50272 3.00012 6 3.00012C6.49728 3.00012 6.97419 3.19767 7.32583 3.5493C7.67746 3.90093 7.875 4.37784 7.875 4.87512C7.875 5.3724 7.67746 5.84932 7.32583 6.20095C6.97419 6.55258 6.49728 6.75012 6 6.75012Z" fill="#777777"/>
+          </svg>
+          <span *ngIf="isUploadingPhoto" class="w-3 h-3 border border-gray-400 border-t-transparent rounded-full animate-spin"></span>
+        </label>
+      </div>
+      <h2 class="mt-3 font-bold text-lg text-gray-800">{{ profile?.nom_complet || '...' }}</h2>
+      <p class="text-sm text-gray-500 uppercase tracking-wide">{{ profile?.role || 'Admin' }}</p>
+    </div>
+
+    <!-- Colonne droite -->
+    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+
+      <!-- En-tête avec onglets style maquette -->
+      <div class="px-6 pt-6 pb-0 border-b border-gray-100">
+        <h2 class="text-xl font-bold text-gray-800 mb-4">Profil</h2>
+        <div class="flex gap-6">
+          <button
+            (click)="activeTab = 'infos'"
+            class="pb-3 text-sm font-medium border-b-2 transition-colors"
+            [class.border-[#8B2A2A]]="activeTab === 'infos'"
+            [class.text-[#8B2A2A]]="activeTab === 'infos'"
+            [class.border-transparent]="activeTab !== 'infos'"
+            [class.text-gray-400]="activeTab !== 'infos'">
+            Informations personnelles
+          </button>
+          <button
+            (click)="activeTab = 'params'"
+            class="pb-3 text-sm font-medium border-b-2 transition-colors"
+            [class.border-[#8B2A2A]]="activeTab === 'params'"
+            [class.text-[#8B2A2A]]="activeTab === 'params'"
+            [class.border-transparent]="activeTab !== 'params'"
+            [class.text-gray-400]="activeTab !== 'params'">
+            Paramètres
+          </button>
+        </div>
+      </div>
+
+      <!-- Contenu onglet Informations personnelles -->
+      <div *ngIf="activeTab === 'infos'" class="p-6">
+        <div *ngIf="isLoading" class="animate-pulse space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="h-14 bg-gray-200 rounded-lg"></div>
+            <div class="h-14 bg-gray-200 rounded-lg"></div>
+            <div class="h-14 bg-gray-200 rounded-lg"></div>
+            <div class="h-14 bg-gray-200 rounded-lg"></div>
+          </div>
+        </div>
+
+        <form *ngIf="!isLoading" (ngSubmit)="onSubmit()">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="text-sm text-gray-600 font-bold">Prénom</label>
+              <input type="text" [(ngModel)]="nom_complet" name="prenom"
+                     class="w-full h-14 mt-1 px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-gray-400" />
+            </div>
+
+            <div>
+              <label class="text-sm text-gray-600 font-bold">Téléphone</label>
+              <input type="text" [(ngModel)]="telephone" name="telephone"
+                     class="w-full h-14 mt-1 px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-gray-400" />
+            </div>
+            <div>
+              <label class="text-sm text-gray-600 font-bold">Email</label>
+              <input type="email" [(ngModel)]="email" name="email"
+                     class="w-full h-14 mt-1 px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-gray-400" />
+            </div>
+
+            <div>
+              <label class="text-sm text-gray-600 font-bold">Rôle</label>
+              <input type="text" [value]="profile?.role || 'Admin'"
+                     class="w-full h-14 mt-1 px-4 py-2 border border-gray-200 rounded-lg bg-gray-50 text-gray-500" disabled />
+            </div>
+          </div>
+
+          <div *ngIf="showSuccess" class="mt-4 px-4 py-3 bg-green-50 border border-green-200 text-green-700 rounded-lg text-sm">
+            Profil mis à jour avec succès.
+          </div>
+          <div *ngIf="showError" class="mt-4 px-4 py-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">
+            {{ errorMessage }}
+          </div>
+
+          <div class="flex justify-end gap-3 mt-8">
+            <button type="button" (click)="onCancel()" [disabled]="isSaving"
+                    class="px-6 py-2 h-12 rounded-lg border border-gray-200 text-gray-500 hover:bg-gray-50 transition disabled:opacity-50">
+              Annuler
+            </button>
+            <button type="submit" [disabled]="isSaving"
+                    class="bg-[#008D36] text-white px-6 py-2 h-12 rounded-lg transition disabled:opacity-50 hover:bg-[#007A2F]">
+              {{ isSaving ? 'Enregistrement...' : 'Mettre à jour' }}
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Contenu onglet Paramètres -->
+      <div *ngIf="activeTab === 'params'" class="p-6">
+        <div class="flex items-center gap-2 mb-1">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#008D36" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <h3 class="text-lg font-semibold text-gray-800">Paramètres de la plateforme</h3>
+        </div>
+        <p class="text-sm text-gray-500 mb-6">Configurez les taux et frais appliqués sur la plateforme.</p>
+
+        <div *ngIf="isLoadingParametres" class="animate-pulse grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div *ngFor="let i of [1,2,3]" class="h-14 bg-gray-200 rounded-lg"></div>
+        </div>
+
+        <div *ngIf="!isLoadingParametres" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div>
+            <label class="text-sm text-gray-600 font-bold">Commission plateforme</label>
+            <p class="text-xs text-gray-400 mb-1">Part prélevée par Club Promo sur chaque vente de coupon</p>
+            <div class="relative">
+              <input type="number" [(ngModel)]="parametres['commission_taux']" name="commission_taux"
+                     min="0" max="100" step="0.5"
+                     class="w-full h-14 mt-1 px-4 pr-10 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-green-500" />
+              <span class="absolute right-3 top-1/2 translate-y-[-25%] text-gray-400 text-sm font-medium">%</span>
+            </div>
+          </div>
+          <div>
+            <label class="text-sm text-gray-600 font-bold">Adhésion particulier</label>
+            <p class="text-xs text-gray-400 mb-1">Frais payés par un client lors de son inscription</p>
+            <div class="relative">
+              <input type="number" [(ngModel)]="parametres['frais_adhesion_particulier']" name="frais_adhesion_particulier"
+                     min="0" step="100"
+                     class="w-full h-14 mt-1 px-4 pr-16 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-green-500" />
+              <span class="absolute right-3 top-1/2 translate-y-[-25%] text-gray-400 text-sm font-medium">FCFA</span>
+            </div>
+          </div>
+          <div>
+            <label class="text-sm text-gray-600 font-bold">Adhésion marchand</label>
+            <p class="text-xs text-gray-400 mb-1">Frais payés par un marchand lors de son inscription</p>
+            <div class="relative">
+              <input type="number" [(ngModel)]="parametres['frais_adhesion_marchand']" name="frais_adhesion_marchand"
+                     min="0" step="100"
+                     class="w-full h-14 mt-1 px-4 pr-16 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-green-500" />
+              <span class="absolute right-3 top-1/2 translate-y-[-25%] text-gray-400 text-sm font-medium">FCFA</span>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="showParametresSuccess" class="mt-4 px-4 py-3 bg-green-50 border border-green-200 text-green-700 rounded-lg text-sm">
+          Paramètres mis à jour avec succès.
+        </div>
+        <div *ngIf="showParametresError" class="mt-4 px-4 py-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">
+          {{ parametresErrorMessage }}
+        </div>
+
+        <div class="flex justify-end mt-6" *ngIf="!isLoadingParametres">
+          <button type="button" (click)="onSaveParametres()" [disabled]="isSavingParametres"
+                  class="bg-[#008D36] text-white px-6 py-2 rounded-lg h-12 transition disabled:opacity-50 hover:bg-[#007A2F]">
+            {{ isSavingParametres ? 'Enregistrement...' : 'Enregistrer les paramètres' }}
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

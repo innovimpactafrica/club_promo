@@ -1,0 +1,363 @@
+<div class="p-2 space-y-3">
+
+  <!-- Bannière d'erreur -->
+  <div *ngIf="validationError"
+    class="flex items-center justify-between bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4">
+    <div class="flex items-center gap-2">
+      <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span class="text-sm font-medium">{{ validationError }}</span>
+    </div>
+    <button (click)="dismissError()" class="text-red-400 hover:text-red-600">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Header -->
+  <div class="flex items-center justify-between mb-6">
+    <div class="flex items-center gap-3">
+      <button class="w-10 h-10 bg-white rounded-lg shadow flex items-center justify-center" routerLink="/campagne">
+        ←
+      </button>
+
+      <div>
+        <h1 class="text-xl font-bold text-gray-800">{{ campagne?.nom || 'Chargement...' }}</h1>
+        <p class="text-sm text-gray-500" *ngIf="campagne">
+          Catégorie : {{ campagne.categorie_nom }} • Créée le {{ campagne.cree_le | date:'dd/MM/yyyy' }}
+        </p>
+      </div>
+    </div>
+
+    <div class="flex gap-3" *ngIf="canPerformActions">
+      <button class="bg-green-600 text-white px-6 py-2 rounded-lg text-sm font-medium" (click)="openValider()">
+        Valider
+      </button>
+
+      <button class="border border-red-500 text-red-500 px-6 py-2 rounded-lg text-sm font-medium"
+        (click)="openRejeter()">
+        Bloquer
+      </button>
+    </div>
+  </div>
+
+  <!-- Carte détail campagne -->
+  <div class="bg-white rounded-xl p-6 shadow-sm mb-6">
+    <div class="flex justify-between items-center mb-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0">
+          <img *ngIf="resolvedMarchandLogo && !failedMarchandLogo"
+            [src]="resolvedMarchandLogo" alt=""
+            class="w-full h-full object-cover"
+            (error)="onMarchandLogoError()">
+          <div *ngIf="!resolvedMarchandLogo || failedMarchandLogo"
+            class="w-full h-full bg-green-100 text-green-700 flex items-center justify-center font-bold text-sm">
+            {{ campagne?.marchand_nom?.charAt(0) || 'M' }}
+          </div>
+        </div>
+        <div>
+          <p class="font-semibold">{{ campagne?.marchand_nom }}</p>
+          <p class="text-sm text-gray-500">{{ campagne?.marchand_email }}</p>
+        </div>
+      </div>
+
+      <span class="text-xs px-3 py-1 rounded-full border" [ngClass]="getStatutClasses(campagne?.statut)">
+        • {{ getStatutLabel(campagne?.statut) }}
+      </span>
+    </div>
+
+    <p class="text-sm text-gray-600 mb-4" *ngIf="campagne?.description">{{ campagne!.description }}</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-6 text-sm">
+      <div>
+        <p class="text-gray-500">Type de réduction</p>
+        <p class="font-bold text-gray-800">
+          {{ campagne?.type_reduction === 'pourcentage' ? 'Pourcentage' : 'Montant fixe' }}
+        </p>
+      </div>
+
+      <div>
+        <p class="text-gray-500">Réduction</p>
+        <p class="font-bold text-gray-800">{{ reductionLabel }}</p>
+      </div>
+
+      <div>
+        <p class="text-gray-500">Prix original</p>
+        <p class="font-bold text-gray-800" *ngIf="campagne">
+          {{ +campagne.prix_original | number:'1.0-0' }} FCFA
+        </p>
+      </div>
+
+      <div>
+        <p class="text-gray-500">Prix après réduction</p>
+        <p class="font-bold text-green-600" *ngIf="campagne">
+          {{ prixApresReduction | number:'1.0-0' }} FCFA
+        </p>
+      </div>
+
+      <div>
+        <p class="text-gray-500">Période</p>
+        <p class="font-bold text-gray-800" *ngIf="campagne">
+          Du {{ campagne.date_debut | date:'dd/MM/yyyy' }} au {{ campagne.date_fin | date:'dd/MM/yyyy' }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cartes statistiques coupons -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+    <!-- Disponibles -->
+    <div class="bg-white rounded-xl p-4 shadow-sm">
+      <p class="text-sm text-gray-600">Coupons disponibles</p>
+      <h2 class="text-2xl font-bold">{{ couponsDisponibles }} <span class="text-sm font-normal text-gray-400">/ {{ totalCoupons }}</span></h2>
+      <div class="w-full h-2 bg-gray-200 rounded mt-2">
+        <div class="h-2 bg-gray-500 rounded" [style.width.%]="pourcentageDisponibles()"></div>
+      </div>
+      <p class="text-xs text-gray-400 mt-1 text-right">{{ pourcentageDisponibles() }}%</p>
+    </div>
+
+    <!-- Vendus -->
+    <div class="bg-white rounded-xl p-4 shadow-sm">
+      <p class="text-sm text-gray-600">Coupons vendus</p>
+      <h2 class="text-2xl font-bold">{{ couponsVendus }} <span class="text-sm font-normal text-gray-400">/ {{ totalCoupons }}</span></h2>
+      <div class="w-full h-2 bg-blue-600 rounded mt-2">
+        <div class="h-2 bg-blue-600 rounded" [style.width.%]="pourcentageVendus()"></div>
+      </div>
+      <p class="text-xs text-gray-400 mt-1 text-right">{{ pourcentageVendus() }}%</p>
+    </div>
+
+    <!-- Expirés -->
+    <div class="bg-white rounded-xl p-4 shadow-sm">
+      <p class="text-sm text-gray-600">Coupons expirés</p>
+      <h2 class="text-2xl font-bold">{{ couponsExpires }} <span class="text-sm font-normal text-gray-400">/ {{ totalCoupons }}</span></h2>
+      <div class="w-full h-2 bg-red-500 rounded mt-2">
+        <div class="h-2 bg-red-500 rounded" [style.width.%]="pourcentageExpires()"></div>
+      </div>
+      <p class="text-xs text-gray-400 mt-1 text-right">{{ pourcentageExpires() }}%</p>
+    </div>
+  </div>
+
+  <!-- Tableau des coupons -->
+  <div class="bg-white rounded-xl shadow-sm p-6 mt-6">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-bold text-[#2C3E50]">Liste des coupons</h2>
+
+      <div class="flex items-center gap-3">
+        <div class="flex items-center bg-white border border-gray-200 rounded-lg px-3 py-2">
+          <svg class="w-4 h-4 text-gray-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8" stroke-width="2"></circle>
+            <path d="M21 21L16.65 16.65" stroke-width="2"></path>
+          </svg>
+          <input type="text" placeholder="Rechercher un coupon" class="outline-none text-sm w-48" />
+        </div>
+
+        <button class="flex items-center gap-2 border border-gray-200 px-4 py-2 rounded-lg text-sm bg-white">
+          <svg class="w-4 h-4 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-width="2" d="M3 4h18M6 12h12M10 20h4" />
+          </svg>
+          Tous les statuts
+        </button>
+      </div>
+    </div>
+
+    <div class="overflow-auto">
+      <table class="w-full text-sm">
+        <thead class="bg-gray-50 text-gray-500 border-b border-gray-200">
+          <tr>
+            <th class="text-left py-3 px-2">Code coupon</th>
+            <th class="text-left py-3 px-2">Période</th>
+            <th class="text-left py-3 px-2">Client</th>
+            <th class="text-left py-3 px-2">Date de paiement</th>
+            <th class="text-left py-3 px-2">Mode de paiement</th>
+            <th class="text-left py-3 px-2">Statut</th>
+          </tr>
+        </thead>
+
+        <tbody class="divide-y divide-gray-100">
+          <!-- Coupons dynamiques -->
+          <tr *ngFor="let coupon of coupons" class="hover:bg-gray-50">
+            <td class="py-4 px-2 flex items-center gap-3">
+              <div class="w-10 h-10 bg-gray-200 rounded flex items-center justify-center">
+                <svg width="20" height="20" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M2.42311 2.42489V13.7369H13.7351V2.42489H2.42311ZM16.1582 19.3938V35.5556H0V19.3956L16.1582 19.3938ZM13.7351 21.8187H2.42311V33.1307H13.7351V21.8187ZM10.656 25.1484V29.9964H5.808V25.1484H10.656ZM16.1582 0V16.16H0V0H16.1582ZM10.656 5.75467H5.808V10.6027H10.656V5.75467ZM35.5431 30.1013V35.5538H27.3476V33.1289H33.1182V30.1013H35.5431ZM24.6098 33.1253V35.5502H19.3884V33.1253H24.6098ZM21.8098 19.3831V30.048H19.3867V19.3831H21.8098ZM27.6231 25.1484V27.5698H30.0516V29.9929H25.2V25.1484H27.6231ZM35.5556 24.6222V27.3404H33.1324V24.6204L35.5556 24.6222ZM35.5378 19.4542V21.8791H27.3529V19.4542H35.5378ZM35.5484 0V16.16H19.3902V0H35.5484ZM33.1253 2.42489H21.8151V13.7369H33.1253V2.42489ZM30.0462 5.75467V10.6027H25.1982V5.75467H30.0462Z"
+                    fill="black" />
+                </svg>
+              </div>
+
+              <div>
+                <p class="font-medium text-[#2C3E50]">{{ coupon.code }}</p>
+                <p class="text-xs text-gray-500">Expire le {{ coupon.date_expiration | date:'dd/MM/yyyy' }}</p>
+              </div>
+            </td>
+
+            <td class="px-2 text-gray-500">
+              <span *ngIf="coupon.date_debut && coupon.date_fin">
+                Du {{ coupon.date_debut | date:'dd/MM/yyyy' }} au {{ coupon.date_fin | date:'dd/MM/yyyy' }}
+              </span>
+              <span *ngIf="!coupon.date_debut || !coupon.date_fin">
+                Du {{ campagne?.date_debut | date:'dd/MM/yyyy' }} au {{ campagne?.date_fin | date:'dd/MM/yyyy' }}
+              </span>
+            </td>
+
+            <td class="px-2 text-gray-500">{{ coupon.client_nom || '-' }}</td>
+
+            <td class="px-2 text-gray-500">
+              {{ coupon.date_paiement ? (coupon.date_paiement | date:'dd/MM/yyyy') : '-' }}
+            </td>
+
+            <td class="px-2 text-gray-500">{{ coupon.mode_paiement || '-' }}</td>
+
+            <td class="px-2">
+              <span class="flex items-center gap-1 text-xs px-2 py-1 rounded-full w-fit"
+                [ngClass]="getCouponStatutClasses(coupon.statut)">
+                <span class="w-2 h-2 rounded-full" [ngClass]="getCouponDotClass(coupon.statut)"></span>
+                {{ getCouponStatutLabel(coupon.statut) }}
+              </span>
+            </td>
+          </tr>
+
+          <!-- Aucun coupon -->
+          <tr *ngIf="coupons.length === 0 && !isLoading">
+            <td colspan="6" class="py-12 text-center text-gray-400">
+              <svg class="w-12 h-12 mx-auto mb-3 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                  d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+              </svg>
+              <p class="text-sm font-medium">Aucun coupon généré</p>
+              <p class="text-xs mt-1" *ngIf="canPerformActions">Validez la campagne pour générer les coupons</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- POPUP CONFIRMATION VALIDATION -->
+<div *ngIf="showValiderPopup" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+  <div class="bg-white rounded-2xl w-[520px] px-12 py-14 text-center shadow-xl">
+    <div class="w-20 h-20 mx-auto mb-6 flex items-center justify-center">
+      <svg width="95" height="95" viewBox="0 0 95 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M51.2407 58.166L43.8188 58.166L43.8188 28.4785L51.2407 28.4785L51.2407 58.166Z" fill="#EFBD8E" />
+        <path
+          d="M47.5 65.291C45.3685 65.291 43.6406 67.0189 43.6406 69.1504C43.6406 71.2819 45.3685 73.0098 47.5 73.0098C49.6315 73.0098 51.3594 71.2819 51.3594 69.1504C51.3594 67.0189 49.6315 65.291 47.5 65.291Z"
+          fill="#EFBD8E" />
+        <path
+          d="M47.5 94.9776C59.6972 95.3703 71.5436 90.595 80.446 81.6968C89.3483 72.7986 94.5815 60.5025 95 47.5C94.5815 34.4975 89.3483 22.2014 80.446 13.3032C71.5436 4.40504 59.6972 -0.370316 47.5 0.0224457C35.3028 -0.370316 23.4564 4.40504 14.554 13.3032C5.65166 22.2014 0.418472 34.4975 0 47.5C0.418472 60.5025 5.65166 72.7986 14.554 81.6968C23.4564 90.595 35.3028 95.3703 47.5 94.9776ZM47.5 7.93537C57.7293 7.54133 67.6886 11.4827 75.1994 18.8972C82.7101 26.3117 87.1609 36.5959 87.5781 47.5C87.1609 58.4041 82.7101 68.6883 75.1994 76.1028C67.6886 83.5174 57.7293 87.4587 47.5 87.0646C37.2707 87.4587 27.3114 83.5174 19.8006 76.1028C12.2899 68.6883 7.83908 58.4041 7.42188 47.5C7.83908 36.5959 12.2899 26.3117 19.8006 18.8972C27.3114 11.4827 37.2707 7.54133 47.5 7.93537Z"
+          fill="#EFBD8E" />
+      </svg>
+    </div>
+
+    <h2 class="text-2xl font-bold mb-3">Valider la campagne</h2>
+
+    <p class="text-sm text-gray-600 leading-relaxed mb-8">
+      Êtes-vous sûr de vouloir valider la campagne
+      <b>"{{ campagne?.nom }}"</b> ? <br /><br />
+      Cette action va générer <b>{{ campagne?.total_coupons }}</b> coupons et notifier le marchand.
+      L'action sera journalisée.
+    </p>
+
+    <div class="flex justify-center gap-6">
+      <button (click)="confirmValider()" [disabled]="isValidating"
+        class="bg-green-600 text-white px-10 py-3 rounded-lg text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed">
+        <span *ngIf="!isValidating">Confirmer</span>
+        <span *ngIf="isValidating" class="flex items-center gap-2">
+          <svg class="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+          </svg>
+          Validation...
+        </span>
+      </button>
+
+      <button (click)="closeValider()" [disabled]="isValidating"
+        class="bg-gray-100 px-10 py-3 rounded-lg text-sm font-medium text-gray-600 disabled:opacity-50">
+        Annuler
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- POPUP BLOCAGE -->
+<div *ngIf="showRejeterPopup" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+  <div class="bg-white rounded-2xl w-[600px] px-12 py-12 shadow-xl">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-2xl font-bold">Bloquer la campagne</h2>
+      <button (click)="closeRejeter()" class="text-gray-400 text-xl">✕</button>
+    </div>
+
+    <p class="text-sm text-gray-600 leading-relaxed mb-6">
+      Veuillez indiquer le motif du blocage pour la campagne
+      <b>"{{ campagne?.nom }}"</b>.
+    </p>
+
+    <label class="text-sm font-medium text-gray-700 mb-2 block">
+      Motif du blocage
+    </label>
+
+    <textarea [(ngModel)]="motifRejet" rows="4" class="w-full border rounded-lg p-4 text-sm text-gray-700 mb-10"
+      placeholder="Expliquez pourquoi cette campagne ne peut pas être validée..."></textarea>
+
+    <div class="flex gap-6">
+      <button (click)="confirmRejet()" class="bg-orange-600 text-white px-10 py-3 rounded-lg text-sm w-full">
+        Confirmer
+      </button>
+
+      <button (click)="closeRejeter()" class="bg-gray-100 px-10 py-3 rounded-lg text-sm w-full text-gray-600">
+        Annuler
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- POPUP SUCCÈS VALIDATION -->
+<div *ngIf="showSuccessValider" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+  <div class="bg-white rounded-2xl w-[520px] px-12 py-16 text-center shadow-xl">
+    <div class="w-24 h-24 mx-auto mb-6 flex items-center justify-center">
+      <svg width="95" height="95" viewBox="0 0 95 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M70.2452 34.0264C70.9106 34.7294 71.27 35.6677 71.2443 36.6353C71.2186 37.6029 70.81 38.5208 70.1082 39.1875L43.3438 64.7644C42.6518 65.4153 41.736 65.7751 40.7861 65.7692C39.8501 65.7728 38.9494 65.4125 38.2741 64.7644L24.8918 51.976C24.5207 51.6521 24.2188 51.2566 24.0044 50.8131C23.79 50.3696 23.6675 49.8874 23.6442 49.3954C23.6209 48.9033 23.6973 48.4117 23.8689 47.9499C24.0405 47.4882 24.3037 47.0659 24.6426 46.7085C24.9816 46.3511 25.3893 46.0659 25.8413 45.87C26.2932 45.6742 26.7801 45.5718 27.2727 45.5689C27.7653 45.566 28.2534 45.6628 28.7076 45.8534C29.1618 46.044 29.5728 46.3244 29.9159 46.6779L40.7861 57.0457L65.0841 33.8894C65.7871 33.224 66.7254 32.8646 67.693 32.8903C68.6606 32.916 69.5785 33.3246 70.2452 34.0264ZM95 47.5C95 56.8946 92.2142 66.0782 86.9948 73.8896C81.7754 81.7009 74.357 87.7891 65.6775 91.3843C56.998 94.9794 47.4473 95.9201 38.2332 94.0873C29.0191 92.2545 20.5554 87.7305 13.9124 81.0876C7.26945 74.4446 2.74552 65.9809 0.91272 56.7668C-0.920077 47.5527 0.020581 38.002 3.61574 29.3225C7.2109 20.643 13.2991 13.2246 21.1104 8.00519C28.9218 2.78583 38.1054 0 47.5 0C60.0904 0.0241427 72.1582 5.03635 81.0609 13.9391C89.9637 22.8418 94.9759 34.9096 95 47.5ZM87.6923 47.5C87.6923 39.5507 85.3351 31.7799 80.9187 25.1703C76.5023 18.5608 70.2251 13.4092 62.8809 10.3671C55.5368 7.32509 47.4554 6.52915 39.6589 8.07997C31.8623 9.6308 24.7008 13.4587 19.0798 19.0797C13.4588 24.7007 9.63082 31.8623 8.08 39.6589C6.52917 47.4554 7.32511 55.5367 10.3672 62.8809C13.4092 70.2251 18.5608 76.5023 25.1704 80.9187C31.78 85.3351 39.5507 87.6923 47.5 87.6923C58.156 87.6802 68.372 83.4418 75.9069 75.9069C83.4418 68.372 87.6802 58.1559 87.6923 47.5Z"
+          fill="#008D36" />
+      </svg>
+    </div>
+
+    <h2 class="text-2xl font-bold mb-3">Campagne validée !</h2>
+
+    <p class="text-base text-gray-500 leading-relaxed">
+      La campagne <b>{{ campagne?.nom }}</b> a été validée avec succès.
+    </p>
+
+    <!-- Nombre de coupons générés -->
+    <div *ngIf="validationResult?.coupons_generes"
+      class="mt-6 bg-green-50 border border-green-200 rounded-lg px-6 py-4">
+      <p class="text-sm text-green-700">
+        <span class="font-bold text-2xl text-green-600">{{ validationResult!.coupons_generes }}</span>
+        <br />
+        coupons ont été générés
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- POPUP SUCCÈS BLOCAGE -->
+<div *ngIf="showSuccessRejeter" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+  <div class="bg-white rounded-2xl w-[520px] px-12 py-16 text-center shadow-xl">
+    <div class="w-24 h-24 mx-auto mb-6 flex items-center justify-center">
+      <svg width="95" height="95" viewBox="0 0 95 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M70.2452 34.0264C70.9106 34.7294 71.27 35.6677 71.2443 36.6353C71.2186 37.6029 70.81 38.5208 70.1082 39.1875L43.3438 64.7644C42.6518 65.4153 41.736 65.7751 40.7861 65.7692C39.8501 65.7728 38.9494 65.4125 38.2741 64.7644L24.8918 51.976C24.5207 51.6521 24.2188 51.2566 24.0044 50.8131C23.79 50.3696 23.6675 49.8874 23.6442 49.3954C23.6209 48.9033 23.6973 48.4117 23.8689 47.9499C24.0405 47.4882 24.3037 47.0659 24.6426 46.7085C24.9816 46.3511 25.3893 46.0659 25.8413 45.87C26.2932 45.6742 26.7801 45.5718 27.2727 45.5689C27.7653 45.566 28.2534 45.6628 28.7076 45.8534C29.1618 46.044 29.5728 46.3244 29.9159 46.6779L40.7861 57.0457L65.0841 33.8894C65.7871 33.224 66.7254 32.8646 67.693 32.8903C68.6606 32.916 69.5785 33.3246 70.2452 34.0264ZM95 47.5C95 56.8946 92.2142 66.0782 86.9948 73.8896C81.7754 81.7009 74.357 87.7891 65.6775 91.3843C56.998 94.9794 47.4473 95.9201 38.2332 94.0873C29.0191 92.2545 20.5554 87.7305 13.9124 81.0876C7.26945 74.4446 2.74552 65.9809 0.91272 56.7668C-0.920077 47.5527 0.020581 38.002 3.61574 29.3225C7.2109 20.643 13.2991 13.2246 21.1104 8.00519C28.9218 2.78583 38.1054 0 47.5 0C60.0904 0.0241427 72.1582 5.03635 81.0609 13.9391C89.9637 22.8418 94.9759 34.9096 95 47.5ZM87.6923 47.5C87.6923 39.5507 85.3351 31.7799 80.9187 25.1703C76.5023 18.5608 70.2251 13.4092 62.8809 10.3671C55.5368 7.32509 47.4554 6.52915 39.6589 8.07997C31.8623 9.6308 24.7008 13.4587 19.0798 19.0797C13.4588 24.7007 9.63082 31.8623 8.08 39.6589C6.52917 47.4554 7.32511 55.5367 10.3672 62.8809C13.4092 70.2251 18.5608 76.5023 25.1704 80.9187C31.78 85.3351 39.5507 87.6923 47.5 87.6923C58.156 87.6802 68.372 83.4418 75.9069 75.9069C83.4418 68.372 87.6802 58.1559 87.6923 47.5Z"
+          fill="#008D36" />
+      </svg>
+    </div>
+
+    <h2 class="text-2xl font-bold mb-3">Campagne bloquée !</h2>
+
+    <p class="text-base text-gray-500 leading-relaxed">
+      Campagne <b>{{ campagne?.nom }}</b> bloquée avec succès.
+    </p>
+  </div>
+</div>

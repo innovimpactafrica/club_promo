@@ -1,0 +1,446 @@
+<div class="p-6 max-w-full">
+
+  <!-- En-tête page -->
+  <div class="mb-6">
+    <h1 class="text-2xl font-bold text-gray-800">Finance & Trésorerie</h1>
+    <p class="text-sm text-gray-500 mt-1">Suivi des flux financiers, reversements et alertes de la plateforme</p>
+  </div>
+
+  <!-- Onglets -->
+  <div class="flex flex-wrap gap-2 mb-6 border-b border-gray-200 pb-2">
+    <button (click)="setTab('globale')"      [class.tab-active]="activeTab==='globale'"      class="tab-btn">Vue globale</button>
+    <button (click)="setTab('campagne')"     [class.tab-active]="activeTab==='campagne'"     class="tab-btn">Par campagne</button>
+    <button (click)="setTab('reversements')" [class.tab-active]="activeTab==='reversements'" class="tab-btn">Reversements</button>
+    <button (click)="setTab('tresorerie')"   [class.tab-active]="activeTab==='tresorerie'"   class="tab-btn">Trésorerie</button>
+    <button (click)="setTab('alertes')"      [class.tab-active]="activeTab==='alertes'"      class="tab-btn relative">
+      Alertes
+      <span *ngIf="alertes && totalAlertes > 0" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">{{ totalAlertes }}</span>
+    </button>
+  </div>
+
+  <!-- ──────────────────────  VUE GLOBALE  ────────────────────── -->
+  <div *ngIf="activeTab === 'globale'">
+    <div *ngIf="isLoadingGlobale" class="flex justify-center py-12">
+      <div class="spinner"></div>
+    </div>
+
+    <div *ngIf="vueGlobale && !isLoadingGlobale" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+
+      <!-- Volume total -->
+      <div class="card-stat bg-blue-50 border-blue-200">
+        <div class="card-stat-icon bg-blue-100 text-blue-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div>
+          <p class="text-xs text-gray-500 font-medium">Volume total transactions</p>
+          <p class="text-xl font-bold text-gray-800">{{ formatMontant(vueGlobale.volume_total_transactions) }}</p>
+        </div>
+      </div>
+
+      <!-- Commissions -->
+      <div class="card-stat bg-green-50 border-green-200">
+        <div class="card-stat-icon bg-green-100 text-green-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg>
+        </div>
+        <div>
+          <p class="text-xs text-gray-500 font-medium">Total commissions collectées</p>
+          <p class="text-xl font-bold text-gray-800">{{ formatMontant(vueGlobale.total_commissions_collectees) }}</p>
+        </div>
+      </div>
+
+      <!-- Collecté à reverser -->
+      <div class="card-stat bg-orange-50 border-orange-200">
+        <div class="card-stat-icon bg-orange-100 text-orange-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2z"/></svg>
+        </div>
+        <div>
+          <p class="text-xs text-gray-500 font-medium">Total collecté à reverser</p>
+          <p class="text-xl font-bold text-gray-800">{{ formatMontant(vueGlobale.total_collecte_a_reverser) }}</p>
+        </div>
+      </div>
+
+      <!-- Déjà reversé -->
+      <div class="card-stat bg-purple-50 border-purple-200">
+        <div class="card-stat-icon bg-purple-100 text-purple-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div>
+          <p class="text-xs text-gray-500 font-medium">Déjà reversé aux marchands</p>
+          <p class="text-xl font-bold text-gray-800">{{ formatMontant(vueGlobale.total_deja_reverse) }}</p>
+        </div>
+      </div>
+
+      <!-- Solde restant -->
+      <div class="card-stat sm:col-span-2 xl:col-span-2" [class.bg-red-50]="vueGlobale.solde_a_reverser > 0" [class.border-red-200]="vueGlobale.solde_a_reverser > 0" [class.bg-gray-50]="vueGlobale.solde_a_reverser === 0" [class.border-gray-200]="vueGlobale.solde_a_reverser === 0">
+        <div class="card-stat-icon" [class.bg-red-100]="vueGlobale.solde_a_reverser > 0" [class.text-red-600]="vueGlobale.solde_a_reverser > 0" [class.bg-gray-100]="vueGlobale.solde_a_reverser === 0" [class.text-gray-400]="vueGlobale.solde_a_reverser === 0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+        </div>
+        <div>
+          <p class="text-xs text-gray-500 font-medium">Solde restant à reverser</p>
+          <p class="text-2xl font-bold" [class.text-red-700]="vueGlobale.solde_a_reverser > 0" [class.text-gray-400]="vueGlobale.solde_a_reverser === 0">
+            {{ formatMontant(vueGlobale.solde_a_reverser) }}
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ──────────────────────  VUE PAR CAMPAGNE  ────────────────────── -->
+  <div *ngIf="activeTab === 'campagne'">
+    <!-- Barre de recherche -->
+    <div class="flex gap-3 mb-4">
+      <input [(ngModel)]="searchCampagne" (keyup.enter)="onSearchCampagne()" placeholder="Rechercher campagne ou marchand..."
+             class="input-search flex-1" />
+      <button (click)="onSearchCampagne()" class="btn-primary px-4">Rechercher</button>
+    </div>
+
+    <div *ngIf="isLoadingCampagnes" class="flex justify-center py-12"><div class="spinner"></div></div>
+
+    <div *ngIf="campagnes && !isLoadingCampagnes">
+      <div class="overflow-x-auto rounded-xl border border-gray-200">
+        <table class="w-full text-sm">
+          <thead class="bg-gray-50">
+            <tr>
+              <th class="th-cell">Campagne</th>
+              <th class="th-cell">Marchand</th>
+              <th class="th-cell text-center">Transactions</th>
+              <th class="th-cell text-right">Montant total</th>
+              <th class="th-cell text-right">Commission Club Promo</th>
+              <th class="th-cell text-right">Net marchand</th>
+              <th class="th-cell text-center">Reversement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let c of campagnes.campagnes" class="tr-row">
+              <td class="td-cell">
+                <span class="font-medium text-gray-800">{{ c.campagne_nom }}</span>
+                <span class="ml-2" [ngClass]="campagneStatutClass(c.campagne_statut)" class="badge text-xs">{{ c.campagne_statut }}</span>
+              </td>
+              <td class="td-cell text-gray-600">{{ c.marchand_nom }}</td>
+              <td class="td-cell text-center text-gray-700">{{ c.nb_transactions }}</td>
+              <td class="td-cell text-right font-semibold text-gray-800">{{ formatMontant(c.montant_total) }}</td>
+              <td class="td-cell text-right text-green-600 font-medium">{{ formatMontant(c.commission_clubpromo) }}</td>
+              <td class="td-cell text-right text-blue-600 font-medium">{{ formatMontant(c.montant_net_marchand) }}</td>
+              <td class="td-cell text-center">
+                <span [ngClass]="statutClass(c.statut_reversement)" class="badge">{{ statutLabel(c.statut_reversement) }}</span>
+              </td>
+            </tr>
+            <tr *ngIf="campagnes.campagnes.length === 0">
+              <td colspan="7" class="td-cell text-center text-gray-400 py-8">Aucune campagne trouvée</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div class="flex items-center justify-between mt-4 text-sm text-gray-500">
+        <span>{{ campagnes.pagination.total }} campagne(s)</span>
+        <div class="flex gap-2">
+          <button (click)="prevPageCampagne()" [disabled]="pageCampagne <= 1" class="btn-page">Précédent</button>
+          <span class="px-3 py-1 bg-gray-100 rounded">{{ pageCampagne }} / {{ campagnes.pagination.total_pages || 1 }}</span>
+          <button (click)="nextPageCampagne()" [disabled]="pageCampagne >= (campagnes.pagination.total_pages || 1)" class="btn-page">Suivant</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ──────────────────────  REVERSEMENTS  ────────────────────── -->
+  <div *ngIf="activeTab === 'reversements'">
+    <div class="flex flex-wrap gap-3 mb-4">
+      <input [(ngModel)]="searchReversement" (keyup.enter)="onSearchReversement()" placeholder="Rechercher par marchand..."
+             class="input-search flex-1 min-w-[200px]" />
+      <select [(ngModel)]="statutFilterReversement" (ngModelChange)="onSearchReversement()" class="input-select">
+        <option value="">Tous les statuts</option>
+        <option value="en_attente">En attente</option>
+        <option value="en_cours">En cours</option>
+        <option value="complete">Confirmé</option>
+        <option value="echoue">Échoué</option>
+      </select>
+      <button (click)="openPopupInTouch()" class="btn-primary flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        Nouveau reversement InTouch
+      </button>
+    </div>
+
+    <div *ngIf="isLoadingReversements" class="flex justify-center py-12"><div class="spinner"></div></div>
+
+    <div *ngIf="reversements && !isLoadingReversements">
+      <div class="overflow-x-auto rounded-xl border border-gray-200">
+        <table class="w-full text-sm">
+          <thead class="bg-gray-50">
+            <tr>
+              <th class="th-cell">Date</th>
+              <th class="th-cell">Marchand</th>
+              <th class="th-cell text-right">Montant</th>
+              <th class="th-cell">Méthode</th>
+              <th class="th-cell">Référence InTouch</th>
+              <th class="th-cell text-center">Statut</th>
+              <th class="th-cell text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let rv of reversements.reversements" class="tr-row">
+              <td class="td-cell text-gray-500 whitespace-nowrap">{{ rv.cree_le | date:'dd/MM/yyyy' }}</td>
+              <td class="td-cell font-medium text-gray-800">{{ rv.marchand_nom }}</td>
+              <td class="td-cell text-right font-bold text-gray-800">{{ formatMontant(rv.montant) }}</td>
+              <td class="td-cell text-gray-600">{{ rv.methode_paiement ?? '—' }}</td>
+              <td class="td-cell">
+                <span *ngIf="rv.reference_intouch" class="font-mono text-xs bg-gray-100 px-2 py-0.5 rounded">{{ rv.reference_intouch }}</span>
+                <span *ngIf="!rv.reference_intouch" class="text-gray-400">—</span>
+              </td>
+              <td class="td-cell text-center">
+                <span [ngClass]="statutClass(rv.statut)" class="badge">{{ statutLabel(rv.statut) }}</span>
+              </td>
+              <td class="td-cell text-center">
+                <div class="flex justify-center gap-1" *ngIf="rv.statut === 'en_cours'">
+                  <button (click)="confirmerReversement(rv.id)" class="btn-sm btn-success" title="Confirmer">✓</button>
+                  <button (click)="echouerReversement(rv.id)"   class="btn-sm btn-danger"  title="Marquer échoué">✗</button>
+                </div>
+                <span *ngIf="rv.statut !== 'en_cours'" class="text-gray-300">—</span>
+              </td>
+            </tr>
+            <tr *ngIf="reversements.reversements.length === 0">
+              <td colspan="7" class="td-cell text-center text-gray-400 py-8">Aucun reversement trouvé</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div class="flex items-center justify-between mt-4 text-sm text-gray-500">
+        <span>{{ reversements.pagination.total }} reversement(s)</span>
+        <div class="flex gap-2">
+          <button (click)="prevPageReversement()" [disabled]="pageReversement <= 1" class="btn-page">Précédent</button>
+          <span class="px-3 py-1 bg-gray-100 rounded">{{ pageReversement }} / {{ reversements.pagination.total_pages || 1 }}</span>
+          <button (click)="nextPageReversement()" [disabled]="pageReversement >= (reversements.pagination.total_pages || 1)" class="btn-page">Suivant</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ──────────────────────  TRÉSORERIE  ────────────────────── -->
+  <div *ngIf="activeTab === 'tresorerie'">
+    <!-- Filtres période -->
+    <div class="flex flex-wrap gap-3 mb-6 items-end">
+      <div>
+        <label class="block text-xs text-gray-500 mb-1">Date début</label>
+        <input type="date" [(ngModel)]="dateDebutTresorerie" class="input-select" />
+      </div>
+      <div>
+        <label class="block text-xs text-gray-500 mb-1">Date fin</label>
+        <input type="date" [(ngModel)]="dateFinTresorerie" class="input-select" />
+      </div>
+      <button (click)="onFilterTresorerie()" class="btn-primary">Filtrer</button>
+    </div>
+
+    <div *ngIf="isLoadingTresorerie" class="flex justify-center py-12"><div class="spinner"></div></div>
+
+    <div *ngIf="tresorerie && !isLoadingTresorerie" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+
+      <div class="card-stat bg-blue-50 border-blue-200">
+        <div class="card-stat-icon bg-blue-100 text-blue-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+        </div>
+        <div>
+          <p class="text-xs text-gray-500">Total encaissé sur la période</p>
+          <p class="text-xl font-bold text-gray-800">{{ formatMontant(tresorerie.total_encaisse) }}</p>
+        </div>
+      </div>
+
+      <div class="card-stat bg-green-50 border-green-200">
+        <div class="card-stat-icon bg-green-100 text-green-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg>
+        </div>
+        <div>
+          <p class="text-xs text-gray-500">Commissions générées</p>
+          <p class="text-xl font-bold text-green-700">{{ formatMontant(tresorerie.total_commissions_generees) }}</p>
+        </div>
+      </div>
+
+      <div class="card-stat bg-purple-50 border-purple-200">
+        <div class="card-stat-icon bg-purple-100 text-purple-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div>
+          <p class="text-xs text-gray-500">Total reversé aux marchands</p>
+          <p class="text-xl font-bold text-gray-800">{{ formatMontant(tresorerie.total_reverse_aux_marchands) }}</p>
+        </div>
+      </div>
+
+      <div class="card-stat bg-orange-50 border-orange-200">
+        <div class="card-stat-icon bg-orange-100 text-orange-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </div>
+        <div>
+          <p class="text-xs text-gray-500">Argent marchands en caisse</p>
+          <p class="text-xl font-bold text-orange-700">{{ formatMontant(tresorerie.argent_marchands_en_caisse) }}</p>
+          <p class="text-xs text-gray-400 mt-0.5">Ne vous appartient pas</p>
+        </div>
+      </div>
+
+      <div class="card-stat sm:col-span-2 bg-emerald-50 border-emerald-200">
+        <div class="card-stat-icon bg-emerald-100 text-emerald-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+        </div>
+        <div>
+          <p class="text-xs text-gray-500">Trésorerie propre Club Promo</p>
+          <p class="text-2xl font-bold text-emerald-700">{{ formatMontant(tresorerie.tresorerie_propre_clubpromo) }}</p>
+          <p class="text-xs text-gray-400 mt-0.5">Uniquement les commissions</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ──────────────────────  ALERTES  ────────────────────── -->
+  <div *ngIf="activeTab === 'alertes'">
+    <div *ngIf="isLoadingAlertes" class="flex justify-center py-12"><div class="spinner"></div></div>
+
+    <div *ngIf="alertes && !isLoadingAlertes" class="space-y-6">
+
+      <!-- Marchands en retard -->
+      <div class="alert-section">
+        <div class="alert-section-header bg-yellow-50 border-yellow-200">
+          <svg class="w-5 h-5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          <h3 class="font-semibold text-yellow-800">Marchands avec solde en retard <span class="badge-count">{{ alertes.marchands_en_retard.length }}</span></h3>
+        </div>
+        <div *ngIf="alertes.marchands_en_retard.length === 0" class="empty-alert">Aucun retard détecté</div>
+        <table *ngIf="alertes.marchands_en_retard.length > 0" class="w-full text-sm">
+          <thead class="bg-gray-50"><tr>
+            <th class="th-cell">Marchand</th>
+            <th class="th-cell text-right">Montant dû</th>
+            <th class="th-cell">Dernier reversement</th>
+          </tr></thead>
+          <tbody>
+            <tr *ngFor="let m of alertes.marchands_en_retard" class="tr-row">
+              <td class="td-cell font-medium">{{ m.marchand_nom }}</td>
+              <td class="td-cell text-right text-red-600 font-bold">{{ formatMontant(m.montant_du) }}</td>
+              <td class="td-cell text-gray-500">{{ m.dernier_reversement ? (m.dernier_reversement | date:'dd/MM/yyyy') : 'Jamais' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Reversements en échec -->
+      <div class="alert-section">
+        <div class="alert-section-header bg-red-50 border-red-200">
+          <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <h3 class="font-semibold text-red-800">Reversements en échec <span class="badge-count">{{ alertes.reversements_en_echec.length }}</span></h3>
+        </div>
+        <div *ngIf="alertes.reversements_en_echec.length === 0" class="empty-alert">Aucun échec</div>
+        <table *ngIf="alertes.reversements_en_echec.length > 0" class="w-full text-sm">
+          <thead class="bg-gray-50"><tr>
+            <th class="th-cell">Marchand</th>
+            <th class="th-cell text-right">Montant</th>
+            <th class="th-cell">Date</th>
+          </tr></thead>
+          <tbody>
+            <tr *ngFor="let e of alertes.reversements_en_echec" class="tr-row">
+              <td class="td-cell font-medium">{{ e.marchand_nom }}</td>
+              <td class="td-cell text-right text-red-600 font-bold">{{ formatMontant(e.montant) }}</td>
+              <td class="td-cell text-gray-500">{{ e.cree_le | date:'dd/MM/yyyy HH:mm' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Anomalies campagnes -->
+      <div class="alert-section">
+        <div class="alert-section-header bg-orange-50 border-orange-200">
+          <svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <h3 class="font-semibold text-orange-800">Anomalies campagnes <span class="badge-count">{{ alertes.anomalies_campagnes.length }}</span></h3>
+        </div>
+        <div *ngIf="alertes.anomalies_campagnes.length === 0" class="empty-alert">Aucune anomalie détectée</div>
+        <table *ngIf="alertes.anomalies_campagnes.length > 0" class="w-full text-sm">
+          <thead class="bg-gray-50"><tr>
+            <th class="th-cell">Campagne</th>
+            <th class="th-cell">Marchand</th>
+            <th class="th-cell text-right">Encaissé</th>
+            <th class="th-cell text-right">Attendu</th>
+            <th class="th-cell text-right">Écart</th>
+          </tr></thead>
+          <tbody>
+            <tr *ngFor="let a of alertes.anomalies_campagnes" class="tr-row">
+              <td class="td-cell font-medium">{{ a.campagne_nom }}</td>
+              <td class="td-cell text-gray-600">{{ a.marchand_nom }}</td>
+              <td class="td-cell text-right">{{ formatMontant(a.montant_encaisse) }}</td>
+              <td class="td-cell text-right">{{ formatMontant(a.montant_attendu) }}</td>
+              <td class="td-cell text-right font-bold text-red-600">+{{ formatMontant(a.ecart) }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pics de transactions -->
+      <div class="alert-section">
+        <div class="alert-section-header bg-purple-50 border-purple-200">
+          <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+          <h3 class="font-semibold text-purple-800">Pics de transactions inhabituels <span class="badge-count">{{ alertes.pics_transactions.length }}</span></h3>
+        </div>
+        <div *ngIf="alertes.pics_transactions.length === 0" class="empty-alert">Aucun pic inhabituel détecté</div>
+        <table *ngIf="alertes.pics_transactions.length > 0" class="w-full text-sm">
+          <thead class="bg-gray-50"><tr>
+            <th class="th-cell">Jour</th>
+            <th class="th-cell text-right">Nb transactions</th>
+            <th class="th-cell text-right">Volume</th>
+            <th class="th-cell text-right">Moyenne nb</th>
+            <th class="th-cell text-right">Ratio</th>
+          </tr></thead>
+          <tbody>
+            <tr *ngFor="let p of alertes.pics_transactions" class="tr-row">
+              <td class="td-cell font-medium">{{ p.jour | date:'dd/MM/yyyy' }}</td>
+              <td class="td-cell text-right">{{ p.nb_trans }}</td>
+              <td class="td-cell text-right">{{ formatMontant(p.volume) }}</td>
+              <td class="td-cell text-right text-gray-500">{{ p.moyenne_nb | number:'1.0-1' }}</td>
+              <td class="td-cell text-right font-bold text-purple-700">×{{ (p.nb_trans / (p.moyenne_nb || 1)) | number:'1.1-1' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ──────────────────────  POPUP InTouch  ────────────────────── -->
+<div *ngIf="showPopupInTouch" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6">
+    <h2 class="text-lg font-bold text-gray-800 mb-4">Nouveau reversement InTouch</h2>
+
+    <div *ngIf="popupSuccess" class="text-center py-4">
+      <svg class="w-12 h-12 text-green-500 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <p class="text-green-600 font-medium">Reversement créé avec succès !</p>
+    </div>
+
+    <div *ngIf="!popupSuccess" class="space-y-4">
+      <div>
+        <label class="label-form">ID Marchand <span class="text-red-500">*</span></label>
+        <input [(ngModel)]="popupMarchandId" class="input-form" placeholder="UUID du marchand" />
+      </div>
+      <div>
+        <label class="label-form">Montant (FCFA) <span class="text-red-500">*</span></label>
+        <input type="number" [(ngModel)]="popupMontant" class="input-form" placeholder="Ex: 50000" />
+      </div>
+      <div>
+        <label class="label-form">Référence InTouch <span class="text-red-500">*</span></label>
+        <input [(ngModel)]="popupReference" class="input-form font-mono" placeholder="Ex: IT-2026-XXXXX" />
+      </div>
+      <div>
+        <label class="label-form">Notes (optionnel)</label>
+        <textarea [(ngModel)]="popupNotes" class="input-form h-20 resize-none" placeholder="Remarques..."></textarea>
+      </div>
+
+      <div *ngIf="popupError" class="text-sm text-red-600 bg-red-50 rounded-lg p-3">{{ popupError }}</div>
+
+      <div class="flex gap-3 pt-2">
+        <button (click)="closePopupInTouch()" class="flex-1 btn-secondary">Annuler</button>
+        <button (click)="submitInTouch()" [disabled]="isSubmittingInTouch" class="flex-1 btn-primary">
+          <span *ngIf="!isSubmittingInTouch">Créer</span>
+          <span *ngIf="isSubmittingInTouch">Envoi...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

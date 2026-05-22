@@ -1,0 +1,9 @@
+.menu-item {
+  @apply flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 cursor-pointer transition-all;
+}
+
+
+
+.active-menu {
+  @apply bg-[#008D3614] text-green-600 font-medium;
+}

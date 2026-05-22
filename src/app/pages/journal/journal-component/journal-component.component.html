@@ -1,0 +1,264 @@
+<div class="p-6 bg-gray-50 min-h-full">
+
+  <!-- En-tête -->
+  <div class="mb-6">
+    <h1 class="text-xl font-bold text-gray-900">Journal d'audit</h1>
+    <p class="text-sm text-gray-500 mt-1">Traçabilité complète — versements marchands, paiements coupons & frais d'adhésion</p>
+  </div>
+
+  <!-- Filtres -->
+  <div class="bg-white rounded-2xl border border-gray-100 p-4 mb-5 flex flex-wrap gap-3 items-end">
+
+    <!-- Recherche -->
+    <div class="flex-1 min-w-[180px]">
+      <label class="text-xs text-gray-500 font-medium block mb-1">Rechercher</label>
+      <div class="relative">
+        <input [(ngModel)]="searchTerm" (keyup.enter)="onSearch()"
+          class="w-full border border-gray-200 rounded-xl pl-9 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#008D36]"
+          placeholder="Nom, email..." />
+        <svg class="w-4 h-4 text-gray-400 absolute left-2.5 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Type -->
+    <div class="min-w-[150px]">
+      <label class="text-xs text-gray-500 font-medium block mb-1">Type</label>
+      <select [(ngModel)]="filterType" (change)="onFilterChange()"
+        class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#008D36]">
+        <option value="all">Tous</option>
+        <option value="versement">Versements</option>
+        <option value="paiement">Paiements</option>
+        <option value="adhesion">Adhésions</option>
+      </select>
+    </div>
+
+    <!-- Date début -->
+    <div class="min-w-[140px]">
+      <label class="text-xs text-gray-500 font-medium block mb-1">Du</label>
+      <input type="date" [(ngModel)]="dateDebut" (change)="onFilterChange()"
+        class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#008D36]" />
+    </div>
+
+    <!-- Date fin -->
+    <div class="min-w-[140px]">
+      <label class="text-xs text-gray-500 font-medium block mb-1">Au</label>
+      <input type="date" [(ngModel)]="dateFin" (change)="onFilterChange()"
+        class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#008D36]" />
+    </div>
+
+    <!-- Boutons -->
+    <div class="flex gap-2">
+      <button (click)="onSearch()"
+        class="px-4 py-2 bg-[#008D36] text-white text-sm rounded-xl hover:bg-green-700 transition-colors">
+        Filtrer
+      </button>
+      <button (click)="resetFilters()"
+        class="px-4 py-2 border border-gray-200 text-gray-600 text-sm rounded-xl hover:bg-gray-50 transition-colors">
+        Réinitialiser
+      </button>
+    </div>
+  </div>
+
+  <!-- ─── Cartes financières ─────────────────────────────────── -->
+<!--  <div *ngIf="stats" class="grid grid-cols-2 lg:grid-cols-3 gap-3 mb-6">-->
+
+<!--    &lt;!&ndash; CA Brut &ndash;&gt;-->
+<!--    <div class="bg-white rounded-2xl shadow-sm p-4 border-l-4 border-[#008D36]">-->
+<!--      <p class="text-xs text-gray-500 font-medium uppercase tracking-wide">CA Brut</p>-->
+<!--      <h3 class="text-xl font-bold text-[#111111] mt-1">-->
+<!--        {{ (stats.cartes.ca_brut?.valeur ?? 0) | number:'1.0-0' }}-->
+<!--        <span class="text-xs font-normal text-gray-400">FCFA</span>-->
+<!--      </h3>-->
+<!--      <div class="mt-1 space-y-0.5">-->
+<!--        <p class="text-xs text-gray-400">Coupons : {{ (stats.cartes.ca_brut?.detail?.coupons ?? 0) | number:'1.0-0' }}</p>-->
+<!--        <p class="text-xs text-gray-400">Adhésions : {{ (stats.cartes.ca_brut?.detail?.adhesions ?? 0) | number:'1.0-0' }}</p>-->
+<!--      </div>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Commissions &ndash;&gt;-->
+<!--    <div class="bg-white rounded-2xl shadow-sm p-4">-->
+<!--      <p class="text-xs text-gray-500 font-medium uppercase tracking-wide">Commissions</p>-->
+<!--      <h3 class="text-xl font-bold text-[#111111] mt-1">-->
+<!--        {{ (stats.cartes.commissions?.valeur ?? 0) | number:'1.0-0' }}-->
+<!--        <span class="text-xs font-normal text-gray-400">FCFA</span>-->
+<!--      </h3>-->
+<!--      <p class="text-xs text-gray-400 mt-1">{{ stats.cartes.commissions?.pourcentage ?? 0 }}% sur la période</p>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Frais adhésion &ndash;&gt;-->
+<!--    <div class="bg-white rounded-2xl shadow-sm p-4">-->
+<!--      <p class="text-xs text-gray-500 font-medium uppercase tracking-wide">Frais d'adhésion</p>-->
+<!--      <h3 class="text-xl font-bold text-[#111111] mt-1">-->
+<!--        {{ (stats.cartes.frais_adhesion?.valeur ?? 0) | number:'1.0-0' }}-->
+<!--        <span class="text-xs font-normal text-gray-400">FCFA</span>-->
+<!--      </h3>-->
+<!--      <div class="mt-1 space-y-0.5">-->
+<!--        <p class="text-xs text-gray-400">Particuliers : {{ (stats.cartes.ca_brut?.detail?.adhesion_particuliers ?? 0) | number:'1.0-0' }}</p>-->
+<!--        <p class="text-xs text-gray-400">Marchands : {{ (stats.cartes.ca_brut?.detail?.adhesion_marchands ?? 0) | number:'1.0-0' }}</p>-->
+<!--      </div>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Revenu net plateforme &ndash;&gt;-->
+<!--    <div class="bg-white rounded-2xl shadow-sm p-4 border-l-4 border-blue-400">-->
+<!--      <p class="text-xs text-gray-500 font-medium uppercase tracking-wide">Revenu net plateforme</p>-->
+<!--      <h3 class="text-xl font-bold text-[#111111] mt-1">-->
+<!--        {{ (stats.cartes.revenu_net_plateforme?.valeur ?? 0) | number:'1.0-0' }}-->
+<!--        <span class="text-xs font-normal text-gray-400">FCFA</span>-->
+<!--      </h3>-->
+<!--      <p class="text-xs text-gray-400 mt-1">Commissions + adhésions</p>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; À reverser &ndash;&gt;-->
+<!--    <div class="bg-white rounded-2xl shadow-sm p-4">-->
+<!--      <p class="text-xs text-gray-500 font-medium uppercase tracking-wide">À reverser</p>-->
+<!--      <h3 class="text-xl font-bold text-orange-500 mt-1">-->
+<!--        {{ (stats.cartes.a_reverser?.valeur ?? 0) | number:'1.0-0' }}-->
+<!--        <span class="text-xs font-normal text-gray-400">FCFA</span>-->
+<!--      </h3>-->
+<!--      <p class="text-xs text-gray-400 mt-1">{{ stats.cartes.a_reverser?.detail ?? '—' }}</p>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Déjà versé &ndash;&gt;-->
+<!--    <div class="bg-white rounded-2xl shadow-sm p-4">-->
+<!--      <p class="text-xs text-gray-500 font-medium uppercase tracking-wide">Déjà versé</p>-->
+<!--      <h3 class="text-xl font-bold text-[#008D36] mt-1">-->
+<!--        {{ (stats.cartes.deja_verse?.valeur ?? 0) | number:'1.0-0' }}-->
+<!--        <span class="text-xs font-normal text-gray-400">FCFA</span>-->
+<!--      </h3>-->
+<!--      <p class="text-xs text-gray-400 mt-1">{{ stats.cartes.deja_verse?.detail ?? '—' }}</p>-->
+<!--    </div>-->
+
+<!--  </div>-->
+
+  <!-- Skeleton si stats pas encore chargées -->
+  <div *ngIf="isLoadingStats" class="grid grid-cols-2 lg:grid-cols-3 gap-3 mb-6">
+    <div *ngFor="let i of [1,2,3,4,5,6]" class="bg-white rounded-2xl shadow-sm p-4 animate-pulse">
+      <div class="h-2.5 bg-gray-200 rounded w-2/3 mb-3"></div>
+      <div class="h-6 bg-gray-200 rounded w-1/2 mb-2"></div>
+      <div class="h-2 bg-gray-200 rounded w-1/3"></div>
+    </div>
+  </div>
+
+  <!-- Tableau -->
+  <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+
+    <!-- Loader -->
+    <div *ngIf="isLoading" class="flex items-center justify-center py-16">
+      <svg class="animate-spin w-8 h-8 text-[#008D36]" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+      </svg>
+    </div>
+
+    <!-- Vide -->
+    <div *ngIf="!isLoading && items.length === 0" class="py-16 text-center text-gray-400">
+      <svg class="w-12 h-12 mx-auto mb-3 text-gray-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25zM6.75 12h.008v.008H6.75V12zm0 3h.008v.008H6.75V15zm0 3h.008v.008H6.75V18z"/>
+      </svg>
+      <p class="text-sm">Aucun événement trouvé</p>
+    </div>
+
+    <!-- Data -->
+    <div *ngIf="!isLoading && items.length > 0" class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="bg-gray-50 border-b border-gray-100">
+          <tr>
+            <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Date</th>
+            <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Type</th>
+            <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Acteur</th>
+            <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Détail</th>
+            <th class="text-right px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Montant</th>
+            <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Statut</th>
+            <th class="text-center px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Preuve</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-50">
+          <tr *ngFor="let item of items" class="hover:bg-gray-50 transition-colors">
+
+            <!-- Date -->
+            <td class="px-4 py-3 text-gray-500 whitespace-nowrap text-xs">
+              {{ (item.date_evenement || item.cree_le) | date:'dd/MM/yyyy HH:mm' }}
+            </td>
+
+            <!-- Type badge -->
+            <td class="px-4 py-3">
+              <span class="text-xs px-2.5 py-1 rounded-full font-medium" [ngClass]="typeBadge(item.type)">
+                {{ typeLabel(item.type) }}
+              </span>
+            </td>
+
+            <!-- Acteur -->
+            <td class="px-4 py-3">
+              <p class="font-medium text-gray-800">{{ item.acteur?.nom || '—' }}</p>
+              <p class="text-xs text-gray-400">{{ item.acteur?.email }}</p>
+            </td>
+
+            <!-- Détail -->
+            <td class="px-4 py-3 max-w-[220px]">
+              <p *ngIf="item.type === 'versement'" class="text-xs text-gray-600">
+                <span *ngIf="item.reference_intouch" class="font-mono bg-gray-100 px-1 rounded">{{ item.reference_intouch }}</span>
+                <span *ngIf="item.traite_par_nom" class="block text-gray-400 mt-0.5">Par : {{ item.traite_par_nom }}</span>
+                <span *ngIf="item.notes" class="block text-gray-400 mt-0.5">{{ item.notes }}</span>
+              </p>
+              <p *ngIf="item.type === 'paiement'" class="text-xs text-gray-600">
+                <span *ngIf="item.campagne_nom" class="block font-medium text-gray-700">{{ item.campagne_nom }}</span>
+                <span *ngIf="item.coupon_code" class="font-mono bg-gray-100 px-1 rounded">{{ item.coupon_code }}</span>
+                <span *ngIf="item.methode_paiement" class="block text-gray-400 mt-0.5">{{ item.methode_paiement }}</span>
+              </p>
+              <p *ngIf="item.type === 'adhesion'" class="text-xs text-gray-600">
+                <span class="block font-medium text-gray-700">{{ typeFraisLabel(item.type_frais) }}</span>
+                <span *ngIf="item.reference_intouch" class="font-mono bg-gray-100 px-1 rounded">{{ item.reference_intouch }}</span>
+                <span *ngIf="item.methode_paiement" class="block text-gray-400 mt-0.5">{{ item.methode_paiement }}</span>
+              </p>
+            </td>
+
+            <!-- Montant -->
+            <td class="px-4 py-3 text-right font-semibold text-gray-800 whitespace-nowrap">
+              {{ item.montant | number:'1.0-0' }} FCFA
+            </td>
+
+            <!-- Statut -->
+            <td class="px-4 py-3">
+              <span class="text-xs px-2.5 py-1 rounded-full font-medium" [ngClass]="statutBadge(item.statut)">
+                {{ statutLabel(item.statut) }}
+              </span>
+            </td>
+
+            <!-- Preuve -->
+            <td class="px-4 py-3 text-center">
+              <button *ngIf="item.preuve_url" (click)="openPreuve(item.preuve_url)"
+                class="inline-flex items-center gap-1 text-xs text-[#008D36] hover:underline">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/>
+                </svg>
+                Voir
+              </button>
+              <span *ngIf="!item.preuve_url" class="text-gray-300 text-xs">—</span>
+            </td>
+
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div *ngIf="!isLoading && pagination.total_pages > 1"
+      class="flex items-center justify-between px-4 py-3 border-t border-gray-100">
+      <p class="text-xs text-gray-500">
+        Page {{ pagination.page }} / {{ pagination.total_pages }} ({{ pagination.total }} entrées)
+      </p>
+      <div class="flex gap-1">
+        <button (click)="previousPage()" [disabled]="pagination.page <= 1"
+          class="px-3 py-1 text-xs border rounded-lg disabled:opacity-30 hover:bg-gray-50">Préc</button>
+        <button *ngFor="let p of pages" (click)="goToPage(p)"
+          class="w-7 h-7 text-xs rounded-lg flex items-center justify-center"
+          [ngClass]="p === pagination.page ? 'bg-[#008D36] text-white' : 'border hover:bg-gray-50'">{{ p }}</button>
+        <button (click)="nextPage()" [disabled]="pagination.page >= pagination.total_pages"
+          class="px-3 py-1 text-xs border rounded-lg disabled:opacity-30 hover:bg-gray-50">Suiv</button>
+      </div>
+    </div>
+
+  </div>
+</div>

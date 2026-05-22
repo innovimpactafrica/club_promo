@@ -1,0 +1,28 @@
+.tabs-mon-compte {
+	display: flex;
+	gap: 2rem;
+	margin-bottom: 1.5rem;
+	align-items: flex-end;
+}
+.tabs-mon-compte a {
+	color: #64748B;
+	text-decoration: none;
+	font-size: 1.15rem;
+	cursor: pointer;
+	position: relative;
+	padding-bottom: 4px;
+	transition: color 0.2s;
+}
+.tabs-mon-compte a.active {
+	color: #8B2C19;
+	font-weight: 500;
+}
+.tabs-mon-compte a.active::after {
+	content: '';
+	display: block;
+	height: 3px;
+	background: #8B2C19;
+	border-radius: 2px;
+	position: absolute;
+	left: 0; right: 0; bottom: 0;
+}

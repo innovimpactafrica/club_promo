@@ -1,0 +1,617 @@
+<div class="p-2 space-y-3">
+
+  <!-- Bannière d'erreur -->
+  <div *ngIf="validationError"
+    class="flex items-center justify-between bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4">
+    <div class="flex items-center gap-2">
+      <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span class="text-sm font-medium">{{ validationError }}</span>
+    </div>
+    <button (click)="dismissError()" class="text-red-400 hover:text-red-600">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+    <!-- CARD 1 : Revenus totaux -->
+    <div class="bg-white rounded-2xl shadow-sm p-4 flex flex-col justify-between">
+      <div class="flex items-start justify-between">
+        <p class="text-xs text-gray-500">Revenus totaux</p>
+        <div class="bg-white rounded-lg shadow p-1.5 flex items-center justify-center w-9 h-9 text-lg font-bold">
+          <svg width="21" height="22" viewBox="0 0 21 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M19.5 10.3434H19.324L17.501 5.01043L1.854 10.3434L1.5 10.3404M1 10.3444H1.5L12.646 1.44043L15.463 5.39043"
+              stroke="#343A40" stroke-width="2" stroke-linecap="square" />
+            <path
+              d="M13 15.3405C13 16.0035 12.7366 16.6394 12.2678 17.1082C11.7989 17.5771 11.163 17.8405 10.5 17.8405C9.83696 17.8405 9.20107 17.5771 8.73223 17.1082C8.26339 16.6394 8 16.0035 8 15.3405C8 14.6774 8.26339 14.0415 8.73223 13.5727C9.20107 13.1038 9.83696 12.8405 10.5 12.8405C11.163 12.8405 11.7989 13.1038 12.2678 13.5727C12.7366 14.0415 13 14.6774 13 15.3405Z"
+              stroke="#343A40" stroke-width="2" stroke-linecap="square" />
+            <path d="M20 10.3405V20.3405H1V10.3405H20Z" stroke="#343A40" stroke-width="2" stroke-linecap="square" />
+            <path
+              d="M1 10.3405H3C3 10.8709 2.78929 11.3796 2.41421 11.7547C2.03914 12.1297 1.53043 12.3405 1 12.3405V10.3405ZM20 10.3405H18C18 10.8709 18.2107 11.3796 18.5858 11.7547C18.9609 12.1297 19.4696 12.3405 20 12.3405V10.3405ZM1 20.3405H3.002C3.00226 20.0775 2.95066 19.817 2.85014 19.574C2.74963 19.331 2.60217 19.1102 2.41621 18.9242C2.23026 18.7383 2.00946 18.5908 1.76644 18.4903C1.52343 18.3898 1.26298 18.3382 1 18.3385V20.3405ZM20 20.3405H18C18 19.81 18.2107 19.3013 18.5858 18.9262C18.9609 18.5512 19.4696 18.3405 20 18.3405V20.3405Z"
+              stroke="#343A40" stroke-width="2" stroke-linecap="square" />
+          </svg>
+        </div>
+      </div>
+      <div>
+        <h2 class="text-xl font-bold text-[#111111]">{{ stats?.cartes?.ca_brut?.valeur_formatee || '0 FCFA' }}
+        </h2>
+        <div class="flex items-center gap-2 mt-2">
+          <svg *ngIf="stats?.cartes?.ca_brut?.evolution" width="9" height="9" viewBox="0 0 9 9" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M2.24209 0.194311C2.12147 0.314932 2.04758 0.482553 2.04782 0.666637L2.04782 0.747659C2.04782 1.1163 2.34625 1.41473 2.71442 1.41425L6.35675 1.41425L0.195348 7.57566C-0.0648676 7.83587 -0.0648676 8.25825 0.195348 8.51847C0.455563 8.77868 0.877941 8.77868 1.13816 8.51847L7.29956 2.35706L7.29956 5.9994C7.29956 6.36804 7.59799 6.66647 7.96616 6.666L8.04718 6.666C8.41582 6.666 8.71425 6.36757 8.71377 5.9994L8.71377 0.666637C8.71377 0.297999 8.41535 -0.000429941 8.04718 4.14546e-05L2.71442 4.12162e-05C2.5301 4.11588e-05 2.36271 0.0736908 2.24209 0.194311Z"
+              fill="#008D36" />
+          </svg>
+          <span *ngIf="stats?.cartes?.ca_brut?.evolution" class="text-xs font-light text-green-600 ml-1">{{
+            stats?.cartes?.ca_brut?.evolution }}</span>
+          <span class="text-xs text-[#64748B] font-light ml-2">{{ stats?.cartes?.ca_brut?.periode || 'ce mois'
+            }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2 : Commissions -->
+    <div class="bg-white rounded-2xl shadow-sm p-4 flex flex-col justify-between">
+      <div class="flex items-start justify-between">
+        <p class="text-xs text-gray-500">Commissions</p>
+        <div class="bg-white rounded-lg shadow p-1.5 flex items-center justify-center w-9 h-9 text-lg font-bold">
+          <svg width="21" height="22" viewBox="0 0 21 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M19.5 10.3434H19.324L17.501 5.01043L1.854 10.3434L1.5 10.3404M1 10.3444H1.5L12.646 1.44043L15.463 5.39043"
+              stroke="#E94E1B" stroke-width="2" stroke-linecap="square" />
+            <path
+              d="M13 15.3405C13 16.0035 12.7366 16.6394 12.2678 17.1082C11.7989 17.5771 11.163 17.8405 10.5 17.8405C9.83696 17.8405 9.20107 17.5771 8.73223 17.1082C8.26339 16.6394 8 16.0035 8 15.3405C8 14.6774 8.26339 14.0415 8.73223 13.5727C9.20107 13.1038 9.83696 12.8405 10.5 12.8405C11.163 12.8405 11.7989 13.1038 12.2678 13.5727C12.7366 14.0415 13 14.6774 13 15.3405Z"
+              stroke="#E94E1B" stroke-width="2" stroke-linecap="square" />
+            <path d="M20 10.3405V20.3405H1V10.3405H20Z" stroke="#E94E1B" stroke-width="2" stroke-linecap="square" />
+            <path
+              d="M1 10.3405H3C3 10.8709 2.78929 11.3796 2.41421 11.7547C2.03914 12.1297 1.53043 12.3405 1 12.3405V10.3405ZM20 10.3405H18C18 10.8709 18.2107 11.3796 18.5858 11.7547C18.9609 12.1297 19.4696 12.3405 20 12.3405V10.3405ZM1 20.3405H3.002C3.00226 20.0775 2.95066 19.817 2.85014 19.574C2.74963 19.331 2.60217 19.1102 2.41621 18.9242C2.23026 18.7383 2.00946 18.5908 1.76644 18.4903C1.52343 18.3898 1.26298 18.3382 1 18.3385V20.3405ZM20 20.3405H18C18 19.81 18.2107 19.3013 18.5858 18.9262C18.9609 18.5512 19.4696 18.3405 20 18.3405V20.3405Z"
+              stroke="#E94E1B" stroke-width="2" stroke-linecap="square" />
+          </svg>
+        </div>
+      </div>
+      <div>
+        <h2 class="text-xl font-bold text-[#111111]">{{ stats?.cartes?.commissions?.valeur_formatee || '0 FCFA' }}</h2>
+        <div class="mt-2 flex items-center gap-2">
+          <div class="w-full h-2 bg-gray-100 rounded-full">
+            <div class="h-2 bg-green-600 rounded-full" [style.width.%]="stats?.cartes?.commissions?.pourcentage || 0">
+            </div>
+          </div>
+          <div class="text-xs text-[#0F1A14] flex items-center">
+            {{ stats?.cartes?.commissions?.pourcentage || 0 }}%
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3 : A reverser -->
+    <div class="bg-white rounded-2xl shadow-sm p-4 flex flex-col justify-between">
+      <div class="flex items-start justify-between">
+        <p class="text-xs text-gray-500">A reverser</p>
+        <div class="bg-white rounded-lg shadow p-1.5 flex items-center justify-center w-9 h-9 text-lg font-bold">
+          <svg width="21" height="22" viewBox="0 0 21 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M19.5 10.3434H19.324L17.501 5.01043L1.854 10.3434L1.5 10.3404M1 10.3444H1.5L12.646 1.44043L15.463 5.39043"
+              stroke="#EAB308" stroke-width="2" stroke-linecap="square" />
+            <path
+              d="M13 15.3405C13 16.0035 12.7366 16.6394 12.2678 17.1082C11.7989 17.5771 11.163 17.8405 10.5 17.8405C9.83696 17.8405 9.20107 17.5771 8.73223 17.1082C8.26339 16.6394 8 16.0035 8 15.3405C8 14.6774 8.26339 14.0415 8.73223 13.5727C9.20107 13.1038 9.83696 12.8405 10.5 12.8405C11.163 12.8405 11.7989 13.1038 12.2678 13.5727C12.7366 14.0415 13 14.6774 13 15.3405Z"
+              stroke="#EAB308" stroke-width="2" stroke-linecap="square" />
+            <path d="M20 10.3405V20.3405H1V10.3405H20Z" stroke="#EAB308" stroke-width="2" stroke-linecap="square" />
+            <path
+              d="M1 10.3405H3C3 10.8709 2.78929 11.3796 2.41421 11.7547C2.03914 12.1297 1.53043 12.3405 1 12.3405V10.3405ZM20 10.3405H18C18 10.8709 18.2107 11.3796 18.5858 11.7547C18.9609 12.1297 19.4696 12.3405 20 12.3405V10.3405ZM1 20.3405H3.002C3.00226 20.0775 2.95066 19.817 2.85014 19.574C2.74963 19.331 2.60217 19.1102 2.41621 18.9242C2.23026 18.7383 2.00946 18.5908 1.76644 18.4903C1.52343 18.3898 1.26298 18.3382 1 18.3385V20.3405ZM20 20.3405H18C18 19.81 18.2107 19.3013 18.5858 18.9262C18.9609 18.5512 19.4696 18.3405 20 18.3405V20.3405Z"
+              stroke="#EAB308" stroke-width="2" stroke-linecap="square" />
+          </svg>
+        </div>
+      </div>
+      <div>
+        <h2 class="text-xl font-bold text-[#111111]">{{ cartesLabel }}</h2>
+        <div class="flex items-center gap-2 mt-2">
+          <span class="text-xs text-[#64748B] font-light">{{ stats?.cartes?.a_reverser?.detail || '' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4 : Deja verse -->
+    <div class="bg-white rounded-2xl shadow-sm p-4 flex flex-col justify-between">
+      <div class="flex items-start justify-between">
+        <p class="text-xs text-gray-500">Deja verse</p>
+        <div class="bg-white rounded-lg shadow p-1.5 flex items-center justify-center w-9 h-9 text-lg font-bold">
+          <svg width="21" height="22" viewBox="0 0 21 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M19.5 10.3434H19.324L17.501 5.01043L1.854 10.3434L1.5 10.3404M1 10.3444H1.5L12.646 1.44043L15.463 5.39043"
+              stroke="#008D36" stroke-width="2" stroke-linecap="square" />
+            <path
+              d="M13 15.3405C13 16.0035 12.7366 16.6394 12.2678 17.1082C11.7989 17.5771 11.163 17.8405 10.5 17.8405C9.83696 17.8405 9.20107 17.5771 8.73223 17.1082C8.26339 16.6394 8 16.0035 8 15.3405C8 14.6774 8.26339 14.0415 8.73223 13.5727C9.20107 13.1038 9.83696 12.8405 10.5 12.8405C11.163 12.8405 11.7989 13.1038 12.2678 13.5727C12.7366 14.0415 13 14.6774 13 15.3405Z"
+              stroke="#008D36" stroke-width="2" stroke-linecap="square" />
+            <path d="M20 10.3405V20.3405H1V10.3405H20Z" stroke="#008D36" stroke-width="2" stroke-linecap="square" />
+            <path
+              d="M1 10.3405H3C3 10.8709 2.78929 11.3796 2.41421 11.7547C2.03914 12.1297 1.53043 12.3405 1 12.3405V10.3405ZM20 10.3405H18C18 10.8709 18.2107 11.3796 18.5858 11.7547C18.9609 12.1297 19.4696 12.3405 20 12.3405V10.3405ZM1 20.3405H3.002C3.00226 20.0775 2.95066 19.817 2.85014 19.574C2.74963 19.331 2.60217 19.1102 2.41621 18.9242C2.23026 18.7383 2.00946 18.5908 1.76644 18.4903C1.52343 18.3898 1.26298 18.3382 1 18.3385V20.3405ZM20 20.3405H18C18 19.81 18.2107 19.3013 18.5858 18.9262C18.9609 18.5512 19.4696 18.3405 20 18.3405V20.3405Z"
+              stroke="#008D36" stroke-width="2" stroke-linecap="square" />
+          </svg>
+        </div>
+      </div>
+      <div>
+        <h2 class="text-xl font-bold text-[#111111]">{{ stats?.cartes?.deja_verse?.valeur_formatee || '0 FCFA' }}</h2>
+        <div class="flex items-center gap-2 mt-2">
+          <span class="text-xs text-[#64748B] font-light">{{ stats?.cartes?.deja_verse?.detail || '' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 5 : Frais TouchPay -->
+    <div class="bg-white rounded-2xl shadow-sm p-4 flex flex-col justify-between">
+      <div class="flex items-start justify-between">
+        <p class="text-xs text-gray-500">Frais TouchPay</p>
+        <div class="bg-white rounded-lg shadow p-1.5 flex items-center justify-center w-9 h-9 text-lg font-bold">
+          <svg width="21" height="22" viewBox="0 0 21 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M19.5 10.3434H19.324L17.501 5.01043L1.854 10.3434L1.5 10.3404M1 10.3444H1.5L12.646 1.44043L15.463 5.39043"
+              stroke="#DC2626" stroke-width="2" stroke-linecap="square" />
+            <path
+              d="M13 15.3405C13 16.0035 12.7366 16.6394 12.2678 17.1082C11.7989 17.5771 11.163 17.8405 10.5 17.8405C9.83696 17.8405 9.20107 17.5771 8.73223 17.1082C8.26339 16.6394 8 16.0035 8 15.3405C8 14.6774 8.26339 14.0415 8.73223 13.5727C9.20107 13.1038 9.83696 12.8405 10.5 12.8405C11.163 12.8405 11.7989 13.1038 12.2678 13.5727C12.7366 14.0415 13 14.6774 13 15.3405Z"
+              stroke="#DC2626" stroke-width="2" stroke-linecap="square" />
+            <path d="M20 10.3405V20.3405H1V10.3405H20Z" stroke="#DC2626" stroke-width="2" stroke-linecap="square" />
+            <path
+              d="M1 10.3405H3C3 10.8709 2.78929 11.3796 2.41421 11.7547C2.03914 12.1297 1.53043 12.3405 1 12.3405V10.3405ZM20 10.3405H18C18 10.8709 18.2107 11.3796 18.5858 11.7547C18.9609 12.1297 19.4696 12.3405 20 12.3405V10.3405ZM1 20.3405H3.002C3.00226 20.0775 2.95066 19.817 2.85014 19.574C2.74963 19.331 2.60217 19.1102 2.41621 18.9242C2.23026 18.7383 2.00946 18.5908 1.76644 18.4903C1.52343 18.3898 1.26298 18.3382 1 18.3385V20.3405ZM20 20.3405H18C18 19.81 18.2107 19.3013 18.5858 18.9262C18.9609 18.5512 19.4696 18.3405 20 18.3405V20.3405Z"
+              stroke="#DC2626" stroke-width="2" stroke-linecap="square" />
+          </svg>
+        </div>
+      </div>
+      <div>
+        <h2 class="text-xl font-bold text-[#111111]">{{ stats?.cartes?.frais_touchpay?.valeur_formatee || '0 FCFA' }}</h2>
+        <div class="flex items-center gap-2 mt-2">
+          <span class="text-xs text-[#64748B] font-light">{{ stats?.cartes?.frais_touchpay?.detail || 'Frais de transaction (2%)' }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Graphiques -->
+  <div class="grid grid-cols-3 gap-6 mt-6">
+    <div class="bg-white rounded-2xl p-6 col-span-2">
+      <h3 class="text-sm font-semibold mb-4">Evolution des revenus et paiements</h3>
+      <div class="h-[300px]">
+        <canvas id="lineChart"></canvas>
+      </div>
+      <div class="flex items-center justify-center gap-6 mt-4">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-0.5 bg-[#3B82F6] inline-block rounded"></span>
+          <span class="text-sm text-[#3B82F6]">Revenus</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-0.5 bg-[#008D36] inline-block rounded"></span>
+          <span class="text-sm text-[#008D36]">Commissions</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-0.5 bg-[#E94E1B] inline-block rounded"></span>
+          <span class="text-sm text-[#E94E1B]">Versements</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl p-6">
+      <h3 class="text-sm font-semibold mb-4">Statut des paiements</h3>
+      <div class="h-[250px] pt-6">
+        <canvas id="pieChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── ONGLETS ──────────────────────────────────────────────── -->
+  <div class="bg-white rounded-2xl shadow-sm mt-6">
+
+    <!-- En-tête onglets -->
+    <div class="flex items-center border-b border-gray-100 px-4 pt-4 gap-1">
+      <button (click)="setTab('marchands')"
+        class="px-5 py-2.5 text-sm font-medium rounded-t-lg transition-colors"
+        [ngClass]="activeTab === 'marchands' ? 'bg-white border-b-2 border-[#008D36] text-[#008D36]' : 'text-gray-500 hover:text-gray-700'">
+        Vue par marchand
+      </button>
+      <button (click)="setTab('campagnes')"
+        class="px-5 py-2.5 text-sm font-medium rounded-t-lg transition-colors"
+        [ngClass]="activeTab === 'campagnes' ? 'bg-white border-b-2 border-[#008D36] text-[#008D36]' : 'text-gray-500 hover:text-gray-700'">
+        Vue par campagne
+      </button>
+      <button (click)="setTab('historique')"
+        class="px-5 py-2.5 text-sm font-medium rounded-t-lg transition-colors"
+        [ngClass]="activeTab === 'historique' ? 'bg-white border-b-2 border-[#008D36] text-[#008D36]' : 'text-gray-500 hover:text-gray-700'">
+        Historique des versements
+      </button>
+    </div>
+
+    <!-- ─── ONGLET 1 : Vue par marchand ────────────────────────── -->
+    <div *ngIf="activeTab === 'marchands'" class="p-4">
+
+      <!-- Barre de recherche + filtres -->
+      <div class="flex items-center justify-between mb-4 gap-4 flex-wrap">
+        <div class="flex items-center gap-2 bg-white border border-gray-300 rounded-lg px-3 py-1.5 w-80">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M13.1539 12.2073L10.6806 9.75393C11.6407 8.55687 12.1056 7.03747 11.9798 5.50813C11.854 3.9788 11.147 2.55579 10.0043 1.5317C8.86151 0.507604 7.3698 -0.0397263 5.83588 0.00224731C4.30196 0.0442209 2.84241 0.672308 1.75736 1.75736C0.672308 2.84241 0.0442209 4.30196 0.00224731 5.83588C-0.0397263 7.3698 0.507604 8.86151 1.5317 10.0043C2.55579 11.147 3.9788 11.854 5.50813 11.9798C7.03747 12.1056 8.55687 11.6407 9.75393 10.6806L12.2073 13.1339C12.3741 13.3076 12.5225 13.3311 12.6806 13.3311C12.8387 13.3311 13.0024 13.2741 13.1539 13.1339C13.2741 13.0096 13.3413 12.8435 13.3413 12.6706C13.3413 12.4977 13.2741 12.3316 13.1539 12.2073ZM6.01393 10.6806C4.14814 10.6806 2.64325 9.17573 2.64325 7.3099C2.64325 5.44407 4.14814 3.93918 6.01393 3.93918C7.87972 3.93918 9.38461 5.44407 9.38461 7.3099C9.38461 9.17573 7.87972 10.6806 6.01393 10.6806Z" fill="#777"/></svg>
+          <input type="text" placeholder="Rechercher un marchand" class="w-full outline-none text-sm bg-transparent"
+            [(ngModel)]="searchTerm" (keyup.enter)="onSearchMarchands()" />
+        </div>
+        <div class="flex items-center gap-2">
+          <button (click)="onFilterMarchands('en_attente')"
+            class="px-3 py-1.5 text-xs border rounded-lg transition-colors"
+            [ngClass]="filterStatut === 'en_attente' ? 'border-yellow-400 bg-yellow-50 text-yellow-700' : 'border-gray-200 text-gray-600 hover:bg-gray-50'">
+            En attente
+          </button>
+          <button (click)="onFilterMarchands('complete')"
+            class="px-3 py-1.5 text-xs border rounded-lg transition-colors"
+            [ngClass]="filterStatut === 'complete' ? 'border-green-400 bg-green-50 text-green-700' : 'border-gray-200 text-gray-600 hover:bg-gray-50'">
+            Versés
+          </button>
+          <button (click)="onExport()"
+            class="flex items-center gap-1.5 bg-[#E94E1B] text-white px-4 py-2 rounded-lg text-xs font-medium">
+            <svg width="14" height="14" fill="none" viewBox="0 0 18 18"><path d="M9 11.25V2.25M15.75 11.25V14.25C15.75 15.075 15.075 15.75 14.25 15.75H3.75C2.925 15.75 2.25 15.075 2.25 14.25V11.25M5.25 7.5L9 11.25L12.75 7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Exporter
+          </button>
+        </div>
+      </div>
+
+      <!-- Tableau marchands -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="text-left text-gray-500 text-xs border-b">
+              <th class="py-3 font-semibold">Marchand</th>
+              <th class="py-3 font-semibold">Campagnes</th>
+              <th class="py-3 font-semibold">Coupons vendus</th>
+              <th class="py-3 font-semibold">CA Brut</th>
+              <th class="py-3 font-semibold">Commission</th>
+              <th class="py-3 font-semibold">Frais TouchPay</th>
+              <th class="py-3 font-semibold">Reste à verser</th>
+              <th class="py-3 font-semibold">Statut</th>
+              <th class="py-3 font-semibold">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y">
+            <tr *ngIf="isLoadingMarchands">
+              <td colspan="8" class="py-10 text-center text-gray-400 text-sm">Chargement...</td>
+            </tr>
+            <tr *ngIf="!isLoadingMarchands && versements.length === 0">
+              <td colspan="9" class="py-10 text-center text-gray-400 text-sm">Aucun marchand trouvé</td>
+            </tr>
+            <tr *ngFor="let v of versements" class="hover:bg-gray-50 transition-colors">
+              <td class="py-3">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center font-bold text-sm overflow-hidden shrink-0">
+                    <img *ngIf="getMarchandLogoUrl(v.marchand.logo)" [src]="getMarchandLogoUrl(v.marchand.logo)" class="w-full h-full object-cover" />
+                    <span *ngIf="!getMarchandLogoUrl(v.marchand.logo)">{{ v.marchand.nom.charAt(0) }}</span>
+                  </div>
+                  <span class="font-medium text-gray-800">{{ v.marchand.nom }}</span>
+                </div>
+              </td>
+              <td class="py-3 text-gray-600">{{ v.campagnes }}</td>
+              <td class="py-3">
+                <div class="flex items-center gap-2">
+                  <span class="text-gray-700">{{ v.coupons.utilises }}/{{ v.coupons.total }}</span>
+                  <div class="w-16 h-1.5 bg-gray-100 rounded-full">
+                    <div class="h-1.5 bg-[#008D36] rounded-full" [style.width.%]="v.coupons.pourcentage"></div>
+                  </div>
+                  <span class="text-xs text-gray-400">{{ v.coupons.pourcentage }}%</span>
+                </div>
+              </td>
+              <td class="py-3 font-medium">{{ v.revenus | number:'1.0-0' }} FCFA</td>
+              <td class="py-3 text-[#E94E1B] font-medium">{{ v.commission | number:'1.0-0' }} FCFA</td>
+              <td class="py-3 text-orange-500 font-medium">{{ v.frais_touchpay | number:'1.0-0' }} FCFA</td>
+              <td class="py-3 font-semibold text-gray-900">{{ v.montant_a_reverser | number:'1.0-0' }} FCFA</td>
+              <td class="py-3">
+                <span class="text-xs px-2.5 py-1 rounded-full font-medium flex items-center gap-1 w-fit"
+                  [ngClass]="v.statut === 'complete' ? 'bg-green-50 text-green-700' : 'bg-yellow-50 text-yellow-700'">
+                  <span class="w-1.5 h-1.5 rounded-full" [ngClass]="v.statut === 'complete' ? 'bg-green-500' : 'bg-yellow-500'"></span>
+                  {{ v.statut === 'complete' ? 'Versé' : 'En attente' }}
+                </span>
+              </td>
+              <td class="py-3">
+                <div class="flex items-center gap-3">
+                  <button *ngIf="v.statut === 'en_attente'" (click)="openVersementModal(v)"
+                    title="Effectuer un versement"
+                    class="flex items-center gap-1.5 bg-[#008D36] text-white px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-green-700 transition-colors">
+                    <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                    </svg>
+                    Verser
+                  </button>
+                  <button *ngIf="v.statut === 'complete'" (click)="downloadRecu(v)"
+                    title="Télécharger le reçu"
+                    class="flex items-center gap-1.5 border border-gray-200 text-gray-600 px-3 py-1.5 rounded-lg text-xs hover:bg-gray-50 transition-colors">
+                    <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    Reçu
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div *ngIf="totalPages > 1" class="flex items-center justify-between mt-4 pt-4 border-t">
+        <p class="text-xs text-gray-500">Page {{ pagination.page }} / {{ totalPages }} ({{ pagination.total }} résultats)</p>
+        <div class="flex gap-1">
+          <button (click)="previousPage()" [disabled]="pagination.page <= 1"
+            class="px-3 py-1 text-xs border rounded disabled:opacity-30 hover:bg-gray-50">Préc</button>
+          <button *ngFor="let p of pages" (click)="goToPage(p)"
+            class="w-7 h-7 text-xs rounded flex items-center justify-center"
+            [ngClass]="p === pagination.page ? 'bg-[#008D36] text-white' : 'border hover:bg-gray-50'">{{ p }}</button>
+          <button (click)="nextPage()" [disabled]="pagination.page >= totalPages"
+            class="px-3 py-1 text-xs border rounded disabled:opacity-30 hover:bg-gray-50">Suiv</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── ONGLET 2 : Vue par campagne ──────────────────────── -->
+    <div *ngIf="activeTab === 'campagnes'" class="p-4">
+
+      <div class="flex items-center gap-2 mb-4">
+        <div class="flex items-center gap-2 bg-white border border-gray-300 rounded-lg px-3 py-1.5 w-80">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M13.1539 12.2073L10.6806 9.75393C11.6407 8.55687 12.1056 7.03747 11.9798 5.50813C11.854 3.9788 11.147 2.55579 10.0043 1.5317C8.86151 0.507604 7.3698 -0.0397263 5.83588 0.00224731C4.30196 0.0442209 2.84241 0.672308 1.75736 1.75736C0.672308 2.84241 0.0442209 4.30196 0.00224731 5.83588C-0.0397263 7.3698 0.507604 8.86151 1.5317 10.0043C2.55579 11.147 3.9788 11.854 5.50813 11.9798C7.03747 12.1056 8.55687 11.6407 9.75393 10.6806L12.2073 13.1339C12.3741 13.3076 12.5225 13.3311 12.6806 13.3311C12.8387 13.3311 13.0024 13.2741 13.1539 13.1339C13.2741 13.0096 13.3413 12.8435 13.3413 12.6706C13.3413 12.4977 13.2741 12.3316 13.1539 12.2073ZM6.01393 10.6806C4.14814 10.6806 2.64325 9.17573 2.64325 7.3099C2.64325 5.44407 4.14814 3.93918 6.01393 3.93918C7.87972 3.93918 9.38461 5.44407 9.38461 7.3099C9.38461 9.17573 7.87972 10.6806 6.01393 10.6806Z" fill="#777"/></svg>
+          <input type="text" placeholder="Rechercher une campagne" class="w-full outline-none text-sm bg-transparent"
+            [(ngModel)]="searchCampagne" (keyup.enter)="onSearchCampagnes()" />
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="text-left text-gray-500 text-xs border-b">
+              <th class="py-3 font-semibold">Campagne</th>
+              <th class="py-3 font-semibold">Marchand</th>
+              <th class="py-3 font-semibold">Transactions</th>
+              <th class="py-3 font-semibold">Montant encaissé</th>
+              <th class="py-3 font-semibold">Commission CP</th>
+              <th class="py-3 font-semibold">Frais TouchPay</th>
+              <th class="py-3 font-semibold">Net dû marchand</th>
+              <th class="py-3 font-semibold">Statut</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y">
+            <tr *ngIf="isLoadingCampagnes">
+              <td colspan="7" class="py-10 text-center text-gray-400">Chargement...</td>
+            </tr>
+            <tr *ngIf="!isLoadingCampagnes && (!campagnes?.campagnes || campagnes!.campagnes.length === 0)">
+              <td colspan="8" class="py-10 text-center text-gray-400">Aucune campagne trouvée</td>
+            </tr>
+            <tr *ngFor="let c of campagnes?.campagnes" class="hover:bg-gray-50 transition-colors">
+              <td class="py-3">
+                <div class="font-medium text-gray-800 max-w-[200px] truncate">{{ c.campagne_nom }}</div>
+              </td>
+              <td class="py-3 text-gray-600 text-xs">{{ c.marchand_nom }}</td>
+              <td class="py-3 text-center">{{ c.nb_transactions }}</td>
+              <td class="py-3 font-medium">{{ c.montant_total | number:'1.0-0' }} FCFA</td>
+              <td class="py-3 text-[#E94E1B] font-medium">{{ c.commission_clubpromo | number:'1.0-0' }} FCFA</td>
+              <td class="py-3 text-orange-500 font-medium">{{ c.frais_touchpay | number:'1.0-0' }} FCFA</td>
+              <td class="py-3 font-semibold text-gray-900">{{ c.montant_net_marchand | number:'1.0-0' }} FCFA</td>
+              <td class="py-3">
+                <span class="text-xs px-2.5 py-1 rounded-full font-medium"
+                  [ngClass]="c.statut_reversement === 'complete' ? 'bg-green-50 text-green-700' : c.statut_reversement === 'partiel' ? 'bg-blue-50 text-blue-700' : 'bg-yellow-50 text-yellow-700'">
+                  {{ c.statut_reversement === 'complete' ? 'Versé' : c.statut_reversement === 'partiel' ? 'Partiel' : 'En attente' }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination campagnes -->
+      <div *ngIf="(campagnes?.pagination?.total_pages || 0) > 1" class="flex items-center justify-between mt-4 pt-4 border-t">
+        <p class="text-xs text-gray-500">Page {{ pageCampagne }} / {{ campagnes?.pagination?.total_pages }}</p>
+        <div class="flex gap-1">
+          <button (click)="prevPageCampagne()" [disabled]="pageCampagne <= 1"
+            class="px-3 py-1 text-xs border rounded disabled:opacity-30 hover:bg-gray-50">Préc</button>
+          <button (click)="nextPageCampagne()" [disabled]="pageCampagne >= (campagnes?.pagination?.total_pages || 1)"
+            class="px-3 py-1 text-xs border rounded disabled:opacity-30 hover:bg-gray-50">Suiv</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── ONGLET 3 : Historique des versements ─────────────── -->
+    <div *ngIf="activeTab === 'historique'" class="p-4">
+
+      <div class="flex items-center gap-2 mb-4 flex-wrap">
+        <div class="flex items-center gap-2 bg-white border border-gray-300 rounded-lg px-3 py-1.5 w-72">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M13.1539 12.2073L10.6806 9.75393C11.6407 8.55687 12.1056 7.03747 11.9798 5.50813C11.854 3.9788 11.147 2.55579 10.0043 1.5317C8.86151 0.507604 7.3698 -0.0397263 5.83588 0.00224731C4.30196 0.0442209 2.84241 0.672308 1.75736 1.75736C0.672308 2.84241 0.0442209 4.30196 0.00224731 5.83588C-0.0397263 7.3698 0.507604 8.86151 1.5317 10.0043C2.55579 11.147 3.9788 11.854 5.50813 11.9798C7.03747 12.1056 8.55687 11.6407 9.75393 10.6806L12.2073 13.1339C12.3741 13.3076 12.5225 13.3311 12.6806 13.3311C12.8387 13.3311 13.0024 13.2741 13.1539 13.1339C13.2741 13.0096 13.3413 12.8435 13.3413 12.6706C13.3413 12.4977 13.2741 12.3316 13.1539 12.2073ZM6.01393 10.6806C4.14814 10.6806 2.64325 9.17573 2.64325 7.3099C2.64325 5.44407 4.14814 3.93918 6.01393 3.93918C7.87972 3.93918 9.38461 5.44407 9.38461 7.3099C9.38461 9.17573 7.87972 10.6806 6.01393 10.6806Z" fill="#777"/></svg>
+          <input type="text" placeholder="Rechercher un marchand" class="w-full outline-none text-sm bg-transparent"
+            [(ngModel)]="searchHistorique" (keyup.enter)="loadHistorique()" />
+        </div>
+        <div class="flex gap-2">
+          <button (click)="onFilterHistorique('en_cours')"
+            class="px-3 py-1.5 text-xs border rounded-lg transition-colors"
+            [ngClass]="statutHistorique === 'en_cours' ? 'border-blue-400 bg-blue-50 text-blue-700' : 'border-gray-200 text-gray-600 hover:bg-gray-50'">
+            En cours
+          </button>
+          <button (click)="onFilterHistorique('complete')"
+            class="px-3 py-1.5 text-xs border rounded-lg transition-colors"
+            [ngClass]="statutHistorique === 'complete' ? 'border-green-400 bg-green-50 text-green-700' : 'border-gray-200 text-gray-600 hover:bg-gray-50'">
+            Confirmés
+          </button>
+          <button (click)="onFilterHistorique('echoue')"
+            class="px-3 py-1.5 text-xs border rounded-lg transition-colors"
+            [ngClass]="statutHistorique === 'echoue' ? 'border-red-400 bg-red-50 text-red-700' : 'border-gray-200 text-gray-600 hover:bg-gray-50'">
+            Échoués
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="text-left text-gray-500 text-xs border-b">
+              <th class="py-3 font-semibold">Date</th>
+              <th class="py-3 font-semibold">Marchand bénéficiaire</th>
+              <th class="py-3 font-semibold">Montant versé</th>
+              <th class="py-3 font-semibold">Méthode</th>
+              <th class="py-3 font-semibold">Référence InTouch</th>
+              <th class="py-3 font-semibold">Notes</th>
+              <th class="py-3 font-semibold">Statut</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y">
+            <tr *ngIf="isLoadingHistorique">
+              <td colspan="7" class="py-10 text-center text-gray-400">Chargement...</td>
+            </tr>
+            <tr *ngIf="!isLoadingHistorique && historique.length === 0">
+              <td colspan="7" class="py-10 text-center text-gray-400">Aucun versement enregistré</td>
+            </tr>
+            <tr *ngFor="let h of historique" class="hover:bg-gray-50 transition-colors">
+              <td class="py-3 text-xs text-gray-500 whitespace-nowrap">
+                {{ h.cree_le ? (h.cree_le | date:'dd/MM/yyyy HH:mm') : '-' }}
+              </td>
+              <td class="py-3 font-medium text-gray-800">{{ h.marchand_nom }}</td>
+              <td class="py-3 font-semibold">{{ h.montant | number:'1.0-0' }} FCFA</td>
+              <td class="py-3 text-xs text-gray-500 uppercase">{{ h.methode_paiement || 'InTouch' }}</td>
+              <td class="py-3">
+                <span *ngIf="h.reference_intouch"
+                  class="font-mono text-xs bg-gray-100 px-2 py-1 rounded text-gray-700">{{ h.reference_intouch }}</span>
+                <span *ngIf="!h.reference_intouch" class="text-gray-400 text-xs">—</span>
+              </td>
+              <td class="py-3 text-xs text-gray-500 max-w-[150px] truncate">{{ h.notes || '—' }}</td>
+              <td class="py-3">
+                <span class="text-xs px-2.5 py-1 rounded-full font-medium"
+                  [ngClass]="statutClass(h.statut)">
+                  <span class="inline-block w-1.5 h-1.5 rounded-full mr-1" [ngClass]="dotClass(h.statut)"></span>
+                  {{ statutLabel(h.statut) }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination historique -->
+      <div *ngIf="totalPagesHistorique > 1" class="flex items-center justify-between mt-4 pt-4 border-t">
+        <p class="text-xs text-gray-500">Page {{ pageHistorique }} / {{ totalPagesHistorique }}</p>
+        <div class="flex gap-1">
+          <button (click)="prevPageHistorique()" [disabled]="pageHistorique <= 1"
+            class="px-3 py-1 text-xs border rounded disabled:opacity-30 hover:bg-gray-50">Préc</button>
+          <button (click)="nextPageHistorique()" [disabled]="pageHistorique >= totalPagesHistorique"
+            class="px-3 py-1 text-xs border rounded disabled:opacity-30 hover:bg-gray-50">Suiv</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- fin onglets -->
+
+<!-- MODAL VERSEMENT -->
+<div *ngIf="showVersementModal" class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+  <div class="bg-white rounded-2xl w-full max-w-[420px] shadow-2xl overflow-hidden">
+
+    <!-- En-tête -->
+    <div class="bg-gradient-to-r from-[#008D36] to-green-600 px-6 py-4 flex items-center justify-between">
+      <div>
+        <h2 class="text-white font-bold text-base">Versement marchand</h2>
+        <p class="text-green-100 text-sm mt-0.5">{{ selectedMerchant }}</p>
+      </div>
+      <div class="text-right">
+        <p class="text-green-100 text-xs">Montant dû</p>
+        <p class="text-white font-bold text-lg">{{ montantMaxVersement | number:'1.0-0' }} FCFA</p>
+      </div>
+    </div>
+
+    <div class="p-5 space-y-4">
+      <!-- Montant -->
+      <div>
+        <label class="text-xs text-gray-500 font-semibold uppercase mb-1.5 block">
+          Montant à verser (FCFA) <span class="text-red-500">*</span>
+        </label>
+        <input type="number" [(ngModel)]="versementMontant"
+          [max]="montantMaxVersement" [min]="1"
+          class="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#008D36] focus:border-transparent"
+          placeholder="Ex: 50000" />
+        <p *ngIf="versementMontant && versementMontant > montantMaxVersement" class="text-red-500 text-xs mt-1">
+          Dépasse le maximum ({{ montantMaxVersement | number:'1.0-0' }} FCFA)
+        </p>
+      </div>
+
+      <!-- Référence InTouch -->
+      <div>
+        <label class="text-xs text-gray-500 font-semibold uppercase mb-1.5 block">
+          Référence InTouch <span class="text-red-500">*</span>
+        </label>
+        <input type="text" [(ngModel)]="versementReference"
+          class="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#008D36]"
+          placeholder="Ex: IT-2026-XXXXX" />
+      </div>
+
+      <!-- Notes -->
+      <div>
+        <label class="text-xs text-gray-500 font-semibold uppercase mb-1.5 block">Notes (optionnel)</label>
+        <textarea [(ngModel)]="versementNotes" rows="2"
+          class="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#008D36] resize-none"
+          placeholder="Informations complémentaires..."></textarea>
+      </div>
+
+      <!-- Pièce justificative -->
+      <div>
+        <label class="text-xs text-gray-500 font-semibold uppercase mb-1.5 block">Pièce justificative (optionnel)</label>
+        <div *ngIf="!versementFichierNom"
+          class="flex items-center gap-3 border border-dashed border-gray-300 rounded-xl px-4 py-3 cursor-pointer hover:border-[#008D36] transition-colors"
+          (click)="fileInputModal.click()">
+          <svg class="w-5 h-5 text-gray-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18.375 12.739l-7.693 7.693a4.5 4.5 0 01-6.364-6.364l10.94-10.94A3 3 0 1119.5 7.372L8.552 18.32m.009-.01l-.01.01m5.699-9.941l-7.81 7.81a1.5 1.5 0 002.112 2.13"/>
+          </svg>
+          <span class="text-sm text-gray-400">Joindre une photo ou un document PDF</span>
+          <input #fileInputModal type="file" accept="image/*,.pdf" class="hidden" (change)="onFichierChange($event)" />
+        </div>
+        <div *ngIf="versementFichierNom" class="flex items-center gap-3 bg-green-50 border border-green-200 rounded-xl px-4 py-2.5">
+          <svg class="w-4 h-4 text-green-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span class="text-sm text-green-700 flex-1 truncate">{{ versementFichierNom }}</span>
+          <button (click)="removeFichier()" class="text-gray-400 hover:text-red-500 transition-colors">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Erreur -->
+      <div *ngIf="validationError" class="flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded-lg">
+        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <span class="text-xs">{{ validationError }}</span>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="px-5 pb-5 flex gap-3">
+      <button (click)="confirmVersement()" [disabled]="isValidating"
+        class="flex-1 bg-[#008D36] text-white py-2.5 rounded-xl text-sm font-semibold disabled:opacity-50 flex items-center justify-center gap-2">
+        <svg *ngIf="isValidating" class="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+        </svg>
+        {{ isValidating ? 'Traitement...' : 'Confirmer le versement' }}
+      </button>
+      <button (click)="closeVersementModal()" [disabled]="isValidating"
+        class="px-5 py-2.5 border border-gray-200 rounded-xl text-sm text-gray-600 hover:bg-gray-50 disabled:opacity-50">
+        Annuler
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- POPUP SUCCÈS -->
+<div *ngIf="showSuccessPopup" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+  <div class="bg-white rounded-2xl w-[340px] p-8 text-center shadow-xl">
+    <div class="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-4">
+      <svg class="w-8 h-8 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+      </svg>
+    </div>
+    <h2 class="text-lg font-bold mb-2">Versement enregistré !</h2>
+    <p class="text-sm text-gray-600">Le versement a été créé avec succès et l'historique a été mis à jour.</p>
+    <button (click)="showSuccessPopup = false" class="mt-4 px-6 py-2 bg-[#008D36] text-white rounded-xl text-sm font-medium">
+      Fermer
+    </button>
+  </div>
+</div>
+
