@@ -422,6 +422,8 @@ export interface UtilisateurDetail {
     derniere_connexion: string;
     cree_le: string;
     mis_a_jour_le: string;
+    taux_commission?: number | null;
+    nb_marchands_geres?: number | null;
     statistiques: {
         nombre_campagnes: number;
         nombre_coupons_emis: number;

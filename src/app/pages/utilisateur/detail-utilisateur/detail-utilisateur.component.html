@@ -107,63 +107,84 @@
       </div>
 
       <!-- Right card – 70% -->
-      <div class="bg-white rounded-2xl shadow-sm p-8 w-[70%]">
-        <h2 class="text-lg font-bold text-[#2C3E50] mb-6">Informations personnelles</h2>
+      <div class="bg-white rounded-2xl shadow-sm p-8 w-[70%] space-y-8">
+        <div>
+          <h2 class="text-lg font-bold text-[#2C3E50] mb-6">Informations personnelles</h2>
 
-        <div class="grid grid-cols-2 gap-x-12 gap-y-6">
+          <div class="grid grid-cols-2 gap-x-12 gap-y-6">
 
-          <div *ngIf="utilisateur.nom_complet">
-            <p class="text-xs text-gray-500 mb-1">Prénom et nom</p>
-            <p class="text-sm font-semibold text-gray-800">{{ utilisateur.nom_complet }}</p>
+            <div *ngIf="utilisateur.nom_complet">
+              <p class="text-xs text-gray-500 mb-1">Prénom et nom</p>
+              <p class="text-sm font-semibold text-gray-800">{{ utilisateur.nom_complet }}</p>
+            </div>
+
+            <div *ngIf="utilisateur.nom_entreprise">
+              <p class="text-xs text-gray-500 mb-1">Raison sociale</p>
+              <p class="text-sm font-semibold text-gray-800">{{ utilisateur.nom_entreprise }}</p>
+            </div>
+
+            <div *ngIf="utilisateur.categorie_entreprise">
+              <p class="text-xs text-gray-500 mb-1">Catégorie d'activité</p>
+              <p class="text-sm font-semibold text-gray-800">{{ utilisateur.categorie_entreprise }}</p>
+            </div>
+
+            <div>
+              <p class="text-xs text-gray-500 mb-1">Adresse e-mail</p>
+              <p class="text-sm font-semibold text-gray-800">{{ utilisateur.email }}</p>
+            </div>
+
+            <div>
+              <p class="text-xs text-gray-500 mb-1">Numéro de téléphone</p>
+              <p class="text-sm font-semibold text-gray-800">{{ utilisateur.telephone }}</p>
+            </div>
+
+            <div>
+              <p class="text-xs text-gray-500 mb-1">Rôle</p>
+              <p class="text-sm font-semibold text-gray-800 capitalize">{{ utilisateur.role }}</p>
+            </div>
+
+            <div>
+              <p class="text-xs text-gray-500 mb-1">Email vérifié</p>
+              <span *ngIf="utilisateur.email_verifie"
+                class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Oui</span>
+              <span *ngIf="!utilisateur.email_verifie"
+                class="text-xs bg-red-100 text-red-600 px-2 py-0.5 rounded-full">Non</span>
+            </div>
+
+            <div>
+              <p class="text-xs text-gray-500 mb-1">Dernière connexion</p>
+              <p class="text-sm font-semibold text-gray-800">
+                {{ utilisateur.derniere_connexion | date:'dd/MM/yyyy HH:mm' }}
+              </p>
+            </div>
+
+            <div>
+              <p class="text-xs text-gray-500 mb-1">Membre depuis</p>
+              <p class="text-sm font-semibold text-gray-800">
+                {{ utilisateur.cree_le | date:'dd/MM/yyyy' }}
+              </p>
+            </div>
+
           </div>
+        </div>
 
-          <div *ngIf="utilisateur.nom_entreprise">
-            <p class="text-xs text-gray-500 mb-1">Raison sociale</p>
-            <p class="text-sm font-semibold text-gray-800">{{ utilisateur.nom_entreprise }}</p>
+        <!-- Section spécifique Commercial -->
+        <div *ngIf="utilisateur.role === 'commercial'" class="border-t pt-6">
+          <h2 class="text-lg font-bold text-[#2C3E50] mb-6">Informations commerciales</h2>
+          <div class="grid grid-cols-2 gap-x-12 gap-y-6">
+            <div>
+              <p class="text-xs text-gray-500 mb-1">Taux de commission</p>
+              <p class="text-sm font-semibold text-gray-800">
+                {{ utilisateur.taux_commission != null ? (utilisateur.taux_commission + ' %') : '—' }}
+              </p>
+            </div>
+            <div>
+              <p class="text-xs text-gray-500 mb-1">Marchands gérés</p>
+              <p class="text-sm font-semibold text-gray-800">
+                {{ utilisateur.nb_marchands_geres ?? 0 }}
+              </p>
+            </div>
           </div>
-
-          <div *ngIf="utilisateur.categorie_entreprise">
-            <p class="text-xs text-gray-500 mb-1">Catégorie d'activité</p>
-            <p class="text-sm font-semibold text-gray-800">{{ utilisateur.categorie_entreprise }}</p>
-          </div>
-
-          <div>
-            <p class="text-xs text-gray-500 mb-1">Adresse e-mail</p>
-            <p class="text-sm font-semibold text-gray-800">{{ utilisateur.email }}</p>
-          </div>
-
-          <div>
-            <p class="text-xs text-gray-500 mb-1">Numéro de téléphone</p>
-            <p class="text-sm font-semibold text-gray-800">{{ utilisateur.telephone }}</p>
-          </div>
-
-          <div>
-            <p class="text-xs text-gray-500 mb-1">Rôle</p>
-            <p class="text-sm font-semibold text-gray-800 capitalize">{{ utilisateur.role }}</p>
-          </div>
-
-          <div>
-            <p class="text-xs text-gray-500 mb-1">Email vérifié</p>
-            <span *ngIf="utilisateur.email_verifie"
-              class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Oui</span>
-            <span *ngIf="!utilisateur.email_verifie"
-              class="text-xs bg-red-100 text-red-600 px-2 py-0.5 rounded-full">Non</span>
-          </div>
-
-          <div>
-            <p class="text-xs text-gray-500 mb-1">Dernière connexion</p>
-            <p class="text-sm font-semibold text-gray-800">
-              {{ utilisateur.derniere_connexion | date:'dd/MM/yyyy HH:mm' }}
-            </p>
-          </div>
-
-          <div>
-            <p class="text-xs text-gray-500 mb-1">Membre depuis</p>
-            <p class="text-sm font-semibold text-gray-800">
-              {{ utilisateur.cree_le | date:'dd/MM/yyyy' }}
-            </p>
-          </div>
-
         </div>
       </div>
     </div>

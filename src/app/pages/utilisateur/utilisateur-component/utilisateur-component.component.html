@@ -1,5 +1,5 @@
 <div class="p-2 space-y-3">
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
     <!-- Total utilisateurs -->
     <div class="bg-white rounded-2xl shadow-sm p-4 flex flex-col justify-between">
       <div class="flex items-start justify-between">
@@ -64,6 +64,24 @@
       </div>
 
       <h2 class="text-xl font-bold text-[#111111]">{{ totalMarchands }}</h2>
+      <div class="flex items-center gap-2 mt-2">
+        <span class="text-xs text-[#64748B] font-light">total</span>
+      </div>
+    </div>
+
+    <!-- Commerciaux -->
+    <div class="bg-white rounded-2xl shadow-sm p-4 flex flex-col justify-between">
+      <div class="flex items-start justify-between">
+        <p class="text-xs text-gray-500">Commerciaux</p>
+        <div class="bg-white rounded-lg shadow p-1.5 w-9 h-9 flex items-center justify-center">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 1a4 4 0 100 8 4 4 0 000-8zM4 5a6 6 0 1110.472 4.028l3.75 3.75a1 1 0 01-1.414 1.414l-3.75-3.75A6 6 0 014 5z" fill="#008D36"/>
+            <path d="M7 13a7 7 0 00-7 7h2a5 5 0 0110 0h2a7 7 0 00-7-7z" fill="#008D36"/>
+          </svg>
+        </div>
+      </div>
+
+      <h2 class="text-xl font-bold text-[#111111]">{{ totalCommerciaux }}</h2>
       <div class="flex items-center gap-2 mt-2">
         <span class="text-xs text-[#64748B] font-light">total</span>
       </div>

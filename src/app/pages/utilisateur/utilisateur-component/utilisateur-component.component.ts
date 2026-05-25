@@ -36,6 +36,7 @@ export class UtilisateurComponentComponent implements OnInit {
   get totalUsers(): number { return this.pagination.total; }
   get totalParticuliers(): number { return this.utilisateurs.filter(u => u.type?.toLowerCase() === 'particulier').length; }
   get totalMarchands(): number { return this.utilisateurs.filter(u => u.type?.toLowerCase() === 'marchand').length; }
+  get totalCommerciaux(): number { return this.utilisateurs.filter(u => u.type?.toLowerCase() === 'commercial').length; }
   get totalActifs(): number { return this.utilisateurs.filter(u => u.est_actif).length; }
 
   failedImages = new Set<string>();
